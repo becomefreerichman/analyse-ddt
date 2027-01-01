@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юрий Шевчук – Правда на правду | Интерактивный урок</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0f0e0d',
+                            900: '#171513',
+                            800: '#221f1c',
+                            700: '#302c27',
+                            600: '#403a33',
+                        },
+                        amber: {
+                            400: '#f5b041',
+                            500: '#d98a1c',
+                            600: '#b86f11',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0e0d;
+            color: #e8e4df;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171513;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302c27;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d98a1c;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .acoustic-glow {
+            box-shadow: 0 0 40px rgba(217, 138, 28, 0.08);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-charcoal-950 text-xs font-bold tracking-wide transition shadow-lg shadow-amber-500/10" title="Вернуться в главное меню">
+                    ← <span class="hidden sm:inline">В главное меню</span><span class="sm:hidden">Меню</span>
+                </a>
+                <div class="hidden sm:flex w-9 h-9 shrink-0 rounded-full bg-amber-500/15 border border-amber-500/40 items-center justify-center text-amber-400 font-serif font-bold text-lg">
+                    Ю
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-semibold tracking-wide text-stone-100 leading-tight truncate">Юрий Шевчук – Правда на правду</h1>
+                    <p class="text-[11px] text-amber-400/90 truncate">Урок русского языка • Санкт-Петербург, 21.11.1997</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center space-x-1 text-sm">
+                <a href="#video" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Видео</a>
+                <a href="#quiz" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Тест (20)</a>
+                <a href="#expressions" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Выражения (12)</a>
+                <a href="#dialogue" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Диалог</a>
+                <a href="#song" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">О песне</a>
+            </nav>
+            <!-- Score Badge in Header -->
+            <div class="flex items-center space-x-2 bg-charcoal-800 border border-charcoal-700 px-3 py-1.5 rounded-full text-xs sm:text-sm shrink-0">
+                <span class="text-stone-400">Счёт:</span>
+                <span id="header-score" class="font-bold text-amber-400">0 / 20</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+        <!-- Hero & 1. YouTube Video Embed -->
+        <section id="video" class="space-y-6">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium tracking-wider uppercase">
+                    Сольный концерт • Санкт-Петербург, 21.11.1997
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-stone-100 tracking-tight">
+                    Юрий Шевчук – Правда на правду
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base">
+                    Послушайте сольное исполнение песни, а затем выполните задания на понимание, лексику, грамматику и произношение.
+                </p>
+            </div>
+
+            <!-- Responsive 16:9 Embed -->
+            <div class="max-w-4xl mx-auto bg-charcoal-900 p-2 sm:p-3 rounded-2xl border border-charcoal-700/80 acoustic-glow">
+                <div class="relative w-full overflow-hidden rounded-xl" style="padding-top: 56.25%;">
+                    <iframe
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/LNBHXRVCHrU"
+                        title="Юрий Шевчук - Правда на правду"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-stone-400">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        Юрий Шевчук – Правда на правду (сольный концерт, 21.11.1997)
+                    </span>
+                    <a href="https://youtu.be/LNBHXRVCHrU" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">
+                        Открыть на YouTube ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive MCQ Quiz (20 questions) -->
+        <section id="quiz" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Интерактивный тест (20 вопросов)</h2>
+                    <p class="text-stone-400 text-sm mt-1">Выберите один правильный ответ в каждом вопросе. Пояснения даются на французском языке.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-2 text-sm">
+                        <span class="text-stone-400">Результат: </span>
+                        <span id="quiz-score" class="font-bold text-amber-400">0 / 20</span>
+                        <span id="quiz-progress" class="text-stone-500 ml-2">(отвечено: 0)</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-stone-200 text-sm font-medium transition active:scale-95">
+                        Сбросить тест
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2" id="quiz-tabs">
+                <button onclick="switchCategory('comprehension')" id="tab-comprehension" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950">
+                    1. Понимание текста (5)
+                </button>
+                <button onclick="switchCategory('vocabulary')" id="tab-vocabulary" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    2. Лексика (5)
+                </button>
+                <button onclick="switchCategory('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    3. Грамматика (5)
+                </button>
+                <button onclick="switchCategory('pronunciation')" id="tab-pronunciation" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    4. Произношение (5)
+                </button>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 3. 12 Everyday Expressions -->
+        <section id="expressions" class="space-y-6">
+            <div class="border-b border-charcoal-700/80 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">12 выражений на каждый день</h2>
+                <p class="text-stone-400 text-sm mt-1">Полезные разговорные выражения, вдохновлённые темами песни: правда, спор, примирение и надежда.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="expressions-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 4. Inspired Dialogue -->
+        <section id="dialogue" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Диалог по мотивам песни</h2>
+                    <p class="text-stone-400 text-sm mt-1">Разговор двух друзей после прослушивания сольного концерта Юрия Шевчука.</p>
+                </div>
+                <button id="toggle-dialogue-btn" onclick="toggleDialogueTranslation()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-sm font-medium transition active:scale-95">
+                    Показать перевод на французский
+                </button>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-8 space-y-5" id="dialogue-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 5. About the Song & Excerpt -->
+        <section id="song" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">О песне и отрывок</h2>
+                    <p class="text-stone-400 text-sm mt-1">Краткое описание истории и смысла песни «Правда на правду».</p>
+                </div>
+                <!-- Language Switcher for Summary & Excerpt -->
+                <div class="inline-flex bg-charcoal-800 p-1 rounded-xl border border-charcoal-700">
+                    <button onclick="setSongLang('ru')" id="lang-btn-ru" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950">Русский</button>
+                    <button onclick="setSongLang('fr')" id="lang-btn-fr" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">Français</button>
+                    <button onclick="setSongLang('en')" id="lang-btn-en" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">English</button>
+                </div>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-6 sm:p-8 space-y-6 acoustic-glow">
+                <!-- Summary -->
+                <div class="space-y-2">
+                    <h3 id="song-summary-title" class="text-lg font-semibold text-amber-400">О песне «Правда на правду»</h3>
+                    <p id="song-summary-text" class="text-stone-300 leading-relaxed text-sm sm:text-base">
+                        Песня Юрия Шевчука «Правда на правду» была написана осенью 1993 года как отклик на события 21 сентября — 4 октября 1993 года в Москве: противостояние президента и парламента, которое обернулось уличными боями и штурмом Дома Советов. Композиция вошла в концертный альбом «Рождённый в СССР» (1997). В этом видео — сольное исполнение 21 ноября 1997 года в Санкт-Петербурге. Песня говорит о гражданской войне, о столкновении разных правд и о том, что истина — в любви и понимании друг друга, а не в насилии.
+                    </p>
+                </div>
+
+                <!-- Short Attributed Excerpt (max 4 lines) -->
+                <div class="bg-charcoal-950/70 border-l-4 border-amber-500 rounded-r-xl p-5 sm:p-6">
+                    <blockquote id="song-excerpt" class="font-serif italic text-xl sm:text-2xl text-stone-100 leading-relaxed whitespace-pre-line">«Правда на правду,
+Вера на икону,
+А земля да на цветы,
+Это я да это ты.»</blockquote>
+                    <p id="song-attribution" class="text-xs sm:text-sm text-amber-400/90 mt-3 font-medium">
+                        — Юрий Шевчук, «Правда на правду»
+                    </p>
+                </div>
+
+                <!-- Link to find full lyrics on Google -->
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-sm text-stone-400 border-t border-charcoal-800">
+                    <span id="song-search-note">Полный текст песни можно найти через поиск Google.</span>
+                    <a id="song-search-link" href="https://www.google.com/search?q=%D0%AE%D1%80%D0%B8%D0%B9+%D0%A8%D0%B5%D0%B2%D1%87%D1%83%D0%BA+%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D0%B0+%D0%BD%D0%B0+%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D1%83+%D1%82%D0%B5%D0%BA%D1%81%D1%82+%D0%BF%D0%B5%D1%81%D0%BD%D0%B8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-amber-400 font-medium transition">
+                        <span id="song-search-btn">Найти текст в Google</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal-800 bg-charcoal-950 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-stone-500 space-y-2">
+            <p>Интерактивная учебная страница по песне Юрия Шевчука «Правда на правду».</p>
+            <p>Все пояснения к тесту, переводы выражений и диалога выполнены на французском языке.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // 1. QUIZ DATA (20 questions: 5 per category, correct answer positions varied: 5 × A, 5 × B, 5 × C, 5 × D)
+        const quizData = {
+            comprehension: [
+                {
+                    id: 'c1',
+                    q: 'О чём поётся в песне «Правда на правду»?',
+                    options: [
+                        'О путешествии по зимней России',
+                        'О любви и расставании',
+                        'О гражданской войне и столкновении разных правд',
+                        'О детстве и школьных годах'
+                    ],
+                    correct: 2, // C
+                    explanation: 'La chanson parle de guerre civile et d’affrontement entre différentes vérités : chacun défend sa propre cause, mais le conflit détruit tout le monde.'
+                },
+                {
+                    id: 'c2',
+                    q: 'Кто автор слов и музыки песни «Правда на правду»?',
+                    options: [
+                        'Юрий Шевчук',
+                        'Виктор Цой',
+                        'Борис Гребенщиков',
+                        'Владимир Высоцкий'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Les paroles et la musique sont de Youri Chevtchouk, le leader du groupe DDT.'
+                },
+                {
+                    id: 'c3',
+                    q: 'Какой образ используется в строках «И зло на заливном коне взмахнуло шашкою, / Добро, оно всегда без кулаков, трясло культяшками»?',
+                    options: [
+                        'Спортивные скачки на ипподроме',
+                        'Праздничная ярмарка в деревне',
+                        'Детская игра в лошадки',
+                        'Столкновение вооружённого зла с беззащитным добром'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Le cheval fougueux et le sabre appartiennent au mal, tandis que le bien, « sans poings » et avec ses « moignons », est désarmé et impuissant face à la force.'
+                },
+                {
+                    id: 'c4',
+                    q: 'Какое значение имеют строки «И лишь в гримёрке церкви пустота, в тиши да в ладане... / Она горела в вышине, без дыма пламени»?',
+                    options: [
+                        'Описание театрального представления в церкви',
+                        'Образ тишины, святости и надежды посреди хаоса и разрушения',
+                        'Рассказ о пожаре в старинном храме',
+                        'Критика церковной архитектуры'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’église est décrite comme les coulisses (гримёрка) où règnent le silence et l’encens ; la flamme qui brûle sans fumée symbolise une lumière spirituelle, une espérance au milieu du chaos.'
+                },
+                {
+                    id: 'c5',
+                    q: 'Что означает название песни «Правда на правду» в контексте произведения?',
+                    options: [
+                        'Правда всегда побеждает силой оружия',
+                        'У каждого человека нет своей правды',
+                        'Разные правды сталкиваются друг с другом, но истина одна',
+                        'Правда принадлежит только власти'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Le titre évoque l’affrontement des vérités particulières. Selon l’auteur, il n’y a ni uniques coupables ni uniques justes : les vérités sont multiples, mais la vérité est une, dans l’amour et la compréhension mutuelle.'
+                }
+            ],
+            vocabulary: [
+                {
+                    id: 'v1',
+                    q: 'Что означает слово «сволочь» в строке «Страна швыряла этой ночью мутной сволочью»?',
+                    options: [
+                        'Презрительное название подлых, недостойных людей (бранное слово)',
+                        'Народное название весенней грязи на дорогах',
+                        'Старинная русская монета',
+                        'Плотная серая ткань для шитья одежды'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Сволочь » est une insulte méprisante désignant des gens vils ; ici, le pays « jette » dans la nuit trouble des individus méprisables.'
+                },
+                {
+                    id: 'v2',
+                    q: 'Что значит слово «культяшки» (уменьшительное от «культя») в строке «Добро... трясло культяшками»?',
+                    options: [
+                        'Маленькие колокольчики',
+                        'Деревянные ложки',
+                        'Короткие верёвки',
+                        'Остатки ампутированных рук или ног; образ беспомощных, обрубленных рук'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Une « культя » est un moignon (un membre amputé) ; « культяшки » soulignent le désarmement et l’impuissance du bien face à la force armée.'
+                },
+                {
+                    id: 'v3',
+                    q: 'Что такое «гримёрка» в строке «И лишь в гримёрке церкви пустота»?',
+                    options: [
+                        'Подвал, где хранят вино',
+                        'Комната артиста в театре, где он готовится к выходу на сцену; здесь — метафора церкви как «закулисья»',
+                        'Небольшая часовня на площади',
+                        'Церковная колокольня'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La « гримёрка » est la loge d’un artiste, la pièce où il se maquille. L’auteur file la métaphore théâtrale : l’église devient les coulisses silencieuses du grand spectacle du monde.'
+                },
+                {
+                    id: 'v4',
+                    q: 'Какое значение имеет слово «ладан» в строке «в тиши да в ладане»?',
+                    options: [
+                        'Церковный колокольный звон',
+                        'Свечное сало',
+                        'Ароматическая смола для каждения (благовоние)',
+                        'Церковное вино для причастия'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Le « ладан » est une résine aromatique (l’encens) que l’on brûle lors de la cérémonie religieuse ; le mot évoque le calme et le parfum sacré.'
+                },
+                {
+                    id: 'v5',
+                    q: 'Что означает слово «затарилась» в строке «И побледнела, и струхнула, и затарилась / Чем бог послал»?',
+                    options: [
+                        'Запаслась, набрала товаров; в тексте — иронично: припасла всё, что дали',
+                        'Закрыла все окна и двери',
+                        'Громко запела песню',
+                        'Спряталась в темноте'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Затариться » vient du mot « товар » (marchandise) : faire le plein de provisions. Ici, le verbe est employé ironiquement : la nuit apeurée fait des réserves de tout ce que Dieu envoie.'
+                }
+            ],
+            grammar: [
+                {
+                    id: 'g1',
+                    q: 'Какое время и вид у глагола «швыряла» в первой строке?',
+                    options: [
+                        'Настоящее время, совершенный вид',
+                        'Будущее время, несовершенный вид',
+                        'Прошедшее время, совершенный вид',
+                        'Прошедшее время, несовершенный вид'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Швыряла » est le passé (féminin singulier) du verbe imperfectif « швырять » : l’action est présentée dans son déroulement passé, sans résultat unique.'
+                },
+                {
+                    id: 'g2',
+                    q: 'Какой падеж употреблён в выражении «с горечью» (как водка с горечью)?',
+                    options: [
+                        'Дательный',
+                        'Творительный',
+                        'Родительный',
+                        'Предложный'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La préposition « с » (avec) au sens d’accompagnement ou de qualité régit l’instrumental : с (чем?) горечью.'
+                },
+                {
+                    id: 'g3',
+                    q: 'Какое окончание и почему имеет слово «икону» в строке «Вера на икону»?',
+                    options: [
+                        '-у: винительный падеж единственного числа (на кого? на что? икону)',
+                        '-у: дательный падеж единственного числа',
+                        '-у: предложный падеж единственного числа',
+                        '-у: родительный падеж единственного числа'
+                    ],
+                    correct: 0, // A
+                    explanation: 'La préposition « на » avec une idée de direction ou d’action sous-entendue (regarder, prier) entraîne l’accusatif : на (кого? что?) икону.'
+                },
+                {
+                    id: 'g4',
+                    q: 'Какой частью речи является слово «готовые» в строке «И окна, окна были первые готовые»?',
+                    options: [
+                        'Наречие',
+                        'Причастие',
+                        'Имя прилагательное (полная форма, именительный падеж множественного числа)',
+                        'Деепричастие'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Готовые » est un adjectif qualificatif complet (имя прилагательное) au nominatif pluriel, employé comme attribut avec le verbe « быть » au passé.'
+                },
+                {
+                    id: 'g5',
+                    q: 'Какой падеж требует предлог «без» в выражении «без кулаков»?',
+                    options: [
+                        'Винительный',
+                        'Дательный',
+                        'Творительный',
+                        'Родительный'
+                    ],
+                    correct: 3, // D
+                    explanation: 'La préposition « без » (sans) est toujours suivie du génitif : без (кого? чего?) кулаков.'
+                }
+            ],
+            pronunciation: [
+                {
+                    id: 'p1',
+                    q: 'Где верно указано ударение в слове «готовые» (строка «И окна, окна были первые готовые»)?',
+                    options: [
+                        'гОтовые',
+                        'готОвые',
+                        'готовЫе',
+                        'готовыЕ'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Dans « готовые », l’accent tonique tombe sur la deuxième syllabe : готОвые [ɡɐˈtovɨjə].'
+                },
+                {
+                    id: 'p2',
+                    q: 'Как по правилам литературного произношения звучит слово «что» (например, «что только родилось»)?',
+                    options: [
+                        '[что] — с отчётливыми [ч] и [т]',
+                        '[тчо]',
+                        '[што]',
+                        '[що]'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Le mot « что » se prononce [што] : la combinaison « чт » se prononce [шт], c’est la norme littéraire russe.'
+                },
+                {
+                    id: 'p3',
+                    q: 'В каком слове конечный звонкий согласный оглушается на конце?',
+                    options: [
+                        '«кулаков» — [кулако́ф]',
+                        '«добро» — [дабро́]',
+                        '«икона» — [ико́на]',
+                        '«небо» — [н’э́ба]'
+                    ],
+                    correct: 0, // A
+                    explanation: 'À la fin d’un mot, les consonnes sonores s’assourdissent : dans « кулаков », le [в] final se prononce [ф] — [кулако́ф].'
+                },
+                {
+                    id: 'p4',
+                    q: 'Как правильно произносится слово «сердце» (в строке «а сердце такало»)?',
+                    options: [
+                        '[с’эрдцэ] — с отчётливым [д]',
+                        '[с’эрдэ] — без [ц]',
+                        '[с’эрцтэ] — с [т]',
+                        '[с’эрцэ] — буква «д» не произносится'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Dans « сердце », la consonne « д » ne se prononce pas : [с’э́рцэ]. C’est un cas classique de consonne imprononçable.'
+                },
+                {
+                    id: 'p5',
+                    q: 'Где верно указано ударение в слове «провинция» (строка «Провинция зевала...»)?',
+                    options: [
+                        'прОвинция',
+                        'провИнция',
+                        'провинцИя',
+                        'провинциЯ'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’accent tonique tombe sur la deuxième syllabe : провИнция [prɐˈvʲintsɨjə].'
+                }
+            ]
+        };
+
+        let currentCategory = 'comprehension';
+        let userAnswers = {}; // { questionId: selectedIndex }
+
+        // Render Quiz Category
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const questions = quizData[currentCategory];
+
+            questions.forEach((item, idx) => {
+                const answered = userAnswers[item.id] !== undefined;
+                const selectedIdx = userAnswers[item.id];
+                const letters = ['A', 'B', 'C', 'D'];
+
+                const card = document.createElement('div');
+                card.className = 'fade-in bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-6 space-y-4';
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+                item.options.forEach((opt, optIdx) => {
+                    let btnClass = 'text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ';
+                    if (!answered) {
+                        btnClass += 'bg-charcoal-800/80 border-charcoal-700 hover:border-amber-500/60 hover:bg-charcoal-800 text-stone-200 cursor-pointer';
+                    } else {
+                        btnClass += 'cursor-default ';
+                        if (optIdx === item.correct) {
+                            btnClass += 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-medium';
+                        } else if (optIdx === selectedIdx && optIdx !== item.correct) {
+                            btnClass += 'bg-red-950/60 border-red-500 text-red-200';
+                        } else {
+                            btnClass += 'bg-charcoal-900/50 border-charcoal-800 text-stone-500';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button
+                            onclick="selectAnswer('${item.id}', ${optIdx})"
+                            ${answered ? 'disabled' : ''}
+                            class="${btnClass}">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-charcoal-950/60 border border-current/20 flex items-center justify-center text-xs font-bold">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="leading-snug">${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let explanationHtml = '';
+                if (answered) {
+                    const isCorrect = selectedIdx === item.correct;
+                    explanationHtml = `
+                        <div class="fade-in mt-3 p-4 rounded-xl border text-sm ${isCorrect ? 'bg-emerald-950/30 border-emerald-800/60 text-emerald-200' : 'bg-amber-950/30 border-amber-800/60 text-amber-100'}">
+                            <span class="font-semibold">${isCorrect ? '✓ Верно! ' : '✗ Неверно. '}</span>
+                            <span class="text-stone-300">Правильный ответ: <strong class="text-white">${letters[item.correct]}. ${item.options[item.correct]}</strong></span>
+                            <p class="text-stone-300 mt-1.5">Explication : ${item.explanation}</p>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs font-bold">
+                            ${idx + 1}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-medium text-stone-100 leading-snug pt-0.5">${item.q}</h3>
+                    </div>
+                    ${optionsHtml}
+                    ${explanationHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700';
+            });
+            document.getElementById('tab-' + cat).className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950';
+            renderQuiz();
+        }
+
+        function selectAnswer(questionId, optIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optIdx;
+            updateScore();
+            renderQuiz();
+        }
+
+        function updateScore() {
+            let correctCount = 0;
+            let answeredCount = Object.keys(userAnswers).length;
+            Object.values(quizData).flat().forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            document.getElementById('quiz-score').textContent = `${correctCount} / 20`;
+            document.getElementById('header-score').textContent = `${correctCount} / 20`;
+            document.getElementById('quiz-progress').textContent = `(отвечено: ${answeredCount})`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            updateScore();
+            renderQuiz();
+        }
+
+        // 2. 12 EVERYDAY EXPRESSIONS
+        const expressions = [
+            { ru: 'Смотреть правде в глаза', ex: 'Пора смотреть правде в глаза и признать ошибку.', fr: 'Regarder la vérité en face.' },
+            { ru: 'У каждого своя правда', ex: 'Не спорь так горячо: у каждого своя правда.', fr: 'Chacun a sa propre vérité.' },
+            { ru: 'В споре рождается истина', ex: 'Не бойся спорить: в споре рождается истина.', fr: 'C’est dans le débat que naît la vérité.' },
+            { ru: 'Резать правду-матку', ex: 'Он всегда режет правду-матку, даже если это неприятно.', fr: 'Dire ses quatre vérités, dire la vérité crue sans ménagement.' },
+            { ru: 'Идти на мировую', ex: 'После долгой ссоры друзья наконец пошли на мировую.', fr: 'Faire la paix, se réconcilier.' },
+            { ru: 'Остаться ни с чем', ex: 'В этой войне все остались ни с чем.', fr: 'Rester les mains vides, tout perdre.' },
+            { ru: 'Лить масло в огонь', ex: 'Не спорь с ним сейчас — это только льёт масло в огонь.', fr: 'Jeter de l’huile sur le feu.' },
+            { ru: 'Смотреть сквозь пальцы', ex: 'На несправедливость нельзя смотреть сквозь пальцы.', fr: 'Fermer les yeux sur quelque chose.' },
+            { ru: 'Встать на сторону', ex: 'Справедливость не захотела встать ни на чью сторону.', fr: 'Prendre parti pour quelqu’un, se ranger du côté de.' },
+            { ru: 'Держать язык за зубами', ex: 'Иногда лучше держать язык за зубами и промолчать.', fr: 'Tenir sa langue, garder le silence.' },
+            { ru: 'Молчать как рыба', ex: 'Он молчал как рыба и не сказал ни слова.', fr: 'Rester muet comme une carpe.' },
+            { ru: 'Надеяться на лучшее', ex: 'Даже в самые тёмные дни нужно надеяться на лучшее.', fr: 'Espérer le meilleur.' }
+        ];
+
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressions.map((item, i) => `
+                <div class="bg-charcoal-900 border border-charcoal-700/80 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-400/80">#${i + 1}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-semibold text-stone-100">«${item.ru}»</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 italic">${item.ex}</p>
+                    </div>
+                    <div class="pt-3 border-t border-charcoal-800 text-xs sm:text-sm text-amber-300/90">
+                        <span class="text-stone-500 mr-1">FR :</span>${item.fr}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. INSPIRED DIALOGUE
+        const dialogueLines = [
+            { speaker: 'Ольга', ru: 'Ты слышал, как Шевчук поёт «Правда на правду» на сольном концерте в Петербурге?', fr: 'Tu as entendu comment Chevtchouk chante « Правда на правду » lors de son concert solo à Saint-Pétersbourg ?' },
+            { speaker: 'Дмитрий', ru: 'Да, эта песня меня потрясла. Особенно строки «Правда на правду, вера на икону...».', fr: 'Oui, cette chanson m’a bouleversé. Surtout les vers « Правда на правду, вера на икону... ».' },
+            { speaker: 'Ольга', ru: 'Мне кажется, она не только о событиях 1993 года. Она вообще о том, как люди делят правду на свою и чужую.', fr: 'Il me semble qu’elle ne parle pas seulement des événements de 1993. Elle parle en général de la façon dont les gens divisent la vérité en la leur et celle des autres.' },
+            { speaker: 'Дмитрий', ru: 'Точно. У каждого своя правда, но истина, как сказал Шевчук, одна — в любви и понимании друг друга.', fr: 'Exactement. Chacun a sa propre vérité, mais la vérité, comme l’a dit Chevtchouk, est une — dans l’amour et la compréhension mutuelle.' },
+            { speaker: 'Ольга', ru: 'А ведь в песне есть и надежда: «Она горела в вышине, без дыма пламени».', fr: 'Et pourtant, il y a aussi de l’espoir dans la chanson : « Elle brûlait dans les hauteurs, sans fumée ni flamme ».' },
+            { speaker: 'Дмитрий', ru: 'Да, среди хаоса и злости этот тихий свет очень важен. Нельзя смотреть сквозь пальцы на зло, но и лить масло в огонь не стоит.', fr: 'Oui, au milieu du chaos et de la méchanceté, cette lumière tranquille est très importante. Il ne faut pas fermer les yeux sur le mal, mais il ne faut pas non plus jeter de l’huile sur le feu.' },
+            { speaker: 'Ольга', ru: 'Согласна. Лучше смотреть правде в глаза и учиться слушать другого.', fr: 'Je suis d’accord. Mieux vaut regarder la vérité en face et apprendre à écouter l’autre.' },
+            { speaker: 'Дмитрий', ru: 'И надеяться на лучшее. Давай переслушаем финал вместе.', fr: 'Et espérer le meilleur. Réécoutons la fin ensemble.' }
+        ];
+
+        let showDialogueFr = false;
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, i) => `
+                <div class="flex flex-col ${i % 2 === 0 ? 'items-start' : 'items-end'}">
+                    <div class="max-w-[88%] sm:max-w-[75%] rounded-2xl p-4 border ${i % 2 === 0 ? 'bg-charcoal-800 border-charcoal-700 rounded-tl-sm' : 'bg-amber-500/10 border-amber-500/30 rounded-tr-sm'}">
+                        <div class="text-xs font-bold mb-1 ${i % 2 === 0 ? 'text-amber-400' : 'text-amber-300'}">${line.speaker}</div>
+                        <p class="text-stone-100 text-sm sm:text-base leading-relaxed">${line.ru}</p>
+                        ${showDialogueFr ? `<p class="fade-in mt-2 pt-2 border-t border-charcoal-700/60 text-xs sm:text-sm text-stone-400 italic">${line.fr}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogueTranslation() {
+            showDialogueFr = !showDialogueFr;
+            const btn = document.getElementById('toggle-dialogue-btn');
+            btn.textContent = showDialogueFr ? 'Скрыть перевод на французский' : 'Показать перевод на французский';
+            renderDialogue();
+        }
+
+        // 4. ABOUT THE SONG & EXCERPT LANGUAGE TOGGLE
+        const songContent = {
+            ru: {
+                title: 'О песне «Правда на правду»',
+                summary: 'Песня Юрия Шевчука «Правда на правду» была написана осенью 1993 года как отклик на события 21 сентября — 4 октября 1993 года в Москве: противостояние президента и парламента, которое обернулось уличными боями и штурмом Дома Советов. Композиция вошла в концертный альбом «Рождённый в СССР» (1997). В этом видео — сольное исполнение 21 ноября 1997 года в Санкт-Петербурге. Песня говорит о гражданской войне, о столкновении разных правд и о том, что истина — в любви и понимании друг друга, а не в насилии.',
+                excerpt: '«Правда на правду,\nВера на икону,\nА земля да на цветы,\nЭто я да это ты.»',
+                attr: '— Юрий Шевчук, «Правда на правду»',
+                note: 'Полный текст песни можно найти через поиск Google.',
+                btn: 'Найти текст в Google',
+                searchUrl: 'https://www.google.com/search?q=%D0%AE%D1%80%D0%B8%D0%B9+%D0%A8%D0%B5%D0%B2%D1%87%D1%83%D0%BA+%D0%9F%D1%80%D0%B0%D0%B2%D0%B4%D0%B0+%D0%BD%D0%B0+%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D1%83+%D1%82%D0%B5%D0%BA%D1%81%D1%82+%D0%BF%D0%B5%D1%81%D0%BD%D0%B8'
+            },
+            fr: {
+                title: 'À propos de la chanson « Правда на правду »',
+                summary: 'Écrite à l’automne 1993, « Правда на правду » (Vérité contre vérité) de Youri Chevtchouk est une réaction aux événements du 21 septembre au 4 octobre 1993 à Moscou : l’affrontement entre le président et le Parlement, qui s’est achevé par des combats de rue et l’assaut du Parlement. La chanson figure sur l’album live « Рождённый в СССР » (Né en URSS, 1997). Cette vidéo montre une interprétation en solo le 21 novembre 1997 à Saint-Pétersbourg. Elle parle de guerre civile, de la confrontation de vérités différentes et de l’idée que la vérité réside dans l’amour et la compréhension de l’autre, non dans la violence.',
+                excerpt: '« Vérité contre vérité,\nLa foi sur l’icône,\nEt la terre sur les fleurs,\nC’est moi et c’est toi. »',
+                attr: '— Youri Chevtchouk, « Правда на правду » (traduction)',
+                note: 'Vous pouvez trouver les paroles complètes via la recherche Google.',
+                btn: 'Rechercher les paroles sur Google',
+                searchUrl: 'https://www.google.com/search?q=Youri+Chevtchouk+Pravda+na+pravdu+paroles'
+            },
+            en: {
+                title: 'About the song “Правда на правду”',
+                summary: 'Written in autumn 1993, Yuri Shevchuk’s “Правда на правду” (Truth Against Truth) responds to the events of 21 September – 4 October 1993 in Moscow: the standoff between the president and parliament that ended in street fighting and the storming of the parliament building. The song appeared on the live album “Рождённый в СССР” (Born in the USSR, 1997). This video is a solo performance on 21 November 1997 in Saint Petersburg. It speaks of civil war, of clashing truths, and of the idea that truth lies in love and mutual understanding rather than violence.',
+                excerpt: '“Truth against truth,\nFaith upon the icon,\nAnd the earth upon the flowers,\nIt is me and it is you.”',
+                attr: '— Yuri Shevchuk, “Правда на правду” (translation)',
+                note: 'You can find the full lyrics by searching Google.',
+                btn: 'Find lyrics on Google',
+                searchUrl: 'https://www.google.com/search?q=Yuri+Shevchuk+Pravda+na+pravdu+lyrics'
+            }
+        };
+
+        function setSongLang(lang) {
+            const c = songContent[lang];
+            document.getElementById('song-summary-title').textContent = c.title;
+            document.getElementById('song-summary-text').textContent = c.summary;
+            document.getElementById('song-excerpt').textContent = c.excerpt;
+            document.getElementById('song-attribution').textContent = c.attr;
+            document.getElementById('song-search-note').textContent = c.note;
+            document.getElementById('song-search-btn').textContent = c.btn;
+            document.getElementById('song-search-link').href = c.searchUrl;
+
+            ['ru', 'fr', 'en'].forEach(l => {
+                const btn = document.getElementById('lang-btn-' + l);
+                if (l === lang) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white';
+                }
+            });
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderExpressions();
+            renderDialogue();
+        });
+    </script>
+</body>
+</html>

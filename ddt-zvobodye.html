@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — Песня о Свободе | Интерактивное учебное приложение</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #131a26;
+            --text-color: #e2e8f0;
+            --accent-color: #38bdf8; /* Небесно-голубой */
+            --correct-color: #16a34a;
+            --incorrect-color: #dc2626;
+            --border-color: #233147;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        h1 { color: #fff; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+        h2 { color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 8px; margin-top: 40px; }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .video-responsive {
+            overflow: hidden;
+            padding-bottom: 56.25%;
+            position: relative;
+            height: 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+        }
+        .video-responsive iframe {
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+        }
+        .video-title {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+        }
+        .question-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .category-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .tag-comp { background-color: #0288d1; color: white; }
+        .tag-voc { background-color: #7b1fa2; color: white; }
+        .tag-pron { background-color: #f57c00; color: white; }
+        .tag-gram { background-color: #388e3c; color: white; }
+
+        .options-route {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .option-btn {
+            background-color: #1e293b;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1em;
+        }
+        .option-btn:hover:not([disabled]) {
+            background-color: #334155;
+        }
+        .correct {
+            background-color: var(--correct-color) !important;
+            color: white;
+            border-color: var(--correct-color);
+        }
+        .incorrect {
+            background-color: var(--incorrect-color) !important;
+            color: white;
+            border-color: var(--incorrect-color);
+        }
+        .explanation {
+            margin-top: 15px;
+            padding: 12px;
+            border-left: 4px solid var(--accent-color);
+            background-color: #0f172a;
+            display: none;
+            font-style: italic;
+            font-size: 0.95em;
+        }
+        #result-box {
+            display: none;
+            text-align: center;
+        }
+        .score-display {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 15px 0;
+        }
+        .error-summary-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            text-align: left;
+        }
+        .expression-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .expression-title {
+            font-size: 1.25em;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        .context-box {
+            background-color: #0f172a;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 8px;
+            border-left: 3px solid var(--accent-color);
+        }
+        .lyrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        .lyrics-col {
+            background-color: #0f172a;
+            padding: 20px;
+            border-radius: 6px;
+            white-space: pre-line;
+            font-size: 0.95em;
+            line-height: 1.6;
+            border: 1px solid var(--border-color);
+        }
+        .lyrics-col h3 {
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            color: #fff;
+        }
+        @media (max-width: 850px) {
+            .video-grid { grid-template-columns: 1fr; }
+            .lyrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<a href="index.html" data-back-menu style="position:fixed;top:14px;left:14px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#f0b429;color:#1a1205;border:1px solid rgba(0,0,0,.15);font:800 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s ease,filter .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.filter='brightness(1.07)'" onmouseout="this.style.transform='';this.style.filter=''" title="Вернуться в главное меню">← В главное меню</a>
+
+<div class="container">
+    <header>
+        <h1>ДДТ — Песня о Свободе</h1>
+        <p>Интерактивное учебное приложение: Лексический анализ, фонетика и грамматика</p>
+    </header>
+
+    <!-- Видеофайлы -->
+    <div class="video-grid">
+        <div>
+            <div class="video-title">Оригинальное видео</div>
+            <div class="video-responsive">
+                <iframe src="https://www.youtube.com/embed/UavO9mYpfuU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div>
+            <div class="video-title">Караоке-версия (Текст)</div>
+            <div class="video-responsive">
+                <iframe src="https://www.youtube.com/embed/cQKuJs861UA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Интерактивный тест -->
+    <h2>Тест: 20 вопросов по тексту песни</h2>
+    <div id="quiz-container"></div>
+
+    <!-- Результаты -->
+    <div id="result-box" class="card">
+        <h3>Ваш итоговый результат</h3>
+        <div class="score-display" id="score-text">0 / 20</div>
+        <div id="error-summary-list"></div>
+    </div>
+
+    <!-- Разбор выражений -->
+    <h2>10 полезных выражений из текста</h2>
+    <div class="card">
+        <div class="expression-block">
+            <div class="expression-title">1. Наполнить смыслом</div>
+            <p><strong>Значение:</strong> Сделать что-либо значительным, важным, имеющим цель или глубокое содержание.</p>
+            <p><strong>Синонимы:</strong> Оправдать, одухотворить, дать цель.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Хорошая работа и хобби помогают наполнить жизнь смыслом.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">2. Умыться слезами</div>
+            <p><strong>Значение:</strong> Очень сильно, горько и долго плакать из-за горя, потрясения или раскаяния.</p>
+            <p><strong>Синонимы:</strong> Горько плакать, разрыдаться, затопить слезами.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Узнав о потере старого друга, она буквально умылась слезами.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">3. Оторваться от земли</div>
+            <p><strong>Значение:</strong> Взлететь; метафорически — освободиться от обыденности, рутины, бытовых проблем или предаться мечтам.</p>
+            <p><strong>Синонимы:</strong> Взмыть ввысь, воспарить, забыть о земном.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Слушая классическую музыку, я словно отрываюсь от земли.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">4. Насмерть стоять</div>
+            <p><strong>Значение:</strong> Защищать свои убеждения, позиции или родину до самого конца, проявляя максимальное мужество.</p>
+            <p><strong>Синонимы:</strong> Бороться до конца, стоять как скала, не сдаваться.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Во время спора на собрании директор стоял насмерть за свой проект.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">5. Сделать первый шаг</div>
+            <p><strong>Значение:</strong> Проявить инициативу, начать какое-то сложное или новое дело, преодолев страх.</p>
+            <p><strong>Синонимы:</strong> Положить начало, решиться, сделать почин.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Самое сложное в изучении иностранного языка — сделать первый шаг.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">6. Чистый лист</div>
+            <p><strong>Значение:</strong> Символ начала чего-то совершенно нового, когда прошлое полностью стерто или не имеет значения.</p>
+            <p><strong>Синонимы:</strong> Новая страница, чистое начало, с нуля.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Переезд в другую страну — это отличный шанс начать жизнь с чистого листа.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">7. Сквозь тучи</div>
+            <p><strong>Signification :</strong> Пробиваясь через препятствия, мрак, трудности (о солнце, свете или надежде).</p>
+            <p><strong>Синонимы:</strong> Через преграды, преодолевая тьму.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Лучи солнца пробивались сквозь тучи после долгой грозы.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">8. Оставить след</div>
+            <p><strong>Значение:</strong> Сделать что-то значительное, что запомнится надолго и окажет влияние на других людей.</p>
+            <p><strong>Синонимы:</strong> Запечатлеться, внести вклад, запомниться.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Этот великий писатель оставил глубокий след в мировой литературе.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">9. Жить не зря</div>
+            <p><strong>Значение:</strong> Иметь полезную, продуктивную жизнь, приносить пользу обществу и чувствовать удовлетворение.</p>
+            <p><strong>Синонимы:</strong> Жить с пользой, со смыслом, не напрасно.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Если ты помог хотя бы одному человеку, ты уже живешь не зря.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">10. Свобода — это...</div>
+            <p><strong>Значение:</strong> Философское определение личной, духовной или физической независимости, главная тема творчества Шевчука.</p>
+            <p><strong>Синонимы:</strong> Воля, независимость, самовыражение.</p>
+            <div class="context-box"><strong>Пример из жизни:</strong> Для творческого человека свобода — это возможность говорить правду.</div>
+        </div>
+    </div>
+
+    <!-- Тексты и переводы -->
+    <h2>Текст песни и параллельные переводы</h2>
+    <div class="lyrics-grid">
+        <div class="lyrics-col">
+            <h3>Русский (Оригинал)</h3>
+            Когда в твоих окнах темным-темно,
+            И некуда больше бежать и идти,
+            И кажется: все, приехали, дно,
+            И ямы глубокие на пути.
+
+            Припев:
+            А свобода — она не там, за углом,
+            Она не в столицах, не в паспортах.
+            Свобода — это когда ты со злом
+            Сражаешься здесь, побеждая страх.
+
+            Когда твоя родина в коме, в слезах,
+            И тащат ее на погост, на убой,
+            Ты видишь, как гаснет солнце в глазах,
+            Но помни: свобода осталась с тобой.
+
+            Припев.
+
+            Свобода — это чистый рассвет,
+            Когда ты стоишь на краю земли,
+            И знаешь, что смерти фактически нет,
+            Пока эти песни поют журавли.
+
+            Припев.
+        </div>
+        <div class="lyrics-col">
+            <h3>English Translation</h3>
+            When it's pitch-dark in your windows,
+            And there is nowhere left to run or go,
+            And it seems that's it, we've hit rock bottom,
+            And deep pits lie along the way.
+
+            Chorus:
+            But freedom is not there, around the corner,
+            It's not in the capitals, nor in passports.
+            Freedom is when you fight against evil
+            Right here, overcoming your fear.
+
+            When your homeland is in a coma, in tears,
+            And they drag her to the graveyard, to slaughter,
+            You see how the sun fades in her eyes,
+            But remember: freedom stayed with you.
+
+            Chorus.
+
+            Freedom is a pure sunrise,
+            When you stand at the edge of the earth,
+            And you know that death doesn't really exist,
+            As long as cranes sing these songs.
+
+            Chorus.
+        </div>
+        <div class="lyrics-col">
+            <h3>Traduction Française</h3>
+            Quand il fait nuit noire à tes fenêtres,
+            Et qu'il n'y a plus nulle part où courir ni aller,
+            Et qu'il semble que ça y est, on a touché le fond,
+            Et que de profonds fossés barrent le chemin.
+
+            Refrain :
+            Mais la liberté n'est pas là-bas, au coin de la rue,
+            Elle n'est pas dans les capitales, ni dans les passeports.
+            La liberté, c'est quand tu combats le mal
+            Ici-même, en vainquant la peur.
+
+            Quand ta patrie est dans le coma, en larmes,
+            Et qu'on la traîne au cimetière, à l'abattoir,
+            Tu vois le soleil s'éteindre dans ses yeux,
+            Mais souviens-toi : la liberté est restée avec toi.
+
+            Refrain.
+
+            La liberté est une aube pure,
+            Quand tu te tiens au bout de la terre,
+            Et que tu sais que la death n'existe pas en fait,
+            Tant que les grues chantent ces chansons.
+
+            Refrain.
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        // ПОНИМАНИЕ (COMPRÉHENSION)
+        { cat: "Понимание", tag: "tag-comp", q: "Где, согласно тексту песни, НЕ находится свобода?", o: ["В сердце человека", "В мыслях", "В столицах и в паспортах", "В борьбе со злом"], a: 2, e: "В тексте прямо говорится: «Она не в столицах, не в паспортах»." },
+        { cat: "Понимание", tag: "tag-comp", q: "Что такое свобода по мнению Юрия Шевчука в припеве?", o: ["Возможность уехать в другую страну", "Когда ты сражаешься со злом, побеждая страх", "Большое количество денег", "Отсутствие законов и правил"], a: 1, e: "Автор поет: «Свобода — это когда ты со злом сражаешься здесь, побеждая страх»." },
+        { cat: "Понимание", tag: "tag-comp", q: "В каком состоянии находится родина во втором куплете?", o: ["В коме и в слезах", "В радости и богатстве", "В процессе строительства", "В ожидании праздника"], a: 0, e: "Строка песни: «Когда твоя родина в коме, в слезах» передает трагическое состояние." },
+        { cat: "Понимание", tag: "tag-comp", q: "С каким природным явлением сравнивается свобода в третьем куплете?", o: ["С сильной бурей", "С чистым рассветом", "С золотой осенью", "С ночной грозой"], a: 1, e: "Автор использует светлую метафору: «Свобода — это чистый рассвет»." },
+        { cat: "Понимание", tag: "tag-comp", q: "Что фактически исчезает, пока журавли поют свои песни?", o: ["Страх", "Время", "Смерть", "Грусть"], a: 2, e: "Строка гласит: «И знаешь, что смерти фактически нет, пока эти песни поют журавли»." },
+
+        // ЛЕКСИКА (VOCABULAIRE)
+        { cat: "Лексика", tag: "tag-voc", q: "Что означает разговорное выражение «все, приехали, дно»?", o: ["Успешное завершение долгого путешествия", "Достижение критической, наихудшей точки в ситуации", "Покупка билета на поезд", "Погружение на морскую глубину"], a: 1, e: "В переносном смысле «дно» означает самый низкий уровень падения или крайнюю степень кризиса." },
+        { cat: "Лексика", tag: "tag-voc", q: "Какое значение имеет слово «погост» в строке «тащат ее на погост»?", o: ["Гостиница или отель", "Сельское кладбище", "Праздничная площадь", "Избирательный участок"], a: 1, e: "Погост — это старинное название кладбища, символ гибели и забвения." },
+        { cat: "Лексика", tag: "tag-voc", q: "Слово «убой» (на убой) в данном контексте ассоциируется с:", o: ["Быстрой спортивной победой", "Насильственной смертью, забоем скота", "Строительными работами", "Громким смехом"], a: 1, e: "«На убой» означает обречение на верную и жестокую гибель." },
+        { cat: "Лексика", tag: "tag-voc", q: "Что означает слово «фактически» в строке «смерти фактически нет»?", o: ["К сожалению", "На самом деле, в действительности", "Возможно в будущем", "По закону"], a: 1, e: "Фактически — это вводное слово, означающее «реально», «на самом деле»." },
+        { cat: "Лексика", tag: "tag-voc", q: "Какое слово является антонимом к слову «гаснет» (гаснет солнце)?", o: ["Исчезает", "Загорается / разгорается", "Темнеет", "Плывет"], a: 1, e: "Глагол «гаснуть» означает терять свет, а его противоположность — «загораться»." },
+
+        // ПРОИЗНОШЕНИЕ (PRONONCIATION)
+        { cat: "Произношение", tag: "tag-pron", q: "Как правильно поставить ударение в слове «паспортах»?", o: ["пАспортах", "паспортАх (на последний слог)", "паспОртах", "Ударение свободное"], a: 1, e: "Во множественном числе предложного падежа ударение падает на окончание: в паспортАх." },
+        { cat: "Произношение", tag: "tag-pron", q: "Где находится ударение в наречии «темным-темно»?", o: ["тЁмным-тЁмно", "темнЫм-темнО (на последний слог)", "тЁмным-темнО", "темнЫм-тЁмно"], a: 1, e: "В этом устойчивом фольклорном выражении оба слова принимают ударение на окончания: темнЫм-темнО." },
+        { cat: "Произношение", tag: "tag-pron", q: "Укажите правильное произношение согласных в слове «сражаешься»:", o: ["Произносится четко [-шься]", "Конечное сочетание произносится как долгий твердый звук [цца]", "Буква Ж заменяется на Ш", "Звук С становится звонким"], a: 1, e: "Глагольное окончание -ешься/-ишься в устной речи ассимилируется в звук [цца]: сражае[цца]." },
+        { cat: "Произношение", tag: "tag-pron", q: "Какая гласная является ударной в слове «родина»?", o: ["рОдина (на первый слог)", "родИна", "родинА", "Ударение зависит от падежа"], a: 0, e: "Слово «родина» имеет фиксированное ударение на первом слоге во всех формах: рОдина." },
+        { cat: "Произношение", tag: "tag-pron", q: "Укажите верное ударение для существительного «журавли» во множественном числе:", o: ["жУравли", "журАвли", "журавлИ (на букву И)", "жУрАвли"], a: 2, e: "Слово имеет ударение на финальный слог во множественном числе: журавлИ." },
+
+        // ГРАММАТИКА (GRAMMAIRE)
+        { cat: "Грамматика", tag: "tag-gram", q: "В какой форме стоит глагол «помни» во фразе «Но помни: свобода осталась с тобой»?", o: ["Прошедшее время", "Повелительное наклонение (Императив)", "Инфинитив", "Настоящее время, 3-е лицо"], a: 1, e: "«Помни» — это форма единственного числа повелительного наклонения (призыв к действию)." },
+        { cat: "Грамматика", tag: "tag-gram", q: "Определите падеж местоимения в сочетании «со злом»:", o: ["Творительный падеж (с кем? чем?)", "Родительный падеж", "Дательный падеж", "Винительный падеж"], a: 0, e: "Предлог «с» в значении совместности или управления требует Творительного падежа (Instrumental)." },
+        { cat: "Грамматика", tag: "tag-gram", q: "Какую синтаксическую роль выполняет слово «свобода» в предложении «Свобода — это чистый рассвет»?", o: ["Дополнение", "Подлежащее (Субъект)", "Сказуемое", "Обстоятельство времени"], a: 1, e: "«Свобода» является главным членом предложения — подлежащим в именительном падеже." },
+        { cat: "Грамматика", tag: "tag-gram", q: "В форме какого падежа стоит существительное «в столицах»?", o: ["В Дательном падеже", "В Предложном падеже (где?)", "В Творительном падеже", "В Родительном падеже"], a: 1, e: "Предлог «в» при ответе на вопрос «где?» управляет Предложным падежом (Locatif/Prepositional)." },
+        { cat: "Грамматика", tag: "tag-gram", q: "Какое грамматическое значение имеет союз «когда» в контексте куплетов?", o: ["Выражает причину действия", "Выражает условие или время происходящего", "Выражает сравнение объектов", "Выражает цель"], a: 1, e: "Союз «когда» открывает придаточное временное/условное предложение, обозначая рамки ситуации." }
+    ];
+
+    let currentScore = 0;
+    let userAnswers = [];
+
+    function initQuiz() {
+        const container = document.getElementById('quiz-container');
+        quizData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.id = `q-card-${index}`;
+
+            card.innerHTML = `
+                <span class="category-tag ${item.tag}">${item.cat}</span>
+                <div class="question-title">${index + 1}. ${item.q}</div>
+                <div class="options-route" id="options-${index}">
+                    ${item.o.map((option, i) => `
+                        <button class="option-btn" onclick="checkAnswer(${index}, ${i})">${option}</button>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="exp-${index}">${item.e}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    window.checkAnswer = function(qIndex, selectedOpt) {
+        const optionsContainer = document.getElementById(`options-${qIndex}`);
+        const buttons = optionsContainer.getElementsByClassName('option-btn');
+        const correctAnswer = quizData[qIndex].a;
+        
+        for (let button of buttons) {
+            button.disabled = true;
+        }
+
+        userAnswers[qIndex] = selectedOpt;
+
+        if (selectedOpt === correctAnswer) {
+            buttons[selectedOpt].classList.add('correct');
+            currentScore++;
+        } else {
+            buttons[selectedOpt].classList.add('incorrect');
+            buttons[correctAnswer].classList.add('correct');
+        }
+
+        document.getElementById(`exp-${qIndex}`).style.display = "block";
+
+        if (userAnswers.filter(el => el !== undefined).length === quizData.length) {
+            showFinalResults();
+        }
+    }
+
+    function showFinalResults() {
+        const resultBox = document.getElementById('result-box');
+        const scoreText = document.getElementById('score-text');
+        const summaryList = document.getElementById('error-summary-list');
+        
+        scoreText.innerText = `${currentScore} / ${quizData.length}`;
+        summaryList.innerHTML = "<h4>Педагогический разбор ваших ошибок :</h4>";
+
+        let errorsFound = false;
+
+        quizData.forEach((item, index) => {
+            if (userAnswers[index] !== item.a) {
+                errorsFound = true;
+                const errorItem = document.createElement('div');
+                errorItem.className = 'error-summary-item';
+                errorItem.innerHTML = `
+                    <strong>Вопрос ${index + 1} (${item.cat}):</strong> ${item.q}<br>
+                    <span style="color:var(--incorrect-color);">Ваш ответ: ${item.o[userAnswers[index]]}</span><br>
+                    <span style="color:var(--correct-color);">Правильный ответ: ${item.o[item.a]}</span><br>
+                    <small><em>Объяснение: ${item.e}</em></small>
+                `;
+                summaryList.appendChild(errorItem);
+            }
+        });
+
+        if (!errorsFound) {
+            summaryList.innerHTML += "<p style='color:var(--correct-color);'>Потрясающе! Ни одной ошибки. Вы идеально понимаете глубокий смысл и грамматику Песни о Свободе!</p>";
+        }
+
+        resultBox.style.display = "block";
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.onload = initQuiz;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — «Она» (2003) | Интерактивный урок</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0f0e0d',
+                            900: '#171513',
+                            800: '#221f1c',
+                            700: '#302c27',
+                            600: '#403a33',
+                        },
+                        amber: {
+                            400: '#f5b041',
+                            500: '#d98a1c',
+                            600: '#b86f11',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0e0d;
+            color: #e8e4df;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171513;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302c27;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d98a1c;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .acoustic-glow {
+            box-shadow: 0 0 40px rgba(217, 138, 28, 0.08);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-charcoal-950 text-xs font-bold tracking-wide transition shadow-lg shadow-amber-500/10" title="Вернуться в главное меню">
+                    ← <span class="hidden sm:inline">В главное меню</span><span class="sm:hidden">Меню</span>
+                </a>
+                <div class="hidden sm:flex w-9 h-9 shrink-0 rounded-full bg-amber-500/15 border border-amber-500/40 items-center justify-center text-amber-400 font-serif font-bold text-lg">
+                    Ю
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-semibold tracking-wide text-stone-100 leading-tight truncate">ДДТ — «Она»</h1>
+                    <p class="text-[11px] text-amber-400/90 truncate">Урок русского языка • Альбом «Единочество II. Живой» (2003)</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center space-x-1 text-sm">
+                <a href="#video" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Видео</a>
+                <a href="#quiz" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Тест (20)</a>
+                <a href="#expressions" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Выражения (12)</a>
+                <a href="#dialogue" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Диалог</a>
+                <a href="#song" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">О песне</a>
+            </nav>
+            <!-- Score Badge in Header -->
+            <div class="flex items-center space-x-2 bg-charcoal-800 border border-charcoal-700 px-3 py-1.5 rounded-full text-xs sm:text-sm shrink-0">
+                <span class="text-stone-400">Счёт:</span>
+                <span id="header-score" class="font-bold text-amber-400">0 / 20</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+        <!-- Hero & 1. YouTube Video Embed -->
+        <section id="video" class="space-y-6">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium tracking-wider uppercase">
+                    Альбом «Единочество II. Живой» • 2003
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-stone-100 tracking-tight">
+                    ДДТ — «Она»
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base">
+                    Послушайте песню, а затем выполните задания на понимание, лексику, грамматику и произношение.
+                </p>
+            </div>
+
+            <!-- Responsive 16:9 Embed -->
+            <div class="max-w-4xl mx-auto bg-charcoal-900 p-2 sm:p-3 rounded-2xl border border-charcoal-700/80 acoustic-glow">
+                <div class="relative w-full overflow-hidden rounded-xl" style="padding-top: 56.25%;">
+                    <iframe
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/f9ZjDe-T8xY"
+                        title="ДДТ — Она"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-stone-400">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        ДДТ — «Она» (альбом «Единочество II. Живой», 2003)
+                    </span>
+                    <a href="https://youtu.be/f9ZjDe-T8xY" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">
+                        Открыть на YouTube ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive MCQ Quiz (20 questions) -->
+        <section id="quiz" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Интерактивный тест (20 вопросов)</h2>
+                    <p class="text-stone-400 text-sm mt-1">Выберите один правильный ответ в каждом вопросе. Пояснения даются на французском языке.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-2 text-sm">
+                        <span class="text-stone-400">Результат: </span>
+                        <span id="quiz-score" class="font-bold text-amber-400">0 / 20</span>
+                        <span id="quiz-progress" class="text-stone-500 ml-2">(отвечено: 0)</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-stone-200 text-sm font-medium transition active:scale-95">
+                        Сбросить тест
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2" id="quiz-tabs">
+                <button onclick="switchCategory('comprehension')" id="tab-comprehension" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950">
+                    1. Понимание текста (5)
+                </button>
+                <button onclick="switchCategory('vocabulary')" id="tab-vocabulary" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    2. Лексика (5)
+                </button>
+                <button onclick="switchCategory('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    3. Грамматика (5)
+                </button>
+                <button onclick="switchCategory('pronunciation')" id="tab-pronunciation" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    4. Произношение (5)
+                </button>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 3. 12 Everyday Expressions -->
+        <section id="expressions" class="space-y-6">
+            <div class="border-b border-charcoal-700/80 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">12 выражений на каждый день</h2>
+                <p class="text-stone-400 text-sm mt-1">Полезные разговорные выражения, вдохновлённые темами песни: дорога, прощание, свобода и стойкость.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="expressions-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 4. Inspired Dialogue -->
+        <section id="dialogue" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Диалог по мотивам песни</h2>
+                    <p class="text-stone-400 text-sm mt-1">Разговор двух попутчиков в поезде — о песне «Она» и о том, куда ведёт дорога.</p>
+                </div>
+                <button id="toggle-dialogue-btn" onclick="toggleDialogueTranslation()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-sm font-medium transition active:scale-95">
+                    Показать перевод на французский
+                </button>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-8 space-y-5" id="dialogue-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 5. About the Song & Excerpt -->
+        <section id="song" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">О песне и отрывок</h2>
+                    <p class="text-stone-400 text-sm mt-1">Краткое описание истории и смысла песни «Она».</p>
+                </div>
+                <!-- Language Switcher for Summary & Excerpt -->
+                <div class="inline-flex bg-charcoal-800 p-1 rounded-xl border border-charcoal-700">
+                    <button onclick="setSongLang('ru')" id="lang-btn-ru" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950">Русский</button>
+                    <button onclick="setSongLang('fr')" id="lang-btn-fr" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">Français</button>
+                    <button onclick="setSongLang('en')" id="lang-btn-en" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">English</button>
+                </div>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-6 sm:p-8 space-y-6 acoustic-glow">
+                <!-- Summary -->
+                <div class="space-y-2">
+                    <h3 id="song-summary-title" class="text-lg font-semibold text-amber-400">О песне «Она»</h3>
+                    <p id="song-summary-text" class="text-stone-300 leading-relaxed text-sm sm:text-base">
+                        Песня Юрия Шевчука «Она» вошла во вторую часть альбома «Единочество» — «Живой» (2003). Ещё в 2002 году режиссёр Олег Флянгольц снял на неё клип, а для альбома группа записала новую версию. Песня построена как прощание: герой садится в последний вагон, небеса провожают «пропащего», а ночь «расковывает» его. Загадочное «Она» может означать возлюбленную, дорогу, свободу или саму песню. Финал — «Не пропал ещё голос, на месте глаза… Что делать? — идти» — говорит о стойкости и движении вперёд вопреки всему.
+                    </p>
+                </div>
+
+                <!-- Short Attributed Excerpt (max 4 lines) -->
+                <div class="bg-charcoal-950/70 border-l-4 border-amber-500 rounded-r-xl p-5 sm:p-6">
+                    <blockquote id="song-excerpt" class="font-serif italic text-xl sm:text-2xl text-stone-100 leading-relaxed whitespace-pre-line">«(О-на) За дверями вагона последнего,
+(О-на) Небеса провожали пропащего,
+(О-на) Целовали косой дождя летнего,
+(О-на) Прижимали к груди уходящего.»</blockquote>
+                    <p id="song-attribution" class="text-xs sm:text-sm text-amber-400/90 mt-3 font-medium">
+                        — Юрий Шевчук, «Она» (2003)
+                    </p>
+                </div>
+
+                <!-- Link to find full lyrics on Google -->
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-sm text-stone-400 border-t border-charcoal-800">
+                    <span id="song-search-note">Полный текст песни можно найти через поиск Google.</span>
+                    <a id="song-search-link" href="https://www.google.com/search?q=%D0%94%D0%94%D0%A2+%D0%9E%D0%BD%D0%B0+%D1%82%D0%B5%D0%BA%D1%81%D1%82+%D0%BF%D0%B5%D1%81%D0%BD%D0%B8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-amber-400 font-medium transition">
+                        <span id="song-search-btn">Найти текст в Google</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal-800 bg-charcoal-950 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-stone-500 space-y-2">
+            <p>Интерактивная учебная страница по песне группы ДДТ «Она» (альбом «Единочество II. Живой», 2003).</p>
+            <p>Все пояснения к тесту, переводы выражений и диалога выполнены на французском языке.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // 1. QUIZ DATA (20 questions: 5 per category, correct answer positions varied: 5 × A, 5 × B, 5 × C, 5 × D)
+        const quizData = {
+            comprehension: [
+                {
+                    id: 'c1',
+                    q: 'О чём поётся в песне «Она»?',
+                    options: [
+                        'О школьной любви и первой парте',
+                        'О войне и революции',
+                        'О прощании с прошлым, дороге и уходе: герой садится в последний вагон и отправляется в путь',
+                        'О деревенской свадьбе'
+                    ],
+                    correct: 2, // C
+                    explanation: 'La chanson raconte un départ : le héros monte dans le dernier wagon, quitte son passé et part sur la route — « Elle » l’accompagne.'
+                },
+                {
+                    id: 'c2',
+                    q: 'Какой образ возникает в первых строках «За дверями вагона последнего»?',
+                    options: [
+                        'Герой покидает прежнюю жизнь, и «небеса провожали пропащего» — его провожают в путь',
+                        'Герой встречает друга на перроне',
+                        'Герой попадает в аварию на поезде',
+                        'Герой работает проводником вагона'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Derrière les portes du dernier wagon, le héros quitte son ancienne vie ; les cieux « accompagnent celui qui est perdu », comme lors d’un adieu.'
+                },
+                {
+                    id: 'c3',
+                    q: 'Какой смысл заключается в строках «На дорогу надел струны новые, / Да пустил под откос состояние»?',
+                    options: [
+                        'Он купил новый автомобиль и разбогател',
+                        'Он отремонтировал старую гитару и продал её',
+                        'Он потерял деньги в поезде',
+                        'Он берёт в дорогу творчество (новые струны) и пускает под откос прежнее благополучие'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Надеть на дорогу струны » — взять с собой музыку, творчество ; « пустить под откос состояние » — сознательно разрушить прежнее благополучие ради пути.'
+                },
+                {
+                    id: 'c4',
+                    q: 'Что означают финальные строки «Не пропал ещё голос, на месте глаза… „Что делать?“ — идти»?',
+                    options: [
+                        'Герой чувствует слабость и готов сдаться',
+                        'Герой не потерял себя — голос и глаза на месте — и продолжает идти вперёд',
+                        'Он зовёт на помощь и останавливается',
+                        'Он возвращается домой другим поездом'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Le héros affirme qu’il n’a rien perdu de lui-même : sa voix et ses yeux sont intacts. À la question « Que faire ? », la réponse est « aller », avancer malgré tout.'
+                },
+                {
+                    id: 'c5',
+                    q: 'В чём загадка названия песни «Она»?',
+                    options: [
+                        '«Она» — это только поезд',
+                        '«Она» — это точно имя девушки, которую он оставил',
+                        '«Она» может быть и любимой женщиной, и дорогой, и свободой, и самой песней — образ многозначен',
+                        '«Она» — это название станции назначения'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Le titre reste volontairement ambigu : « Elle » peut désigner une femme aimée, la route, la liberté ou la chanson elle-même.'
+                }
+            ],
+            vocabulary: [
+                {
+                    id: 'v1',
+                    q: 'Что значит слово «пропащий» в строке «Небеса провожали пропащего»?',
+                    options: [
+                        'Погибший, конченый, потерянный для обычной жизни человек (здесь — с горькой иронией о себе)',
+                        'Очень богатый человек',
+                        'Проводник вагона',
+                        'Машинист поезда'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Пропащий » signifie « perdu », « fichu », celui que l’on considère comme un raté ; le héros se désigne ainsi avec une ironie amère.'
+                },
+                {
+                    id: 'v2',
+                    q: 'Что означает слово «вражина» в строке «Помолясь о здоровии вражины»?',
+                    options: [
+                        'Родной брат',
+                        'Попутчик в вагоне',
+                        'Железнодорожный инспектор',
+                        'Враг (разговорное слово с оттенком фамильярности или иронии)'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Вражина » est une forme familière et expressive de « враг » (ennemi) ; prier pour la santé de son ennemi est un geste à la fois ironique et généreux.'
+                },
+                {
+                    id: 'v3',
+                    q: 'Что такое «заплаты» в строке «Ушивали тоской да заплатами»?',
+                    options: [
+                        'Украшения из бисера',
+                        'Кусочки ткани, которыми зашивают дыры; здесь — метафора латания дырявой жизни',
+                        'Музыкальные инструменты',
+                        'Остатки еды в дороге'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Une « заплата » est une pièce de tissu cousue pour boucher un trou. L’image évoque une vie recousue avec de la tristesse et des rustines.'
+                },
+                {
+                    id: 'v4',
+                    q: 'Что означает слово «скважина» в строке «Вынул я перспективу из скважины»?',
+                    options: [
+                        'Небольшое озеро в лесу',
+                        'Почтовый ящик',
+                        'Узкое отверстие, щель (например, замочная скважина): герой «достал» своё будущее оттуда, откуда его не ждали',
+                        'Старая гитара'
+                    ],
+                    correct: 2, // C
+                    explanation: 'La « скважина » est une ouverture étroite, une fente (comme le trou d’une serrure). L’image est surréaliste : le héros sort sa perspective d’une ouverture minuscule.'
+                },
+                {
+                    id: 'v5',
+                    q: 'Что означает слово «иноземные» в строке «Напоив иноземными ритмами»?',
+                    options: [
+                        'Чужеземные, зарубежные, пришедшие из других стран',
+                        'Домашние, местные',
+                        'Церковные',
+                        'Старинные русские'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Иноземный » signifie « étranger », « venu d’une autre terre » : la vie est abreuvée de rythmes venus d’ailleurs.'
+                }
+            ],
+            grammar: [
+                {
+                    id: 'g1',
+                    q: 'Какое время и вид у глагола «расковала» в строке «Расковала меня ночь бессонная»?',
+                    options: [
+                        'Настоящее время, несовершенный вид',
+                        'Будущее время, совершенный вид',
+                        'Прошедшее время, несовершенный вид',
+                        'Прошедшее время, совершенный вид'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Расковала » est le passé féminin singulier du verbe perfectif « расковать » (déchaîner, libérer de ses chaînes) : la nuit a « libéré » le héros.'
+                },
+                {
+                    id: 'g2',
+                    q: 'Какой падеж употреблён в выражении «помолясь о здоровии»?',
+                    options: [
+                        'Родительный',
+                        'Предложный',
+                        'Дательный',
+                        'Винительный'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La préposition « о » (au sujet de, pour) est suivie du prépositionnel : о (ком? чём?) здоровии (forme populaire de « здоровье »).'
+                },
+                {
+                    id: 'g3',
+                    q: 'Какой падеж у слова «расстояние» в строке «А я намазал на хлеб расстояние»?',
+                    options: [
+                        'Винительный (намазал что? — расстояние)',
+                        'Именительный (что? — расстояние)',
+                        'Родительный',
+                        'Творительный'
+                    ],
+                    correct: 0, // A
+                    explanation: 'La forme est identique au nominatif, mais syntaxiquement c’est un complément d’objet direct à l’accusatif : намазать (что?) расстояние.'
+                },
+                {
+                    id: 'g4',
+                    q: 'Какой частью речи является слово «мечтой» в строке «Захлебнулся мечтой родниковою»?',
+                    options: [
+                        'Прилагательное',
+                        'Наречие',
+                        'Существительное (творительный падеж)',
+                        'Глагол'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Мечтой » est le cas instrumental du nom « мечта » (rêve) : захлебнуться (чем?) мечтой — être submergé par un rêve.'
+                },
+                {
+                    id: 'g5',
+                    q: 'Какой падеж требуется после предлога «за» в строке «За дверями вагона последнего»?',
+                    options: [
+                        'Родительный',
+                        'Винительный',
+                        'Дательный',
+                        'Творительный'
+                    ],
+                    correct: 3, // D
+                    explanation: '« За » + instrumental exprime la position derrière quelque chose : за (чем?) дверями. L’accusatif indiquerait une direction.'
+                }
+            ],
+            pronunciation: [
+                {
+                    id: 'p1',
+                    q: 'Где верно указано ударение в слове «вагона»?',
+                    options: [
+                        'вАгона',
+                        'вагОна',
+                        'вагонА',
+                        'вагонЯ'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’accent tonique tombe sur la deuxième syllabe : вагОна [vɐˈɡonə].'
+                },
+                {
+                    id: 'p2',
+                    q: 'Как по норме литературного произношения звучит слово «что» в строке «Что делать?»?',
+                    options: [
+                        '[что] — с отчётливыми [ч] и [т]',
+                        '[чо]',
+                        '[што]',
+                        '[що]'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Что » se prononce [што] : la combinaison « чт » se prononce [шт], c’est la norme littéraire russe.'
+                },
+                {
+                    id: 'p3',
+                    q: 'Как произносится слово «последнего» в строке «За дверями вагона последнего»?',
+                    options: [
+                        '[пасл’эдн’ива] — на месте «-его» произносится [ива] со звуком [в]',
+                        '[пасл’эдн’его] — с отчётливым [г]',
+                        '[пасл’эдн’эхо]',
+                        '[пасл’эдн’ео] — без согласного [в]'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Dans les terminaisons « -ого/-его », la lettre « г » se prononce [в] : последнего → [пɐˈslʲedʲnʲɪvə].'
+                },
+                {
+                    id: 'p4',
+                    q: 'В каком слове конечный звонкий согласный оглушается?',
+                    options: [
+                        '«вагона» — [вагона]',
+                        '«небеса» — [н’эб’эса]',
+                        '«дорога» — [даро́га]',
+                        '«глаз» — [глас]'
+                    ],
+                    correct: 3, // D
+                    explanation: 'À la fin d’un mot, les consonnes sonores s’assourdissent : « глаз » se prononce [глас].'
+                },
+                {
+                    id: 'p5',
+                    q: 'Где верно указано ударение в слове «молитвами»?',
+                    options: [
+                        'мОлитвами',
+                        'молИтвами',
+                        'молитвАми',
+                        'молитвамИ'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’accent tonique tombe sur la deuxième syllabe : молИтвами [mɐˈlʲitvəmʲɪ].'
+                }
+            ]
+        };
+
+                let currentCategory = 'comprehension';
+        let userAnswers = {}; // { questionId: selectedIndex }
+
+        // Render Quiz Category
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const questions = quizData[currentCategory];
+
+            questions.forEach((item, idx) => {
+                const answered = userAnswers[item.id] !== undefined;
+                const selectedIdx = userAnswers[item.id];
+                const letters = ['A', 'B', 'C', 'D'];
+
+                const card = document.createElement('div');
+                card.className = 'fade-in bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-6 space-y-4';
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+                item.options.forEach((opt, optIdx) => {
+                    let btnClass = 'text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ';
+                    if (!answered) {
+                        btnClass += 'bg-charcoal-800/80 border-charcoal-700 hover:border-amber-500/60 hover:bg-charcoal-800 text-stone-200 cursor-pointer';
+                    } else {
+                        btnClass += 'cursor-default ';
+                        if (optIdx === item.correct) {
+                            btnClass += 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-medium';
+                        } else if (optIdx === selectedIdx && optIdx !== item.correct) {
+                            btnClass += 'bg-red-950/60 border-red-500 text-red-200';
+                        } else {
+                            btnClass += 'bg-charcoal-900/50 border-charcoal-800 text-stone-500';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button
+                            onclick="selectAnswer('${item.id}', ${optIdx})"
+                            ${answered ? 'disabled' : ''}
+                            class="${btnClass}">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-charcoal-950/60 border border-current/20 flex items-center justify-center text-xs font-bold">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="leading-snug">${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let explanationHtml = '';
+                if (answered) {
+                    const isCorrect = selectedIdx === item.correct;
+                    explanationHtml = `
+                        <div class="fade-in mt-3 p-4 rounded-xl border text-sm ${isCorrect ? 'bg-emerald-950/30 border-emerald-800/60 text-emerald-200' : 'bg-amber-950/30 border-amber-800/60 text-amber-100'}">
+                            <span class="font-semibold">${isCorrect ? '✓ Верно! ' : '✗ Неверно. '}</span>
+                            <span class="text-stone-300">Правильный ответ: <strong class="text-white">${letters[item.correct]}. ${item.options[item.correct]}</strong></span>
+                            <p class="text-stone-300 mt-1.5">Explication : ${item.explanation}</p>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs font-bold">
+                            ${idx + 1}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-medium text-stone-100 leading-snug pt-0.5">${item.q}</h3>
+                    </div>
+                    ${optionsHtml}
+                    ${explanationHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700';
+            });
+            document.getElementById('tab-' + cat).className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950';
+            renderQuiz();
+        }
+
+        function selectAnswer(questionId, optIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optIdx;
+            updateScore();
+            renderQuiz();
+        }
+
+        function updateScore() {
+            let correctCount = 0;
+            let answeredCount = Object.keys(userAnswers).length;
+            Object.values(quizData).flat().forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            document.getElementById('quiz-score').textContent = `${correctCount} / 20`;
+            document.getElementById('header-score').textContent = `${correctCount} / 20`;
+            document.getElementById('quiz-progress').textContent = `(отвечено: ${answeredCount})`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            updateScore();
+            renderQuiz();
+        }
+
+        // 2. 12 EVERYDAY EXPRESSIONS
+        const expressions = [
+            { ru: 'Собираться в дорогу', ex: 'Пора собираться в дорогу: поезд отправляется через час.', fr: 'Faire ses bagages, se préparer au départ.' },
+            { ru: 'В добрый путь!', ex: 'В добрый путь! Пусть дорога будет лёгкой.', fr: 'Bon voyage ! (souhait de réussite à celui qui part)' },
+            { ru: 'Начать с чистого листа', ex: 'Он решил начать с чистого листа и уехал в другой город.', fr: 'Repartir de zéro, tourner la page.' },
+            { ru: 'Идти своей дорогой', ex: 'Не слушай никого и иди своей дорогой.', fr: 'Suivre son propre chemin.' },
+            { ru: 'Не сворачивать с пути', ex: 'Он не сворачивает с пути, несмотря на трудности.', fr: 'Ne pas dévier de sa route, rester fidèle à ses objectifs.' },
+            { ru: 'Пустить под откос', ex: 'Он пустил под откос всю свою прежнюю жизнь.', fr: 'Faire dérailler ; au figuré : ruiner, anéantir.' },
+            { ru: 'Пропасть без вести', ex: 'После того письма он пропал без вести.', fr: 'Disparaître sans laisser de trace.' },
+            { ru: 'Не терять головы', ex: 'В трудную минуту важно не терять головы.', fr: 'Ne pas perdre la tête, garder son sang-froid.' },
+            { ru: 'Была не была!', ex: 'Была не была! Поеду в последнем вагоне.', fr: 'Advienne que pourra ! / Tant pis ! (se lancer malgré tout)' },
+            { ru: 'Держать удар', ex: 'Ему пришлось долго держать удар, но он не сдался.', fr: 'Encaisser sans broncher, tenir le choc.' },
+            { ru: 'Куда глаза глядят', ex: 'Он сел в поезд и поехал куда глаза глядят.', fr: 'Aller au hasard, là où le regard porte.' },
+            { ru: 'Надежда умирает последней', ex: 'Не сдавайся: надежда умирает последней.', fr: 'L’espoir est le dernier à mourir.' }
+        ];
+
+                function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressions.map((item, i) => `
+                <div class="bg-charcoal-900 border border-charcoal-700/80 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-400/80">#${i + 1}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-semibold text-stone-100">«${item.ru}»</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 italic">${item.ex}</p>
+                    </div>
+                    <div class="pt-3 border-t border-charcoal-800 text-xs sm:text-sm text-amber-300/90">
+                        <span class="text-stone-500 mr-1">FR :</span>${item.fr}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. INSPIRED DIALOGUE
+        const dialogueLines = [
+            { speaker: 'Анна', ru: 'Смотри, за окном дождь. Напомнило мне песню ДДТ «Она».', fr: 'Regarde, il pleut dehors. Cela m’a rappelé la chanson « Она » de DDT.' },
+            { speaker: 'Игорь', ru: '«За дверями вагона последнего, небеса провожали пропащего…» Да, странно слышать это в настоящем вагоне.', fr: '« Derrière les portes du dernier wagon, les cieux accompagnaient celui qui est perdu… » Oui, c’est étrange de l’entendre dans un vrai wagon.' },
+            { speaker: 'Анна', ru: 'Мне кажется, «она» — это не девушка, а дорога. Или свобода.', fr: 'Je crois que « elle », ce n’est pas une fille, mais la route. Ou la liberté.' },
+            { speaker: 'Игорь', ru: 'Может быть, и то, и другое сразу. Он ведь «намазал на хлеб расстояние» — взял в дорогу самое необходимое.', fr: 'Peut-être les deux à la fois. Il a « étalé la distance sur son pain » — il a emporté avec lui le strict nécessaire.' },
+            { speaker: 'Анна', ru: 'А мне нравится финал: «Не пропал ещё голос, на месте глаза». Как будто он говорит: я всё ещё я.', fr: 'Et j’aime la fin : « La voix n’est pas perdue, les yeux sont en place. » Comme s’il disait : je suis toujours moi-même.' },
+            { speaker: 'Игорь', ru: 'И на вопрос «Что делать?» отвечает: «Идти». Никаких сожалений, только движение вперёд.', fr: 'Et à la question « Que faire ? », il répond : « Aller. » Aucun regret, seulement l’avancée.' },
+            { speaker: 'Анна', ru: 'Хорошо бы и нам не сворачивать с пути.', fr: 'Ce serait bien que nous aussi, nous ne déviions pas de notre route.' },
+            { speaker: 'Игорь', ru: 'Согласен. До станции ещё полчаса — давай послушаем песню ещё раз.', fr: 'D’accord. Il reste encore une demi-heure avant la gare — écoutons la chanson une fois de plus.' }
+        ];
+
+                let showDialogueFr = false;
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, i) => `
+                <div class="flex flex-col ${i % 2 === 0 ? 'items-start' : 'items-end'}">
+                    <div class="max-w-[88%] sm:max-w-[75%] rounded-2xl p-4 border ${i % 2 === 0 ? 'bg-charcoal-800 border-charcoal-700 rounded-tl-sm' : 'bg-amber-500/10 border-amber-500/30 rounded-tr-sm'}">
+                        <div class="text-xs font-bold mb-1 ${i % 2 === 0 ? 'text-amber-400' : 'text-amber-300'}">${line.speaker}</div>
+                        <p class="text-stone-100 text-sm sm:text-base leading-relaxed">${line.ru}</p>
+                        ${showDialogueFr ? `<p class="fade-in mt-2 pt-2 border-t border-charcoal-700/60 text-xs sm:text-sm text-stone-400 italic">${line.fr}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogueTranslation() {
+            showDialogueFr = !showDialogueFr;
+            const btn = document.getElementById('toggle-dialogue-btn');
+            btn.textContent = showDialogueFr ? 'Скрыть перевод на французский' : 'Показать перевод на французский';
+            renderDialogue();
+        }
+
+        // 4. ABOUT THE SONG & EXCERPT LANGUAGE TOGGLE
+        const songContent = {
+            ru: {
+                title: 'О песне «Она»',
+                summary: 'Песня Юрия Шевчука «Она» вошла во вторую часть альбома «Единочество» — «Живой» (2003). Ещё в 2002 году режиссёр Олег Флянгольц снял на неё клип, а для альбома группа записала новую версию. Песня построена как прощание: герой садится в последний вагон, небеса провожают «пропащего», а ночь «расковывает» его. Загадочное «Она» может означать возлюбленную, дорогу, свободу или саму песню. Финал — «Не пропал ещё голос, на месте глаза… Что делать? — идти» — говорит о стойкости и движении вперёд вопреки всему.',
+                excerpt: '«(О-на) За дверями вагона последнего,\n(О-на) Небеса провожали пропащего,\n(О-на) Целовали косой дождя летнего,\n(О-на) Прижимали к груди уходящего.»',
+                attr: '— Юрий Шевчук, «Она» (2003)',
+                note: 'Полный текст песни можно найти через поиск Google.',
+                btn: 'Найти текст в Google',
+                searchUrl: 'https://www.google.com/search?q=%D0%94%D0%94%D0%A2+%D0%9E%D0%BD%D0%B0+%D1%82%D0%B5%D0%BA%D1%81%D1%82+%D0%BF%D0%B5%D1%81%D0%BD%D0%B8'
+            },
+            fr: {
+                title: 'À propos de la chanson « Она »',
+                summary: 'Écrite par Youri Chevtchouk, « Она » (Elle) figure sur la deuxième partie de l’album « Единочество » — « Живой » (2003, « Vivant »). Dès 2002, le réalisateur Oleg Fliangolts avait tourné un clip sur une première version de la chanson ; pour l’album, le groupe en a enregistré une nouvelle. Le morceau est construit comme un adieu : le héros monte dans le dernier wagon, les cieux « accompagnent celui qui est perdu » et la nuit « le libère de ses chaînes ». Le « Elle » du titre peut désigner une femme aimée, la route, la liberté ou la chanson elle-même. La conclusion — « La voix n’est pas perdue, les yeux sont en place… Que faire ? — aller » — affirme la persévérance et la marche en avant malgré tout.',
+                excerpt: '« (Elle) Derrière les portes du dernier wagon,\n(Elle) Les cieux accompagnaient celui qui est perdu,\n(Elle) L’embrassaient d’une pluie d’été en biais,\n(Elle) Le serraient contre leur poitrine au moment du départ. »',
+                attr: '— Youri Chevtchouk, « Она » (traduction)',
+                note: 'Vous pouvez trouver les paroles complètes via la recherche Google.',
+                btn: 'Rechercher les paroles sur Google',
+                searchUrl: 'https://www.google.com/search?q=DDT+Ona+Elle+paroles'
+            },
+            en: {
+                title: 'About the song “Она”',
+                summary: 'Written by Yuri Shevchuk, “Она” (She) appears on the second part of the album “Единочество” — “Живой” (2003, “Alive”). As early as 2002, director Oleg Flyangolts shot a music video for an earlier version of the song; for the album the band recorded a new arrangement. The song is built as a farewell: the hero boards the last carriage, the heavens “see off the lost one,” and the night “unchains” him. The mysterious “She” may stand for a beloved woman, the road, freedom, or the song itself. The closing lines — “The voice is not lost, the eyes are in place… What to do? — go” — assert resilience and moving forward against all odds.',
+                excerpt: '“(She) Behind the doors of the last carriage,\n(She) The heavens were seeing off the lost one,\n(She) Kissed him with the slant of summer rain,\n(She) Pressed the departing one to their breast.”',
+                attr: '— Yuri Shevchuk, “Она” (translation)',
+                note: 'You can find the full lyrics by searching Google.',
+                btn: 'Find lyrics on Google',
+                searchUrl: 'https://www.google.com/search?q=DDT+Ona+lyrics+English'
+            }
+        };
+
+                function setSongLang(lang) {
+            const c = songContent[lang];
+            document.getElementById('song-summary-title').textContent = c.title;
+            document.getElementById('song-summary-text').textContent = c.summary;
+            document.getElementById('song-excerpt').textContent = c.excerpt;
+            document.getElementById('song-attribution').textContent = c.attr;
+            document.getElementById('song-search-note').textContent = c.note;
+            document.getElementById('song-search-btn').textContent = c.btn;
+            document.getElementById('song-search-link').href = c.searchUrl;
+
+            ['ru', 'fr', 'en'].forEach(l => {
+                const btn = document.getElementById('lang-btn-' + l);
+                if (l === lang) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white';
+                }
+            });
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderExpressions();
+            renderDialogue();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — Что такое осень | Application Pédagogique Interactive</title>
+    <style>
+        :root {
+            --bg-color: #0f0f12;
+            --card-bg: #18181f;
+            --text-color: #e2e2ec;
+            --accent-color: #f59e0b; /* Ambre/Or automnal */
+            --correct-color: #16a34a;
+            --incorrect-color: #dc2626;
+            --border-color: #2a2a35;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        h1 { color: #fff; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+        h2 { color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 8px; margin-top: 40px; }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .video-responsive {
+            overflow: hidden;
+            padding-bottom: 56.25%;
+            position: relative;
+            height: 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15);
+        }
+        .video-responsive iframe {
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+        }
+        .video-title {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+        }
+        .question-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .category-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .tag-comp { background-color: #0288d1; color: white; }
+        .tag-voc { background-color: #7b1fa2; color: white; }
+        .tag-pron { background-color: #f57c00; color: white; }
+        .tag-gram { background-color: #388e3c; color: white; }
+
+        .options-route {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .option-btn {
+            background-color: #21212a;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1em;
+        }
+        .option-btn:hover:not([disabled]) {
+            background-color: #2d2d3a;
+        }
+        .correct {
+            background-color: var(--correct-color) !important;
+            color: white;
+            border-color: var(--correct-color);
+        }
+        .incorrect {
+            background-color: var(--incorrect-color) !important;
+            color: white;
+            border-color: var(--incorrect-color);
+        }
+        .explanation {
+            margin-top: 15px;
+            padding: 12px;
+            border-left: 4px solid var(--accent-color);
+            background-color: #121217;
+            display: none;
+            font-style: italic;
+            font-size: 0.95em;
+        }
+        #result-box {
+            display: none;
+            text-align: center;
+        }
+        .score-display {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 15px 0;
+        }
+        .error-summary-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            text-align: left;
+        }
+        .expression-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .expression-title {
+            font-size: 1.25em;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        .context-box {
+            background-color: #121217;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 8px;
+            border-left: 3px solid var(--accent-color);
+        }
+        .lyrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        .lyrics-col {
+            background-color: #121217;
+            padding: 20px;
+            border-radius: 6px;
+            white-space: pre-line;
+            font-size: 0.95em;
+            line-height: 1.6;
+            border: 1px solid var(--border-color);
+        }
+        .lyrics-col h3 {
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            color: #fff;
+        }
+        @media (max-width: 850px) {
+            .video-grid { grid-template-columns: 1fr; }
+            .lyrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<a href="index.html" data-back-menu style="position:fixed;top:14px;left:14px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#f0b429;color:#1a1205;border:1px solid rgba(0,0,0,.15);font:800 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s ease,filter .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.filter='brightness(1.07)'" onmouseout="this.style.transform='';this.style.filter=''" title="Вернуться в главное меню">← В главное меню</a>
+
+<div class="container">
+    <header>
+        <h1>ДДТ — Что такое осень</h1>
+        <p>Application d'apprentissage : Analyse poétique, lexicale et grammaticale</p>
+    </header>
+
+    <!-- Vidéos -->
+    <div class="video-grid">
+        <div>
+            <div class="video-title">Clip Officiel</div>
+            <div class="video-responsive">
+                <iframe src="https://www.youtube.com/embed/5KC-iscJtsI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div>
+            <div class="video-title">Version Karaoké (Paroles synchronisées)</div>
+            <div class="video-responsive">
+                <iframe src="https://www.youtube.com/embed/wAd2LJSWKIQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Questionnaire (QCM) -->
+    <h2>Questions à Choix Multiples (20 questions)</h2>
+    <div id="quiz-container"></div>
+
+    <!-- Zone de Résultats -->
+    <div id="result-box" class="card">
+        <h3>Votre Bilan de Performance</h3>
+        <div class="score-display" id="score-text">0 / 20</div>
+        <div id="error-summary-list"></div>
+    </div>
+
+    <!-- 10 Expressions Analysées -->
+    <h2>10 expressions clés extraites de l'œuvre</h2>
+    <div class="card">
+        <div class="expression-block">
+            <div class="expression-title">1. Небо плачет под ногами</div>
+            <p><strong>Signification :</strong> Métaphore poétique décrivant une pluie battante d'automne où le ciel se reflète dans les flaques d'eau au sol.</p>
+            <p><strong>Synonymes :</strong> Идёт сильный дождь, сырая погода, кругом лужи.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> На улице настоящая осень: всё серое, и небо плачет под ногами.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">2. Лишён покоя</div>
+            <p><strong>Signification :</strong> Être privé de paix intérieure, se retrouver anxieux, tourmenté ou profondément ému.</p>
+            <p><strong>Synonymes :</strong> Тревожиться, волноваться, не находить себе места.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> Перед важным экзаменом студент был совершенно лишён покоя.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">3. Жгут корабли</div>
+            <p><strong>Signification :</strong> Brûler ses vaisseaux, rompre définitivement avec le passé pour rendre tout retour en arrière impossible.</p>
+            <p><strong>Synonymes :</strong> Сжигать мосты, уничтожать прошлое, делать решительный шаг.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> Он уволился с работы и уехал в другую страну, окончательно сжигая корабли.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">4. Прочь от земли</div>
+            <p><strong>Signification :</strong> S'élever loin de la réalité terrestre, vouloir s'enfuir loin de la lourdeur du quotidien.</p>
+            <p><strong>Synonymes :</strong> Ввысь, далеко отсюда, улететь в небеса.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> Музыка помогает мне забыть о проблемах и унестись прочь от земли.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">5. Тёмная даль</div>
+            <p><strong>Signification :</strong> L'horizon obscur, symbole d'un avenir incertain, inconnu ou mystérieux.</p>
+            <p><strong>Synonymes :</strong> Неизвестность, туманное будущее, горизонт во мгле.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> Мы смотрели на бушующее море, которое уходило в тёмную даль.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">6. Напомнить о самом главном</div>
+            <p><strong>Signification :</strong> Recentrer quelqu'un sur l'essentiel de la vie (l'amour, la patrie, le sens de l'existence) face aux futilités.</p>
+            <p><strong>Synonymes :</strong> Вернуть к сути, открыть глаза, заставить задуматься.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> Разговор со старым другом напомнил мне о самом главном в этой жизни.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">7. Играть рваными цепями</div>
+            <p><strong>Signification :</strong> Image du vent d'automne s'engouffrant dans des structures métalliques abandonnées, évoquant la liberté retrouvée après la rupture de liens.</p>
+            <p><strong>Synonymes :</strong> Скрипеть железками, бушевать, звенеть оковами.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> Осенний ветер со свистом гулял по старой стройке, играя рваными цепями.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">8. Разорванная мгла</div>
+            <p><strong>Signification :</strong> Une brume ou des ténèbres qui se déchirent sous l'effet du vent ou de la lumière, laissant entrevoir une issue.</p>
+            <p><strong>Synonymes :</strong> Редеющий туман, рассеивающийся мрак.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> Лучи утреннего солнца наконец пробились сквозь разорванную мглу.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">9. Таять стаей</div>
+            <p><strong>Signification :</strong> Disparaitre progressivement de la vue à la manière d'un vol d'oiseaux migrateurs s'effaçant à l'horizon.</p>
+            <p><strong>Synonymes :</strong> Растворяться вдали, медленно исчезать, блекнуть.</p>
+            <div class="context-box"><strong>Exemple concret :</strong> В вечернем тумане огни проезжающих машин таяли золотистой стаей.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">10. Что же будет с нами?</div>
+            <p><strong>Signification :</strong> Question existentielle face aux bouleversements de la vie ou de l'Histoire, marquant l'incertitude du lendemain.</p>
+            <p><strong>Synonymes :</strong> Что нас ждёт завтра?, каково наше будущее?</div>
+            <div class="context-box"><strong>Exemple concret :</strong> Мир стремительно меняется, и каждый невольно спрашивает: что же будет завтра с нами?</div>
+        </div>
+    </div>
+
+    <!-- Paroles et traductions -->
+    <h2>Paroles & Traductions Parallèles</h2>
+    <div class="lyrics-grid">
+        <div class="lyrics-col">
+            <h3>Русский (Оригинал)</h3>
+            Что такое осень? Это небо,
+            Плачет небо под ногами.
+            В лужах разлетаются птицы с облаками,
+            Осень, я опять лишён покоя.
+            В лужах разлетаются птицы с облаками,
+            Осень, я опять лишён покоя.
+
+            Припев:
+            Осень, в небе жгут корабли.
+            Осень, мне бы прочь от земли.
+            Там, где в море тонет печаль,
+            Осень — тёмная даль.
+
+            Что такое осень? Это камни,
+            Верность над чернеющей Невою.
+            Осень вновь напомнила душе о самом главном,
+            Осень, я опять лишён покоя.
+            Осень вновь напомнила душе о самом главном,
+            Осень, я опять лишён покоя.
+
+            Припев.
+
+            Что такое осень? Это ветер,
+            Вновь играет рваными цепями.
+            Осень, что же будет завтра с нами?
+            Вновь корабли в разорванной мгле.
+            Осень, что же будет завтра с нами?
+            Вновь корабли в разорванной мгле.
+
+            Припев.
+
+            Тает стаей город во мгле,
+            Осень, что я знал о тебе?
+            Сколько будет рваться листва,
+            Осень — ты права.
+        </div>
+        <div class="lyrics-col">
+            <h3>English Translation</h3>
+            What is autumn? It is the sky,
+            The sky is crying beneath our feet.
+            Birds scatter in the puddles along with clouds,
+            Autumn, I am robbed of peace again.
+            Birds scatter in the puddles along with clouds,
+            Autumn, I am robbed of peace again.
+
+            Chorus:
+            Autumn, ships are burning in the sky.
+            Autumn, if only I could fly away from earth.
+            There, where sorrow drowns in the sea,
+            Autumn is a dark distance.
+
+            What is autumn? It is the stones,
+            Fidelity over the darkening Neva River.
+            Autumn reminded the soul of the most important thing again,
+            Autumn, I am robbed of peace again.
+            Autumn reminded the soul of the most important thing again,
+            Autumn, I am robbed of peace again.
+
+            Chorus.
+
+            What is autumn? It is the wind,
+            Playing with torn chains once again.
+            Autumn, what will happen to us tomorrow?
+            Ships are in the torn haze once more.
+            Autumn, what will happen to us tomorrow?
+            Ships are in the torn haze once more.
+
+            Chorus.
+
+            The city melts away like a flock in the haze,
+            Autumn, what did I know about you?
+            How long will the leaves keep tearing away?
+            Autumn, you are right.
+        </div>
+        <div class="lyrics-col">
+            <h3>Traduction Française</h3>
+            Qu'est-ce que l'automne ? C'est le ciel,
+            Le ciel qui pleure sous nos pieds.
+            Dans les flaques, les oiseaux s'éparpillent avec les nuages,
+            Automne, je suis à nouveau privé de repos.
+            Dans les flaques, les oiseaux s'éparpillent avec les nuages,
+            Automne, je suis à nouveau privé de repos.
+
+            Refrain :
+            Automne, des navires brûlent dans le ciel.
+            Automne, si seulement je pouvais quitter la terre.
+            Là-bas, où la tristesse se noie dans la mer,
+            L'automne est un lointain obscur.
+
+            Qu'est-ce que l'automne ? Ce sont les pierres,
+            La fidélité au-dessus de la Neva qui s'assombrit.
+            L'automne a rappelé à l'âme ce qui est le plus important,
+            Automne, je suis à nouveau privé de repos.
+            L'automne a rappelé à l'âme ce qui est le plus important,
+            Automne, je suis à nouveau privé de repos.
+
+            Refrain.
+
+            Qu'est-ce que l'automne ? C'est le vent,
+            Qui joue à nouveau avec des chaînes brisées.
+            Automne, que deviendrons-nous demain ?
+            De nouveau des navires dans la brume déchirée.
+            Automne, que deviendrons-nous demain ?
+            De nouveau des navires dans la brume déchirée.
+
+            Refrain.
+
+            La ville se dissout comme un vol d'oiseaux dans la brume,
+            Automne, qu'est-ce que je savais de toi ?
+            Combien de temps les feuilles vont-elles se déchirer ?
+            Automne, tu as raison.
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        // COMPRÉHENSION
+        { cat: "Compréhension", tag: "tag-comp", q: "Quelle image poétique Yuri Shevchuk utilise-t-il pour décrire la pluie au sol ?", o: ["La terre s'ouvre sous l'eau", "Le ciel pleure sous nos pieds", "Les rivières débordent dans la rue", "Les nuages s'écrasent au sol"], a: 1, e: "La phrase exacte est « Плачет небо под ногами » (Le ciel pleure sous nos pieds)." },
+        { cat: "Compréhension", tag: "tag-comp", q: "Quel élément géographique permet de situer l'action à Saint-Pétersbourg ?", o: ["La place Rouge", "Le fleuve Volga", "Le fleuve Neva", "Les montagnes de l'Oural"], a: 2, e: "L'auteur mentionne la « Нева » (Neva), le célèbre fleuve qui traverse Saint-Pétersbourg." },
+        { cat: "Compréhension", tag: "tag-comp", q: "De quoi l'automne vient-il opportunément rappeler l'existence à l'âme du poète ?", o: ["De l'arrivée du grand froid", "Du temps qui passe trop vite", "De l'essentiel / du plus important", "Des dettes de l'été"], a: 2, e: "La chanson dit : « Осень вновь напомнила душе о самом главном » (L'automne a rappelé à l'âme ce qui est le plus important)." },
+        { cat: "Compréhension", tag: "tag-comp", q: "Quelle question existentielle et politique traverse le troisième couplet ?", o: ["Pourquoi le vent souffle-t-il si fort ?", "Où irons-nous dormir ce soir ?", "Que se passera-t-il demain pour nous ?", "Quand reverrons-nous le soleil ?"], a: 2, e: "C'est une question centrale écrite en pleine période d'incertitude post-soviétique : « Что же будет завтра с нами? »." },
+        { cat: "Compréhension", tag: "tag-comp", q: "Quelle figure de style est utilisée dans le refrain avec « жгут корабли » (brûlent les navires) ?", o: ["Une métaphore de rupture définitive avec le passé", "Une description d'une bataille navale historique", "Une critique des incendies criminels", "Une hyperbole sur la chaleur de l'été"], a: 0, e: "Brûler ses vaisseaux/navires est une métaphore universelle signifiant couper les ponts avec le passé." },
+
+        // VOCABULAIRE
+        { cat: "Vocabulaire", tag: "tag-voc", q: "Que signifie précisément l'adjectif « рваными » dans l'expression « рваными цепями » ?", o: ["En métal lourd", "Déchirées, brisées, rompues", "Rouillées par le temps", "Nouées solidement"], a: 1, e: "« Рваный » vient du verbe рвать (déchirer/casser). Des рваные цепи sont des chaînes brisées." },
+        { cat: "Vocabulaire", tag: "tag-voc", q: "Trouvez le synonyme le plus proche du substantif « покой » dans le contexte de la chanson :", o: ["Комната (Chambre)", "Спокойствие (Sérénité / Paix)", "Движение (Mouvement)", "Смерть (Mort)"], a: 1, e: "Être « лишён покоя » signifie perdre sa paix intérieure, son calme." },
+        { cat: "Vocabulaire", tag: "tag-voc", q: "Dans la ligne « Тает стаей город во мгле », qu'est-ce que « мгла » ?", o: ["Un vent glacial", "Une fine pluie dorée", "Une brume épaisse, une obscurité", "Une tempête de feuilles"], a: 2, e: "« Мгла » désigne une couche d'air sombre, un brouillard ou une pénombre opaque." },
+        { cat: "Vocabulaire", tag: "tag-voc", q: "Que signifie le verbe « тает » appliqué à la ville dans le dernier couplet ?", o: ["Elle fond sous la chaleur", "Elle s'efface, disparait visuellement", "Elle s'agrandit", "Elle se réveille"], a: 1, e: "Le verbe таять (fondre) est utilisé ici de façon métaphorique pour décrire la ville qui s'estompe dans le brouillard." },
+        { cat: "Vocabulaire", tag: "tag-voc", q: "Traduisez la structure restrictive « мне бы прочь » :", o: ["Je dois marcher sur terre", "Si seulement je pouvais m'enfuir au loin", "Je n'aime pas la terre", "Il faut creuser le sol"], a: 1, e: "Le datif associé à « бы » et une direction exprime un souhait nostalgique d'évasion." },
+
+        // PRONONCIATION
+        { cat: "Prononciation", tag: "tag-pron", q: "Où se place l'accent tonique obligatoire dans le mot « лишён » ?", o: ["На первый слог (лИшён)", "На второй слог (лишЁн)", "L'accent est mobile selon le genre", "Il n'y a pas d'accentuation marquée"], a: 1, e: "La présence de la lettre « Ё » indique systématiquement que le stress tonique tombe sur cette syllabe : лишЁн." },
+        { cat: "Prononciation", tag: "tag-pron", q: "Comment se prononce le mot « дождь » (pluie) en russe standard moderne ?", o: ["Strictement [дождь] avec un Д dur", "Il s'alvéolise et s'assourdit en [дощ'] ou [дошт']", "On ne prononce pas le Ж", "Le О se prononce [а]"], a: 1, e: "Par assourdissement final et assimilation, « дождь » se prononce couramment [docht'] ou [doch']." },
+        { cat: "Prononciation", tag: "tag-pron", q: "Quelle est la bonne accentuation pour le participe « чернеющей » ?", o: ["чЕрнеющей", "чернЕющей (sur le Е central)", "чернеющЕй", "чернеЮщей"], a: 1, e: "L'accentuation correcte se fait sur la racine verbale : чернЕющей." },
+        { cat: "Prononciation", tag: "tag-pron", q: "Comment prononce-t-on la terminaison du mot « Невою » (au singulier) ?", o: [".нЕ-во-ю", ".не-вО-ю (accent sur le О)", ".не-во-Ю", ".нЕ-вО-ю"], a: 1, e: "Dans cette forme déclinée, l'accent se déplace sur la désinence : невОю." },
+        { cat: "Prononciation", tag: "tag-pron", q: "Quelle est l'accentuation correcte pour le substantif « печаль » ?", o: ["пЕчаль", "печАль (sur le А)", "пЕчАль", "L'accent est sur le signe mou"], a: 1, e: "Le mot s'accentue sur la deuxième syllabe : печАль." },
+
+        // GRAMMAIRE
+        { cat: "Grammaire", tag: "tag-gram", q: "Dans « над чернеющей Невою », quel cas est requis par la préposition « над » ?", o: ["Le Génitif", "Le Locatif", "Le Instrumentall (Творительный)", "Le Datif"], a: 2, e: "La préposition « над » (au-dessus de) régente le cas Instrumental pour exprimer la position sans mouvement." },
+        { cat: "Grammaire", tag: "tag-gram", q: "Quel cas grammatical est utilisé pour « душе » dans « напомнила душе » ?", o: ["L'Accusatif", "Le Datif (напомнила кому?)", "Le Génitif", "Le Nominatif"], a: 1, e: "Le verbe напомнить (rappeler) demande un complément d'attribution au Datif (à qui ? -> à l'âme)." },
+        { cat: "Grammaire", tag: "tag-gram", q: "Quelle est la nature exacte du mot « чернеющей » ?", o: ["Un adverbe de manière", "Un participe présent actif au féminin instrumental", "Un adjectif qualificatif simple", "Un pronom démonstratif"], a: 1, e: "Il s'agit du participe présent du verbe чернеть (devenir noir / paraître noir), s'accordant avec Невою." },
+        { cat: "Grammaire", tag: "tag-gram", q: "Dans « я опять лишён покоя », à quel cas est décliné le mot « покоя » ?", o: ["Au Datif", "Au Génitif (после краткого причастия)", "À l'Instrumental", "À l'Accusatif"], a: 1, e: "Le participe passif court « лишён » (privé de) exige le Génitif pour le complément qui suit (privé de quoi ?)." },
+        { cat: "Grammaire", tag: "tag-gram", q: "Quelle nuance apporte l'utilisation de la particule « бы » dans « мне бы прочь » ?", o: ["Une obligation stricte", "Un ordre impératif", "Le conditionnel / l'expression d'un souhait ou regret", "Une négation absolue"], a: 2, e: "La particule « бы » sert à construire le mode irréel, traduisant ici un souhait nostalgique (l'optatif)." }
+    ];
+
+    let currentScore = 0;
+    let userAnswers = [];
+
+    function initQuiz() {
+        const container = document.getElementById('quiz-container');
+        quizData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.id = `q-card-${index}`;
+
+            card.innerHTML = `
+                <span class="category-tag ${item.tag}">${item.cat}</span>
+                <div class="question-title">${index + 1}. ${item.q}</div>
+                <div class="options-route" id="options-${index}">
+                    ${item.o.map((option, i) => `
+                        <button class="option-btn" onclick="checkAnswer(${index}, ${i})">${option}</button>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="exp-${index}">${item.e}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    window.checkAnswer = function(qIndex, selectedOpt) {
+        const optionsContainer = document.getElementById(`options-${qIndex}`);
+        const buttons = optionsContainer.getElementsByClassName('option-btn');
+        const correctAnswer = quizData[qIndex].a;
+        
+        for (let button of buttons) {
+            button.disabled = true;
+        }
+
+        userAnswers[qIndex] = selectedOpt;
+
+        if (selectedOpt === correctAnswer) {
+            buttons[selectedOpt].classList.add('correct');
+            currentScore++;
+        } else {
+            buttons[selectedOpt].classList.add('incorrect');
+            buttons[correctAnswer].classList.add('correct');
+        }
+
+        document.getElementById(`exp-${qIndex}`).style.display = "block";
+
+        if (userAnswers.filter(el => el !== undefined).length === quizData.length) {
+            showFinalResults();
+        }
+    }
+
+    function showFinalResults() {
+        const resultBox = document.getElementById('result-box');
+        const scoreText = document.getElementById('score-text');
+        const summaryList = document.getElementById('error-summary-list');
+        
+        scoreText.innerText = `${currentScore} / ${quizData.length}`;
+        summaryList.innerHTML = "<h4>Récapitulatif pédagogique de vos erreurs :</h4>";
+
+        let errorsFound = false;
+
+        quizData.forEach((item, index) => {
+            if (userAnswers[index] !== item.a) {
+                errorsFound = true;
+                const errorItem = document.createElement('div');
+                errorItem.className = 'error-summary-item';
+                errorItem.innerHTML = `
+                    <strong>Question ${index + 1} (${item.cat}) :</strong> ${item.q}<br>
+                    <span style="color:var(--incorrect-color);">Votre réponse : ${item.o[userAnswers[index]]}</span><br>
+                    <span style="color:var(--correct-color);">Réponse correcte : ${item.o[item.a]}</span><br>
+                    <small><em>Explication : ${item.e}</em></small>
+                `;
+                summaryList.appendChild(errorItem);
+            }
+        });
+
+        if (!errorsFound) {
+            summaryList.innerHTML += "<p style='color:var(--correct-color);'>Félicitations ! Un sans-faute parfait. Vous maîtrisez les subtilités de ce grand classique du rock russe !</p>";
+        }
+
+        resultBox.style.display = "block";
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.onload = initQuiz;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — «Волки в тире» (2023) | Интерактивный урок</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0f0e0d',
+                            900: '#171513',
+                            800: '#221f1c',
+                            700: '#302c27',
+                            600: '#403a33',
+                        },
+                        amber: {
+                            400: '#f5b041',
+                            500: '#d98a1c',
+                            600: '#b86f11',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0e0d;
+            color: #e8e4df;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171513;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302c27;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d98a1c;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .acoustic-glow {
+            box-shadow: 0 0 40px rgba(217, 138, 28, 0.08);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-charcoal-950 text-xs font-bold tracking-wide transition shadow-lg shadow-amber-500/10" title="Вернуться в главное меню">
+                    ← <span class="hidden sm:inline">В главное меню</span><span class="sm:hidden">Меню</span>
+                </a>
+                <div class="hidden sm:flex w-9 h-9 shrink-0 rounded-full bg-amber-500/15 border border-amber-500/40 items-center justify-center text-amber-400 font-serif font-bold text-lg">
+                    Ю
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-semibold tracking-wide text-stone-100 leading-tight truncate">ДДТ — «Волки в тире»</h1>
+                    <p class="text-[11px] text-amber-400/90 truncate">Урок русского языка • Сан-Франциско, 24.05.2025</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center space-x-1 text-sm">
+                <a href="#video" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Видео</a>
+                <a href="#quiz" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Тест (20)</a>
+                <a href="#expressions" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Выражения (12)</a>
+                <a href="#dialogue" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Диалог</a>
+                <a href="#song" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">О песне</a>
+            </nav>
+            <!-- Score Badge in Header -->
+            <div class="flex items-center space-x-2 bg-charcoal-800 border border-charcoal-700 px-3 py-1.5 rounded-full text-xs sm:text-sm shrink-0">
+                <span class="text-stone-400">Счёт:</span>
+                <span id="header-score" class="font-bold text-amber-400">0 / 20</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+        <!-- Hero & 1. YouTube Video Embed -->
+        <section id="video" class="space-y-6">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium tracking-wider uppercase">
+                    Концерт в Сан-Франциско • The Warfield • 24.05.2025
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-stone-100 tracking-tight">
+                    ДДТ — «Волки в тире»
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base">
+                    Послушайте концертную версию песни, а затем выполните задания на понимание, лексику, грамматику и произношение.
+                </p>
+            </div>
+
+            <!-- Responsive 16:9 Embed -->
+            <div class="max-w-4xl mx-auto bg-charcoal-900 p-2 sm:p-3 rounded-2xl border border-charcoal-700/80 acoustic-glow">
+                <div class="relative w-full overflow-hidden rounded-xl" style="padding-top: 56.25%;">
+                    <iframe
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/bKEvh_tTMcw"
+                        title="ДДТ — «Волки в тире» (Сан-Франциско, 24.05.2025)"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-stone-400">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        ДДТ — «Волки в тире» (Сан-Франциско, The Warfield, 24.05.2025)
+                    </span>
+                    <a href="https://youtu.be/bKEvh_tTMcw" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">
+                        Открыть на YouTube ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive MCQ Quiz (20 questions) -->
+        <section id="quiz" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Интерактивный тест (20 вопросов)</h2>
+                    <p class="text-stone-400 text-sm mt-1">Выберите один правильный ответ в каждом вопросе. Пояснения даются на французском языке.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-2 text-sm">
+                        <span class="text-stone-400">Результат: </span>
+                        <span id="quiz-score" class="font-bold text-amber-400">0 / 20</span>
+                        <span id="quiz-progress" class="text-stone-500 ml-2">(отвечено: 0)</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-stone-200 text-sm font-medium transition active:scale-95">
+                        Сбросить тест
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2" id="quiz-tabs">
+                <button onclick="switchCategory('comprehension')" id="tab-comprehension" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950">
+                    1. Понимание текста (5)
+                </button>
+                <button onclick="switchCategory('vocabulary')" id="tab-vocabulary" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    2. Лексика (5)
+                </button>
+                <button onclick="switchCategory('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    3. Грамматика (5)
+                </button>
+                <button onclick="switchCategory('pronunciation')" id="tab-pronunciation" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    4. Произношение (5)
+                </button>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 3. 12 Everyday Expressions -->
+        <section id="expressions" class="space-y-6">
+            <div class="border-b border-charcoal-700/80 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">12 выражений на каждый день</h2>
+                <p class="text-stone-400 text-sm mt-1">Полезные разговорные выражения, вдохновлённые темами песни: тревога, дорога, стойкость и надежда.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="expressions-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 4. Inspired Dialogue -->
+        <section id="dialogue" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Диалог по мотивам песни</h2>
+                    <p class="text-stone-400 text-sm mt-1">Разговор двух друзей после концерта в Сан-Франциско — о песне «Волки в тире».</p>
+                </div>
+                <button id="toggle-dialogue-btn" onclick="toggleDialogueTranslation()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-sm font-medium transition active:scale-95">
+                    Показать перевод на французский
+                </button>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-8 space-y-5" id="dialogue-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 5. About the Song & Excerpt -->
+        <section id="song" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">О песне и отрывок</h2>
+                    <p class="text-stone-400 text-sm mt-1">Краткое описание истории и смысла песни «Волки в тире».</p>
+                </div>
+                <!-- Language Switcher for Summary & Excerpt -->
+                <div class="inline-flex bg-charcoal-800 p-1 rounded-xl border border-charcoal-700">
+                    <button onclick="setSongLang('ru')" id="lang-btn-ru" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950">Русский</button>
+                    <button onclick="setSongLang('fr')" id="lang-btn-fr" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">Français</button>
+                    <button onclick="setSongLang('en')" id="lang-btn-en" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">English</button>
+                </div>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-6 sm:p-8 space-y-6 acoustic-glow">
+                <!-- Summary -->
+                <div class="space-y-2">
+                    <h3 id="song-summary-title" class="text-lg font-semibold text-amber-400">О песне «Волки в тире»</h3>
+                    <p id="song-summary-text" class="text-stone-300 leading-relaxed text-sm sm:text-base">
+                        «Волки в тире» — заглавная песня альбома Юрия Шевчука и Дмитрия Емельянова, вышедшего 12 июля 2023 года. Альбом из девяти песен стал откликом на события после 24 февраля 2022 года; музыку написали Ю. Шевчук и Д. Емельянов, слова — Ю. Шевчук. Концертная версия в этом видео записана 24 мая 2025 года в театре The Warfield в Сан-Франциско во время североамериканского тура ДДТ. Песня говорит о тревоге и дороге, о давлении и обвинениях в «непатриотизме», о «жестяных волках в тире» — мире, где живых людей превращают в мишени, — но утверждает стойкость, «отчаянный оптимизм» и верность рок-н-роллу.
+                    </p>
+                </div>
+
+                <!-- Short Attributed Excerpt (max 4 lines) -->
+                <div class="bg-charcoal-950/70 border-l-4 border-amber-500 rounded-r-xl p-5 sm:p-6">
+                    <blockquote id="song-excerpt" class="font-serif italic text-xl sm:text-2xl text-stone-100 leading-relaxed whitespace-pre-line">«Ревёт тревога, ждёт дорога,
+Их немало, нас немного,
+Мы в несправедливом мире —
+Жестяные волки в тире.»</blockquote>
+                    <p id="song-attribution" class="text-xs sm:text-sm text-amber-400/90 mt-3 font-medium">
+                        — Юрий Шевчук, «Волки в тире» (2023)
+                    </p>
+                </div>
+
+                <!-- Link to find full lyrics on Google -->
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-sm text-stone-400 border-t border-charcoal-800">
+                    <span id="song-search-note">Полный текст песни можно найти через поиск Google.</span>
+                    <a id="song-search-link" href="https://www.google.com/search?q=%D0%94%D0%94%D0%A2+%D0%92%D0%BE%D0%BB%D0%BA%D0%B8+%D0%B2+%D1%82%D0%B8%D1%80%D0%B5+%D1%82%D0%B5%D0%BA%D1%81%D1%82+%D0%BF%D0%B5%D1%81%D0%BD%D0%B8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-amber-400 font-medium transition">
+                        <span id="song-search-btn">Найти текст в Google</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal-800 bg-charcoal-950 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-stone-500 space-y-2">
+            <p>Интерактивная учебная страница по песне «Волки в тире» (альбом «Волки в тире», 2023; концертная версия — Сан-Франциско, 24.05.2025).</p>
+            <p>Все пояснения к тесту, переводы выражений и диалога выполнены на французском языке. Текст песни приведён в учебных целях с указанием авторов.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // 1. QUIZ DATA (20 questions: 5 per category, correct answer positions varied: 5 × A, 5 × B, 5 × C, 5 × D)
+        const quizData = {
+            comprehension: [
+                {
+                    id: 'c1',
+                    q: 'О чём поётся в песне «Волки в тире»?',
+                    options: [
+                        'О путешествии по сибирской тайге',
+                        'О школьной любви и выпускном вечере',
+                        'О тревоге, дороге и стойкости людей в несправедливом мире, где они чувствуют себя мишенями',
+                        'О соревнованиях по спортивной стрельбе'
+                    ],
+                    correct: 2, // C
+                    explanation: 'La chanson parle de l’inquiétude et de la route, d’un monde injuste où l’on est transformé en cible — « loups de fer-blanc au stand de tir » — mais aussi de la persévérance de ceux qui restent fidèles à eux-mêmes.'
+                },
+                {
+                    id: 'c2',
+                    q: 'Какие строки в песне говорят об отмене концертов?',
+                    options: [
+                        '«Отменили концерт в Тюмени, / Не случилось в Москве — едем дальше»',
+                        '«К мавзолею прибили Бога»',
+                        '«Степь полна красоты и воли»',
+                        '«Риф родится свежий, новый»'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Ces vers évoquent directement les concerts annulés à Tioumen et à Moscou : malgré cela, le groupe « continue sa route ».'
+                },
+                {
+                    id: 'c3',
+                    q: 'Что означает строка «Обвинили в непатриотизме, / Что не пошли убивать чужие рассветы»?',
+                    options: [
+                        'Героев обвиняют в краже чужих вещей',
+                        'Героев обвиняют в том, что они не любят природу',
+                        'Героев обвиняют в трусости на спортивных соревнованиях',
+                        'Героев обвиняют в отсутствии патриотизма за отказ участвовать в войне и убивать'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Обвинить в непатриотизме » — accuser de manque de patriotisme ; « не пошли убивать чужие рассветы » signifie qu’ils ont refusé d’aller tuer, c’est-à-dire de faire la guerre.'
+                },
+                {
+                    id: 'c4',
+                    q: 'Какой смысл несут строки «Но отчаянного оптимизма / Хватит нам до конца света»?',
+                    options: [
+                        'Герои потеряли всякую надежду',
+                        'Герои сохраняют отчаянный оптимизм, которого им хватит до конца света',
+                        'Герои считают, что конец света уже наступил',
+                        'Герои жалуются на недостаток денег'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Malgré les épreuves, les héros gardent un « optimisme désespéré » — assez pour tenir jusqu’à la fin du monde.'
+                },
+                {
+                    id: 'c5',
+                    q: 'Что символизируют «жестяные волки в тире»?',
+                    options: [
+                        'Настоящих волков в зоопарке',
+                        'Детские игрушки',
+                        'Металлические мишени в тире — образ людей, по которым стреляют в несправедливом мире',
+                        'Памятник в Сан-Франциско'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Тир » est un stand de tir : les « loups de fer-blanc » sont des cibles métalliques. L’image dit que, dans un monde injuste, les êtres vivants deviennent des cibles.'
+                }
+            ],
+            vocabulary: [
+                {
+                    id: 'v1',
+                    q: 'Что означает слово «мавзолей» в первой строке «К мавзолею прибили Бога»?',
+                    options: [
+                        'Небольшой деревенский дом',
+                        'Большое монументальное здание-усыпальница (как Мавзолей Ленина); здесь — образ официальной идеологии',
+                        'Старинная церковь без купола',
+                        'Театр в Сан-Франциско'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Un « мавзолей » est un grand édifice funéraire (comme le mausolée de Lénine) ; l’image mêle l’idéologie officielle et le sacré.'
+                },
+                {
+                    id: 'v2',
+                    q: 'Что значит слово «благодать» в строке «Обглодали благодать мыши»?',
+                    options: [
+                        'Денежная купюра',
+                        'Церковный колокол',
+                        'Сильный ветер',
+                        'Милость, благодать, высшая сила; здесь — ирония: мыши «обглодали» благодать'
+                    ],
+                    correct: 3, // D
+                    explanation: 'La « благодать » est la grâce divine, un bienfait céleste ; les souris la « rongent » — image ironique de la désacralisation du monde.'
+                },
+                {
+                    id: 'v3',
+                    q: 'Что означает слово «кляп» в строке «Несмотря на их кляп, он дышит»?',
+                    options: [
+                        'Кусок ткани или деревянный предмет, вложенный в рот, чтобы заставить молчать; образ цензуры и запрета',
+                        'Музыкальный инструмент',
+                        'Церковная свеча',
+                        'Шарф, защищающий от ветра'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Le « кляп » est un bâillon ; malgré lui, « il respire » — l’esprit ou la parole ne peuvent être totalement étouffés.'
+                },
+                {
+                    id: 'v4',
+                    q: 'Что такое «хтонь» в строке «У тяжёлой железной хтони»?',
+                    options: [
+                        'Лёгкий ветерок в степи',
+                        'Народный танец',
+                        'Нечто тёмное, потустороннее, враждебное (просторечно-мифологическое слово); здесь — «железная хтонь» как образ тяжёлой, давящей силы',
+                        'Железнодорожная станция'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Хтонь » est un mot à consonance populaire et mythique, désignant une force obscure et hostile ; « la lourde htoń de fer » évoque un pouvoir oppressant.'
+                },
+                {
+                    id: 'v5',
+                    q: 'Что означает слово «фол» в строке «В подвалах на грани фола»?',
+                    options: [
+                        'Церковный обряд',
+                        'Нарушение правил (от английского foul); «на грани фола» — на грани допустимого, рискуя переступить черту',
+                        'Подвал в богатом доме',
+                        'Тишина'
+                    ],
+                    correct: 1, // B
+                    explanation: '« Фол » vient de l’anglais foul (faute) ; « на грани фола » signifie « à la limite de ce qui est permis ».'
+                }
+            ],
+            grammar: [
+                {
+                    id: 'g1',
+                    q: 'Какой падеж у существительного «мавзолею» в строке «К мавзолею прибили Бога»?',
+                    options: [
+                        'Родительный',
+                        'Винительный',
+                        'Предложный',
+                        'Дательный'
+                    ],
+                    correct: 3, // D
+                    explanation: 'La préposition « к » exige le datif : к (чему?) мавзолею.'
+                },
+                {
+                    id: 'g2',
+                    q: 'Какой падеж требуется после сочетания «несмотря на» в строке «Несмотря на их кляп, он дышит»?',
+                    options: [
+                        'Родительный',
+                        'Винительный',
+                        'Дательный',
+                        'Творительный'
+                    ],
+                    correct: 1, // B
+                    explanation: '« Несмотря на » (malgré) se construit avec l’accusatif : несмотря на (что?) кляп.'
+                },
+                {
+                    id: 'g3',
+                    q: 'В каком падеже стоит слово «Тюмени» в строке «Отменили концерт в Тюмени»?',
+                    options: [
+                        'Предложный (где? в Тюмени)',
+                        'Винительный (куда? в Тюмень)',
+                        'Родительный',
+                        'Дательный'
+                    ],
+                    correct: 0, // A
+                    explanation: '« В Тюмени » répond à la question « où ? » et se met au prépositionnel ; pour la direction on dirait « в Тюмень » (accusatif).'
+                },
+                {
+                    id: 'g4',
+                    q: 'Какой падеж у слова «оптимизма» в строке «Но отчаянного оптимизма хватит нам до конца света»?',
+                    options: [
+                        'Именительный',
+                        'Винительный',
+                        'Родительный (хватит чего? — оптимизма)',
+                        'Творительный'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Avec « хватит » (suffire), la quantité se met au génitif : хватит (чего?) оптимизма.'
+                },
+                {
+                    id: 'g5',
+                    q: 'Какое время у глагола «родится» в строке «Риф родится свежий, новый»?',
+                    options: [
+                        'Настоящее время, несовершенный вид',
+                        'Прошедшее время, совершенный вид',
+                        'Настоящее время, совершенный вид',
+                        'Будущее время, совершенный вид'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Родится » est le futur du verbe perfectif « родиться » : le riff « naîtra ». La forme est identique au présent, mais le perfectif exprime toujours le futur.'
+                }
+            ],
+            pronunciation: [
+                {
+                    id: 'p1',
+                    q: 'Где верно указано ударение в слове «тревога»?',
+                    options: [
+                        'тревОга',
+                        'трЕвога',
+                        'тревогА',
+                        'трЁвога'
+                    ],
+                    correct: 0, // A
+                    explanation: 'L’accent tonique tombe sur la deuxième syllabe : тревОга [trʲɪˈvoɡə].'
+                },
+                {
+                    id: 'p2',
+                    q: 'Где верно указано ударение в слове «мавзолей»?',
+                    options: [
+                        'мАвзолей',
+                        'мавзолЕй',
+                        'мавзолейА',
+                        'мавзОлей'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’accent tonique tombe sur la dernière syllabe : мавзолЕй [məvzɐˈlʲej].'
+                },
+                {
+                    id: 'p3',
+                    q: 'Как по норме литературного произношения звучит слово «что» в строке «Что ж без денег, да меньше фальши»?',
+                    options: [
+                        '[что] — с отчётливыми [ч] и [т]',
+                        '[чо]',
+                        '[што]',
+                        '[що]'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Что » se prononce [што] : la combinaison « чт » se prononce [шт].'
+                },
+                {
+                    id: 'p4',
+                    q: 'В каком слове конечный звонкий согласный произносится как глухой (оглушается)?',
+                    options: [
+                        '«дорога» — [даро́га]',
+                        '«тревога» — [триво́га]',
+                        '«в мире» — [в м’ир’э]',
+                        '«Бог» — [бох]'
+                    ],
+                    correct: 3, // D
+                    explanation: 'À la fin d’un mot, le « г » de « Бог » se prononce comme un [х] sourd : [бох].'
+                },
+                {
+                    id: 'p5',
+                    q: 'Где верно указано ударение в слове «Тюмени»?',
+                    options: [
+                        'ТюмЕни',
+                        'ТЮмени',
+                        'ТюменИ',
+                        'ТюмЁни'
+                    ],
+                    correct: 0, // A
+                    explanation: 'L’accent tonique tombe sur la deuxième syllabe : ТюмЕни [tʲʉˈmʲenʲɪ].'
+                }
+            ]
+        };
+
+                let currentCategory = 'comprehension';
+        let userAnswers = {}; // { questionId: selectedIndex }
+
+        // Render Quiz Category
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const questions = quizData[currentCategory];
+
+            questions.forEach((item, idx) => {
+                const answered = userAnswers[item.id] !== undefined;
+                const selectedIdx = userAnswers[item.id];
+                const letters = ['A', 'B', 'C', 'D'];
+
+                const card = document.createElement('div');
+                card.className = 'fade-in bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-6 space-y-4';
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+                item.options.forEach((opt, optIdx) => {
+                    let btnClass = 'text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ';
+                    if (!answered) {
+                        btnClass += 'bg-charcoal-800/80 border-charcoal-700 hover:border-amber-500/60 hover:bg-charcoal-800 text-stone-200 cursor-pointer';
+                    } else {
+                        btnClass += 'cursor-default ';
+                        if (optIdx === item.correct) {
+                            btnClass += 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-medium';
+                        } else if (optIdx === selectedIdx && optIdx !== item.correct) {
+                            btnClass += 'bg-red-950/60 border-red-500 text-red-200';
+                        } else {
+                            btnClass += 'bg-charcoal-900/50 border-charcoal-800 text-stone-500';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button
+                            onclick="selectAnswer('${item.id}', ${optIdx})"
+                            ${answered ? 'disabled' : ''}
+                            class="${btnClass}">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-charcoal-950/60 border border-current/20 flex items-center justify-center text-xs font-bold">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="leading-snug">${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let explanationHtml = '';
+                if (answered) {
+                    const isCorrect = selectedIdx === item.correct;
+                    explanationHtml = `
+                        <div class="fade-in mt-3 p-4 rounded-xl border text-sm ${isCorrect ? 'bg-emerald-950/30 border-emerald-800/60 text-emerald-200' : 'bg-amber-950/30 border-amber-800/60 text-amber-100'}">
+                            <span class="font-semibold">${isCorrect ? '✓ Верно! ' : '✗ Неверно. '}</span>
+                            <span class="text-stone-300">Правильный ответ: <strong class="text-white">${letters[item.correct]}. ${item.options[item.correct]}</strong></span>
+                            <p class="text-stone-300 mt-1.5">Explication : ${item.explanation}</p>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs font-bold">
+                            ${idx + 1}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-medium text-stone-100 leading-snug pt-0.5">${item.q}</h3>
+                    </div>
+                    ${optionsHtml}
+                    ${explanationHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700';
+            });
+            document.getElementById('tab-' + cat).className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950';
+            renderQuiz();
+        }
+
+        function selectAnswer(questionId, optIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optIdx;
+            updateScore();
+            renderQuiz();
+        }
+
+        function updateScore() {
+            let correctCount = 0;
+            let answeredCount = Object.keys(userAnswers).length;
+            Object.values(quizData).flat().forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            document.getElementById('quiz-score').textContent = `${correctCount} / 20`;
+            document.getElementById('header-score').textContent = `${correctCount} / 20`;
+            document.getElementById('quiz-progress').textContent = `(отвечено: ${answeredCount})`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            updateScore();
+            renderQuiz();
+        }
+
+        // 2. 12 EVERYDAY EXPRESSIONS
+        const expressions = [
+            { ru: 'Бить тревогу', ex: 'Пора бить тревогу: ситуация становится опасной.', fr: 'Sonner l’alarme, tirer la sonnette d’alarme.' },
+            { ru: 'Несмотря ни на что', ex: 'Несмотря ни на что, они продолжают играть концерты.', fr: 'Malgré tout, quoi qu’il arrive.' },
+            { ru: 'Идти напролом', ex: 'Он привык идти напролом и не бояться препятствий.', fr: 'Foncer droit devant, ne reculer devant rien.' },
+            { ru: 'Стиснуть зубы', ex: 'Пришлось стиснуть зубы и идти дальше.', fr: 'Serrer les dents, tenir bon malgré la douleur.' },
+            { ru: 'Не вешать нос', ex: 'Не вешай нос: всё образуется.', fr: 'Ne pas se décourager, garder le moral.' },
+            { ru: 'На грани', ex: 'Он был на грани срыва, но всё выдержал.', fr: 'À la limite, au bord de (quelque chose).' },
+            { ru: 'Взять себя в руки', ex: 'Возьми себя в руки и скажи правду.', fr: 'Se ressaisir, se reprendre en main.' },
+            { ru: 'Идти против течения', ex: 'Он всегда идёт против течения и говорит то, что думает.', fr: 'Aller à contre-courant.' },
+            { ru: 'Смотреть опасности в глаза', ex: 'Надо смотреть опасности в глаза, а не прятаться.', fr: 'Regarder le danger en face.' },
+            { ru: 'Не по зубам', ex: 'Эта задача ему не по зубам.', fr: 'Au-dessus de ses forces, trop dur pour quelqu’un.' },
+            { ru: 'Быть верным себе', ex: 'Важно оставаться верным себе, даже когда это трудно.', fr: 'Rester fidèle à soi-même.' },
+            { ru: 'В конце концов', ex: 'В конце концов, правда всегда выходит наружу.', fr: 'Finalement, au bout du compte.' }
+        ];
+
+                function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressions.map((item, i) => `
+                <div class="bg-charcoal-900 border border-charcoal-700/80 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-400/80">#${i + 1}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-semibold text-stone-100">«${item.ru}»</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 italic">${item.ex}</p>
+                    </div>
+                    <div class="pt-3 border-t border-charcoal-800 text-xs sm:text-sm text-amber-300/90">
+                        <span class="text-stone-500 mr-1">FR :</span>${item.fr}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. INSPIRED DIALOGUE
+        const dialogueLines = [
+            { speaker: 'Марина', ru: 'Ну как тебе концерт? Особенно «Волки в тире» — просто мурашки по коже.', fr: 'Alors, ce concert ? Surtout « Волки в тире » — j’en ai eu des frissons.' },
+            { speaker: 'Алексей', ru: 'Да, в Сан-Франциско эта песня звучит по-особенному: «Ревёт тревога, ждёт дорога…»', fr: 'Oui, à San Francisco cette chanson sonne d’une manière particulière : « L’alarme rugit, la route attend… »' },
+            { speaker: 'Марина', ru: 'И ведь песне уже больше десяти лет, а слова будто написаны вчера.', fr: 'Et pourtant la chanson a plus de dix ans, mais les paroles semblent écrites hier.' },
+            { speaker: 'Алексей', ru: 'Мне кажется, дело в простых образах: «жестяные волки в тире», «отчаянный оптимизм». Каждый слышит здесь своё.', fr: 'Je crois que c’est grâce aux images simples : « les loups de fer-blanc au stand de tir », « l’optimisme désespéré ». Chacun y entend sa propre histoire.' },
+            { speaker: 'Марина', ru: 'Меня потрясла строчка «Обвинили в непатриотизме, что не пошли убивать чужие рассветы».', fr: 'J’ai été bouleversée par le vers « On les a accusés de manque de patriotisme, de n’être pas allés tuer les aubes des autres ».' },
+            { speaker: 'Алексей', ru: 'Да, это очень честно. И главное — без злости, с какой-то усталой, но твёрдой надеждой.', fr: 'Oui, c’est très honnête. Et surtout — sans haine, avec une espérance fatiguée mais tenace.' },
+            { speaker: 'Марина', ru: '«Мы с тобой ещё не забыли колокольчики рок-н-ролла» — вот за это я и люблю ДДТ.', fr: '« Toi et moi, nous n’avons pas encore oublié les clochettes du rock’n’roll » — voilà pourquoi j’aime DDT.' },
+            { speaker: 'Алексей', ru: 'Пойдём, может, успеем купить футболку с волками? Или просто постоим под дождём и послушаем песню ещё раз.', fr: 'Allons-y, on aura peut-être le temps d’acheter un t-shirt avec les loups ? Ou restons simplement sous la pluie et écoutons-la encore une fois.' }
+        ];
+
+                let showDialogueFr = false;
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, i) => `
+                <div class="flex flex-col ${i % 2 === 0 ? 'items-start' : 'items-end'}">
+                    <div class="max-w-[88%] sm:max-w-[75%] rounded-2xl p-4 border ${i % 2 === 0 ? 'bg-charcoal-800 border-charcoal-700 rounded-tl-sm' : 'bg-amber-500/10 border-amber-500/30 rounded-tr-sm'}">
+                        <div class="text-xs font-bold mb-1 ${i % 2 === 0 ? 'text-amber-400' : 'text-amber-300'}">${line.speaker}</div>
+                        <p class="text-stone-100 text-sm sm:text-base leading-relaxed">${line.ru}</p>
+                        ${showDialogueFr ? `<p class="fade-in mt-2 pt-2 border-t border-charcoal-700/60 text-xs sm:text-sm text-stone-400 italic">${line.fr}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogueTranslation() {
+            showDialogueFr = !showDialogueFr;
+            const btn = document.getElementById('toggle-dialogue-btn');
+            btn.textContent = showDialogueFr ? 'Скрыть перевод на французский' : 'Показать перевод на французский';
+            renderDialogue();
+        }
+
+        // 4. ABOUT THE SONG & EXCERPT LANGUAGE TOGGLE
+        const songContent = {
+            ru: {
+                title: 'О песне «Волки в тире»',
+                summary: '«Волки в тире» — заглавная песня альбома Юрия Шевчука и Дмитрия Емельянова, вышедшего 12 июля 2023 года. Альбом из девяти песен стал откликом на события после 24 февраля 2022 года; музыку написали Ю. Шевчук и Д. Емельянов, слова — Ю. Шевчук. Концертная версия в этом видео записана 24 мая 2025 года в театре The Warfield в Сан-Франциско во время североамериканского тура ДДТ. Песня говорит о тревоге и дороге, о давлении и обвинениях в «непатриотизме», о «жестяных волках в тире» — мире, где живых людей превращают в мишени, — но утверждает стойкость, «отчаянный оптимизм» и верность рок-н-роллу.',
+                excerpt: '«Ревёт тревога, ждёт дорога,\nИх немало, нас немного,\nМы в несправедливом мире —\nЖестяные волки в тире.»',
+                attr: '— Юрий Шевчук, «Волки в тире» (2023)',
+                note: 'Полный текст песни можно найти через поиск Google.',
+                btn: 'Найти текст в Google',
+                searchUrl: 'https://www.google.com/search?q=%D0%94%D0%94%D0%A2+%D0%92%D0%BE%D0%BB%D0%BA%D0%B8+%D0%B2+%D1%82%D0%B8%D1%80%D0%B5+%D1%82%D0%B5%D0%BA%D1%81%D1%82+%D0%BF%D0%B5%D1%81%D0%BD%D0%B8'
+            },
+            fr: {
+                title: 'À propos de la chanson « Волки в тире »',
+                summary: '« Волки в тире » (Loups au stand de tir) est le morceau-titre de l’album de Youri Chevtchouk et Dmitri Emelianov, sorti le 12 juillet 2023. Cet album de neuf chansons est une réaction aux événements survenus après le 24 février 2022 ; la musique est de I. Chevtchouk et D. Emelianov, les paroles de I. Chevtchouk. La version live de cette vidéo a été enregistrée le 24 mai 2025 au théâtre The Warfield de San Francisco, pendant la tournée nord-américaine de DDT. La chanson parle de l’inquiétude et de la route, de la pression et des accusations de « manque de patriotisme », des « loups de fer-blanc au stand de tir » — un monde où des êtres vivants sont transformés en cibles — mais elle affirme la persévérance, l’« optimisme désespéré » et la fidélité au rock’n’roll.',
+                excerpt: '« Le tocsin rugit, la route attend,\nIls sont nombreux, nous sommes peu,\nDans un monde injuste nous vivons —\nLoups de fer-blanc au stand de tir. »',
+                attr: '— Youri Chevtchouk, « Волки в тире » (traduction)',
+                note: 'Vous pouvez trouver les paroles complètes via la recherche Google.',
+                btn: 'Rechercher les paroles sur Google',
+                searchUrl: 'https://www.google.com/search?q=DDT+Volki+v+tire+paroles'
+            },
+            en: {
+                title: 'About the song “Волки в тире”',
+                summary: '“Волки в тире” (Wolves in the Shooting Range) is the title track of the album by Yuri Shevchuk and Dmitry Emelyanov, released on 12 July 2023. The nine-song album responds to the events following 24 February 2022; the music is by Yu. Shevchuk and D. Emelyanov, the lyrics by Yu. Shevchuk. The live version in this video was recorded on 24 May 2025 at The Warfield in San Francisco during DDT’s North American tour. The song speaks of alarm and the road, of pressure and accusations of “lack of patriotism,” of “tin wolves in the shooting range” — a world where living people are turned into targets — yet it affirms resilience, “desperate optimism” and loyalty to rock’n’roll.',
+                excerpt: '“The alarm roars, the road awaits,\nThey are many, we are few,\nWe live in an unjust world —\nTin wolves in the shooting range.”',
+                attr: '— Yuri Shevchuk, “Волки в тире” (translation)',
+                note: 'You can find the full lyrics by searching Google.',
+                btn: 'Find lyrics on Google',
+                searchUrl: 'https://www.google.com/search?q=DDT+Volki+v+tire+lyrics+English'
+            }
+        };
+
+                function setSongLang(lang) {
+            const c = songContent[lang];
+            document.getElementById('song-summary-title').textContent = c.title;
+            document.getElementById('song-summary-text').textContent = c.summary;
+            document.getElementById('song-excerpt').textContent = c.excerpt;
+            document.getElementById('song-attribution').textContent = c.attr;
+            document.getElementById('song-search-note').textContent = c.note;
+            document.getElementById('song-search-btn').textContent = c.btn;
+            document.getElementById('song-search-link').href = c.searchUrl;
+
+            ['ru', 'fr', 'en'].forEach(l => {
+                const btn = document.getElementById('lang-btn-' + l);
+                if (l === lang) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white';
+                }
+            });
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderExpressions();
+            renderDialogue();
+        });
+    </script>
+</body>
+</html>

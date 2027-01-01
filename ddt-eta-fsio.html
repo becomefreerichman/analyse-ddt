@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — Это всё | Интерактивное учебное приложение</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat для заголовков и Inter для основного текста -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Иконки FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        rock: {
+                            950: '#0a0a0f',
+                            900: '#12121a',
+                            800: '#1c1c27',
+                            700: '#2b2b3a',
+                            400: '#8e8eaf',
+                        },
+                        amberGold: '#ffb300',
+                        rainBlue: '#00d2ff',
+                        neonPink: '#ff007f'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Кастомный темный скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2b2b3a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffb300;
+        }
+
+        /* Эффект свечения */
+        .glow-gold {
+            box-shadow: 0 0 25px rgba(255, 179, 0, 0.2);
+        }
+        .glow-blue {
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.15);
+        }
+        .neo-border {
+            border: 1px solid rgba(255, 179, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        .neo-border:hover {
+            border: 1px solid #ffb300;
+            box-shadow: 0 0 15px rgba(255, 179, 0, 0.2);
+        }
+        
+        /* Текстура дождливого окна */
+        .rain-bg {
+            background-color: #0a0a0f;
+            background-image: 
+                radial-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(rgba(255, 179, 0, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .tab-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="rain-bg text-slate-200 min-h-screen flex flex-col items-center selection:bg-amberGold selection:text-rock-950">
+<a href="index.html" data-back-menu style="position:fixed;top:14px;left:14px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#f0b429;color:#1a1205;border:1px solid rgba(0,0,0,.15);font:800 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s ease,filter .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.filter='brightness(1.07)'" onmouseout="this.style.transform='';this.style.filter=''" title="Вернуться в главное меню">← В главное меню</a>
+
+    <div class="w-full max-w-5xl px-4 py-8 z-10">
+        <!-- Шапка приложения -->
+        <header class="text-center mb-10 border-b border-rock-800 pb-8 relative">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-1 bg-gradient-to-r from-rainBlue via-amberGold to-neonPink rounded-full opacity-80 blur-sm"></div>
+            <span class="text-xs uppercase tracking-[0.3em] text-rainBlue font-bold font-title">РУССКИЙ РОК: ГЛУБОКИЕ СМЫСЛЫ</span>
+            <h1 class="text-3xl md:text-5xl font-black mt-3 text-white tracking-wide font-title uppercase">ДДТ — Это всё</h1>
+            <p class="text-rock-400 mt-3 text-sm md:text-base max-w-3xl mx-auto font-medium">
+                Добро пожаловать в лингвистическое учебное пространство! Разберитесь в тонкостях грамматики, поэтической лексики, произношения и глубокой жизненной философии в культовой песне Юрия Шевчука.
+            </p>
+        </header>
+
+        <!-- Навигационные вкладки -->
+        <nav class="flex justify-center space-x-2 md:space-x-4 mb-8 bg-rock-900 p-1.5 rounded-xl border border-rock-800">
+            <button onclick="switchTab('video-quiz')" id="btn-video-quiz" class="tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold tab-transition bg-amberGold text-rock-950 shadow-lg font-title flex items-center gap-2">
+                <i class="fa-solid fa-play text-xs"></i> Видео и Квиз
+            </button>
+            <button onclick="switchTab('expressions')" id="btn-expressions" class="tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold tab-transition text-rock-400 hover:text-white hover:bg-rock-800 font-title flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-xs"></i> 10 Выражений
+            </button>
+            <button onclick="switchTab('lyrics')" id="btn-lyrics" class="tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold tab-transition text-rock-400 hover:text-white hover:bg-rock-800 font-title flex items-center gap-2">
+                <i class="fa-solid fa-language text-xs"></i> Текст и Переводы
+            </button>
+        </nav>
+
+        <!-- Вкладка 1: Видео и Квиз -->
+        <section id="tab-video-quiz" class="space-y-8">
+            <!-- Видео-контейнер -->
+            <div class="bg-rock-900 rounded-2xl border border-rock-800 p-4 glow-blue overflow-hidden mb-12">
+                <div class="relative pb-[56.25%] h-0 rounded-xl overflow-hidden">
+                    <iframe class="absolute top-0 left-0 w-full h-full border-0" 
+                            src="https://www.youtube.com/embed/5mwl3KGLiJY" 
+                            title="ДДТ - Это всё (Караоке)" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="mt-4 flex flex-col md:flex-row items-start md:items-center justify-between text-xs text-rock-400 px-1 gap-2">
+                    <span><i class="fa-solid fa-record-vinyl mr-1 text-amberGold animate-spin" style="animation-duration: 6s;"></i> Жанр: Русский рок, Философская баллада</span>
+                    <span><i class="fa-regular fa-clock mr-1 text-rainBlue"></i> Длительность обучения: ~5:00</span>
+                </div>
+            </div>
+
+            <!-- Раздел теста -->
+            <div class="flex items-center justify-between border-b border-rock-800 pb-3 mb-6">
+                <h2 class="text-2xl font-black flex items-center gap-2 text-white font-title">
+                    <span class="h-6 w-1 bg-amberGold rounded-full inline-block"></span>
+                    Интерактивный квиз (20 вопросов)
+                </h2>
+                <span id="quiz-progress-text" class="text-xs text-rainBlue font-mono uppercase bg-rock-900 px-3 py-1.5 rounded-md border border-rock-800">
+                    Решено: 0 / 20
+                </span>
+            </div>
+
+            <!-- Прогресс-бар -->
+            <div class="w-full bg-rock-900 rounded-full h-2 overflow-hidden border border-rock-800 mb-8">
+                <div id="quiz-progress-bar" class="bg-gradient-to-r from-rainBlue via-amberGold to-neonPink h-full w-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- Контейнер для вопросов -->
+            <div id="quiz-container" class="space-y-6"></div>
+
+            <!-- Карточка результатов -->
+            <div id="result-box" class="bg-rock-900 rounded-2xl border-2 border-amberGold p-6 md:p-8 space-y-6 text-center hidden scroll-mt-24 mb-12 glow-gold">
+                <div class="w-20 h-20 rounded-full bg-rock-800 flex items-center justify-center mx-auto border-2 border-amberGold text-amberGold text-3xl">
+                    <i class="fa-solid fa-trophy animate-bounce"></i>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-black text-white font-title">Квиз успешно пройден!</h3>
+                    <p class="text-rock-400 mt-2">Ниже представлены ваши достижения и детальный лингвистический анализ допущенных ошибок.</p>
+                </div>
+                <div class="text-5xl font-black font-mono tracking-tight text-white py-2" id="score-text">
+                    0 / 20
+                </div>
+                
+                <div class="text-left space-y-4 pt-6 border-t border-rock-800">
+                    <h4 class="text-lg font-bold text-amberGold flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i>
+                        Подробный разбор ошибок и комментарии:
+                    </h4>
+                    <div id="error-summary-list" class="space-y-4 divide-y divide-rock-800 max-h-[500px] overflow-y-auto pr-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Вкладка 2: 10 полезных выражений -->
+        <section id="tab-expressions" class="space-y-6 hidden">
+            <div class="border-b border-rock-800 pb-3 mb-8">
+                <h2 class="text-2xl font-black flex items-center gap-2 text-white font-title">
+                    <span class="h-6 w-1 bg-rainBlue rounded-full inline-block"></span>
+                    10 полезных выражений из песни
+                </h2>
+                <p class="text-xs text-rock-400 mt-1">Обогатите свой словарный запас этими яркими поэтическими и повседневными речевыми оборотами.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="expressions-container"></div>
+        </section>
+
+        <!-- Вкладка 3: Текст и Переводы -->
+        <section id="tab-lyrics" class="space-y-6 hidden">
+            <div class="border-b border-rock-800 pb-3 mb-8">
+                <h2 class="text-2xl font-black flex items-center gap-2 text-white font-title">
+                    <span class="h-6 w-1 bg-neonPink rounded-full inline-block"></span>
+                    Текст песни и параллельный перевод
+                </h2>
+                <p class="text-xs text-rock-400 mt-1">Изучайте оригинальный текст на русском языке, сопоставляя его с поэтическими переводами на английский и французский языки.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Русский -->
+                <div class="bg-rock-900 rounded-2xl border border-rock-800 p-6 space-y-4 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-rock-800 pb-3">
+                        <span class="text-sm font-extrabold text-amberGold uppercase tracking-wider font-title">Русский (Оригинал)</span>
+                        <i class="fa-solid fa-quote-left text-rock-700 text-lg"></i>
+                    </div>
+                    <div class="text-sm md:text-base leading-relaxed text-slate-100 font-medium whitespace-pre-line select-text" id="lyrics-ru"></div>
+                </div>
+
+                <!-- Английский -->
+                <div class="bg-rock-900 rounded-2xl border border-rock-800 p-6 space-y-4 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-rock-800 pb-3">
+                        <span class="text-sm font-extrabold text-rainBlue uppercase tracking-wider font-title">English (Translation)</span>
+                        <i class="fa-solid fa-language text-rock-700 text-lg"></i>
+                    </div>
+                    <div class="text-sm md:text-base leading-relaxed text-slate-300 whitespace-pre-line select-text" id="lyrics-en"></div>
+                </div>
+
+                <!-- Французский -->
+                <div class="bg-rock-900 rounded-2xl border border-rock-800 p-6 space-y-4 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-rock-800 pb-3">
+                        <span class="text-sm font-extrabold text-neonPink uppercase tracking-wider font-title">Français (Traduction)</span>
+                        <i class="fa-solid fa-language text-rock-700 text-lg"></i>
+                    </div>
+                    <div class="text-sm md:text-base leading-relaxed text-slate-300 whitespace-pre-line select-text" id="lyrics-fr"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Подвал страницы -->
+    <footer class="w-full text-center py-8 text-xs text-rock-400 border-t border-rock-900 mt-auto bg-rock-950">
+        <p>© 2026 Лингвистическая лаборатория: Русский язык сквозь аккорды великой музыки.</p>
+    </footer>
+
+    <script>
+        // Функция переключения вкладок
+        function switchTab(tabId) {
+            const tabs = ['video-quiz', 'expressions', 'lyrics'];
+            tabs.forEach(t => {
+                const tabEl = document.getElementById(`tab-${t}`);
+                const btnEl = document.getElementById(`btn-${t}`);
+                if (t === tabId) {
+                    tabEl.classList.remove('hidden');
+                    if (t === 'video-quiz') {
+                        btnEl.className = "tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold tab-transition bg-amberGold text-rock-950 shadow-lg font-title flex items-center gap-2";
+                    } else if (t === 'expressions') {
+                        btnEl.className = "tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold tab-transition bg-rainBlue text-rock-950 shadow-lg font-title flex items-center gap-2";
+                    } else {
+                        btnEl.className = "tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold tab-transition bg-gradient-to-r from-rainBlue to-neonPink text-white shadow-lg font-title flex items-center gap-2";
+                    }
+                } else {
+                    tabEl.classList.add('hidden');
+                    btnEl.className = "tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold tab-transition text-rock-400 hover:text-white hover:bg-rock-800 font-title flex items-center gap-2";
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // База текстов песни
+        const lyricsData = {
+            ru: `Побледневшие листья окна зарастают водой,
+Моё тело и дело уходят в небытие.
+Но весенней порой, синей каплей росы молодой,
+Я вернусь в этот мир, где рождался и жил без неё.
+
+[Припев:]
+Это всё, что останется после меня,
+Это всё, что возьму я с собой.
+Это всё, что останется после меня,
+Это всё, что возьму я с собой.
+
+Две версты до небес, до земли только шаг,
+И в окопах любви мы с тобою остались одни.
+А на белой стене нарисует уставший дурак
+Солнца луч и тебя, и пройдут эти зимние дни.
+
+[Припев]
+
+И висели мосты, и качался безумный вокзал,
+И уплыли глаза сквозь заснеженный, сонный перрон.
+Я забыл всё, что знал, только имя твоё повторял,
+Но уже никогда не услышу я твой телефон.
+
+[Припев]`,
+            en: `The faded leaves of the window get overgrown with water,
+My body and my deeds are fading into oblivion.
+But in the spring time, as a blue droplet of young dew,
+I will return to this world, where I was born and lived without her.
+
+[Chorus:]
+This is all that will remain after me,
+This is all that I will take with me.
+This is all that will remain after me,
+This is all that I will take with me.
+
+Two versts to heaven, only a step to the ground,
+And in the trenches of love you and I were left alone.
+And on a white wall, a tired fool will paint
+A ray of sun and you, and these winter days will pass.
+
+[Chorus]
+
+And the bridges hung, and the mad station was swaying,
+And the eyes floated away through the snowy, sleepy platform.
+I forgot everything I knew, only kept repeating your name,
+But I will never hear your telephone again.
+
+[Chorus]`,
+            fr: `Les feuilles pâlies de la fenêtre se recouvrent d'eau,
+Mon corps et mes actes s'en vont dans le néant.
+Mais au temps du printemps, en jeune goutte de rosée bleue,
+Je reviendrai dans ce monde, où je suis né et ai vécu sans elle.
+
+[Refrain :]
+C'est tout ce qui restera après moi,
+C'est tout ce que j'emporterai avec moi.
+C'est tout ce qui restera après moi,
+C'est tout ce que j'emporterai avec moi.
+
+Deux verstes jusqu'aux cieux, un pas seulement jusqu'à la terre,
+Et dans les tranchées de l'amour, nous sommes restés seuls, toi et moi.
+Et sur le mur blanc, un fou fatigué dessinera
+Un rayon de soleil et toi, et ces jours d'hiver passeront.
+
+[Refrain]
+
+Et les ponts étaient suspendus, et la gare folle oscillait,
+Et les yeux ont glissé à travers le quai enneigé et endormi.
+J'ai oublié tout ce que je savais, je ne faisais que répéter ton nom,
+Mais jamais plus je n'entendrai ton téléphone.
+
+[Refrain]`
+        };
+
+        // База полезных выражений
+        const expressionsData = [
+            {
+                title: "1. Уходить в небытие",
+                meaning: "Постепенно исчезать, предаваться полному забвению, стираться из памяти или прекращать существование.",
+                context: "С развитием современных стриминговых сервисов старые видеокассеты окончательно ушли в небытие.",
+                synonyms: "Исчезать, растворяться, стираться, уходить в прошлое."
+            },
+            {
+                title: "2. Весенней порой",
+                meaning: "Художественное обозначение времени года — весной, в период пробуждения природы и зарождения новой жизни.",
+                context: "Весенней порой город преображается: парки зеленеют, и на улицах становится больше улыбающихся людей.",
+                synonyms: "Весной, в весеннее время, в пору цветения."
+            },
+            {
+                title: "3. Две версты до небес",
+                meaning: "Метафорическое выражение, означающее близость к высшему счастью, сильным духовным переживаниям или, напротив, иллюзорную даль.",
+                context: "Когда мы выиграли этот сложный конкурс, казалось, что до небес осталось всего две версты.",
+                synonyms: "Рукой подать до счастья, очень близко к идеалу."
+            },
+            {
+                title: "4. Шаг до земли",
+                meaning: "Обозначение крайней близости к реальности, возвращения к обыденности после взлёта чувств или мечтаний.",
+                context: "После триумфа на сцене артисту всегда тяжело делать этот короткий шаг до земли и возвращаться к быту.",
+                synonyms: "Возвращение к реальности, приземление."
+            },
+            {
+                title: "5. В окопах любви",
+                meaning: "Метафора совместного переживания трудностей, борьбы за отношения или уединения влюблённых вопреки враждебному миру.",
+                context: "Они пережили много семейных кризисов, но в окопах своей верной любви всегда держались вместе.",
+                synonyms: "Союз вопреки трудностям, крепость чувств."
+            },
+            {
+                title: "6. Пройдут зимние дни",
+                meaning: "Символическое предсказание окончания трудных времён, кризисов и наступления долгожданной светлой полосы в жизни.",
+                context: "Сейчас тебе тяжело, но поверь, скоро пройдут эти зимние дни и всё наладится.",
+                synonyms: "Трудности закончатся, наступит оттепель, тучи рассеются."
+            },
+            {
+                title: "7. Качался вокзал",
+                meaning: "Описание сильного душевного смятения, головокружения от горя или избытка эмоций в момент болезненного расставания.",
+                context: "В тот миг, когда поезд тронулся, у меня закружилась голова и буквально закачался вокзал под ногами.",
+                synonyms: "Душевная буря, потеря опоры, земля уходит из-под ног."
+            },
+            {
+                title: "8. Сонный перрон",
+                meaning: "Поэтический образ унылой, пустой или безликой железнодорожной платформы, навевающей грусть расставания.",
+                context: "Ночью сонный перрон выглядел особенно пустынным в тусклом свете одиноких фонарей.",
+                synonyms: "Пустая платформа, безлюдный вокзал."
+            },
+            {
+                title: "9. Повторять имя",
+                meaning: "Постоянно думать о любимом человеке, концентрировать на нём все свои мысли в стрессовой или разлучающей ситуации.",
+                context: "В минуты опасности он мысленно повторял её имя, как священный оберег.",
+                synonyms: "Думать только об одном человеке, бредить кем-то."
+            },
+            {
+                title: "10. Останется после меня",
+                meaning: "Понятие наследия, духовного следа, памяти или плодов творчества, которые человек оставляет будущим поколениям.",
+                context: "Для писателя его изданные книги — это всё, что останется после него в этом мире.",
+                synonyms: "Наследие, след в истории, вечная память."
+            }
+        ];
+
+        // 20 вопросов QCM
+        const quizQuestions = [
+            // ПОНИМАНИЕ
+            {
+                cat: "Понимание",
+                tag: "tag-comp",
+                q: "Какова главная философская тема баллады «Это всё»?",
+                o: ["Опасность путешествий по железной дороге", "Бренность физической жизни и вечность любви и памяти", "Особенности весеннего таяния снега", "Проблемы современной сотовой связи"],
+                a: 1,
+                e: "Баллада повествует о том, что после ухода человека физически («тело уходит в небытие»), его духовное наследие, творчество и любовь остаются навсегда."
+            },
+            {
+                cat: "Понимание",
+                tag: "tag-comp",
+                q: "В каком образе лирический герой надеется однажды вернуться в этот мир?",
+                o: ["В образе уставшего художника", "В виде молодой весенней капли росы («синей каплей росы молодой»)", "В виде грозового весеннего облака", "В виде телефонного звонка"],
+                a: 1,
+                e: "В первом куплете поётся: «Но весенней порой, синей каплей росы молодой, я вернусь в этот мир...»"
+            },
+            {
+                cat: "Понимание",
+                tag: "tag-comp",
+                q: "Что означает строчка «И в окопах любви мы с тобою остались одни»?",
+                o: ["Герои участвуют в реальных военных действиях", "Интимное уединение двух близких людей вопреки трудностям окружающего мира", "Необходимость ремонта старого бомбоубежища", "Ссора влюблённых из-за бытовых проблем"],
+                a: 1,
+                e: "«Окопы любви» — это яркая метафора совместной психологической защиты и близости влюблённых перед лицом жизненных невзгод."
+            },
+            {
+                cat: "Понимание",
+                tag: "tag-comp",
+                q: "Какое событие описывается в третьем куплете («качался безумный вокзал», «уплыли глаза»)?",
+                o: ["Покупка билетов на пригородную электричку", "Болезненная сцена расставания на перроне", "Празднование Нового года на станции", "Опоздание на важную деловую встречу"],
+                a: 1,
+                e: "Образы качающегося вокзала и уплывающих глаз сквозь сонный перрон передают сильное эмоциональное потрясение в момент разлуки."
+            },
+            {
+                cat: "Понимание",
+                tag: "tag-comp",
+                q: "Что именно уставший дурак нарисует на белой стене во втором куплете?",
+                o: ["Карту звёздного неба", "Луч солнца и образ любимой женщины", "Схему движения поездов", "Прогноз погоды на зиму"],
+                a: 1,
+                e: "Текст гласит: «А на белой стене нарисует уставший дурак солнца луч и тебя...»"
+            },
+
+            // ЛЕКСИКА
+            {
+                cat: "Лексика",
+                tag: "tag-voc",
+                q: "Что означает старинная мера длины «верста» в строке «Две версты до небес...»?",
+                o: ["Деревянный столб на дороге", "Русская мера длины, равная примерно 1,06 километра", "Высокая гора на севере России", "Время, необходимое для перелёта птицы"],
+                a: 1,
+                e: "Верста — традиционная русская мера расстояния, активно использовавшаяся до введения метрической системы."
+            },
+            {
+                cat: "Лексика",
+                tag: "tag-voc",
+                q: "Каково точное лексическое значение книжного слова «небытие»?",
+                o: ["Крепкий сон без сновидений", "Несуществование, полное отсутствие бытия, забвение", "Тяжёлая физическая работа", "Жизнь в далёкой чужой стране"],
+                a: 1,
+                e: "Небытие — философская категория, противоположная бытию; состояние отсутствия проявленного существования."
+            },
+            {
+                cat: "Лексика",
+                tag: "tag-voc",
+                q: "Что такое «перрон» во фразе «сквозь заснеженный, сонный перрон»?",
+                o: ["Пассажирский вагон поезда", "Платформа на железнодорожной станции, у которой останавливаются поезда", "Билетная касса вокзала", "Головной убор проводника"],
+                a: 1,
+                e: "Перрон (или пассажирская платформа) — место посадки и высадки пассажиров на железнодорожных путях."
+            },
+            {
+                cat: "Лексика",
+                tag: "tag-voc",
+                q: "Какое значение имеет слово «побледневшие» в начале песни?",
+                o: ["Покрытые густым слоем уличной пыли", "Утратившие яркую естественную окраску, блёклые", "Промокшие под сильным градом", "Позеленевшие после весеннего дождя"],
+                a: 1,
+                e: "Побледнеть — стать бледным, потерять цвет. Побледневшие листья символизируют увядание и осень жизни."
+            },
+            {
+                cat: "Лексика",
+                tag: "tag-voc",
+                q: "Что метафорически понимается под выражением «это всё, что возьму я с собой»?",
+                o: ["Тяжёлый дорожный чемодан с одеждой", "Духовный опыт, память, любовь и чистую совесть", "Коллекцию старых музыкальных пластинок", "Деньги и ценные бумаги в дорогу"],
+                a: 1,
+                e: "В духовном и философском плане человек не может унести материальные блага; он забирает с собой лишь душу, память и любовь."
+            },
+
+            // ПРОИЗНОШЕНИЕ
+            {
+                cat: "Произношение",
+                tag: "tag-pron",
+                q: "Где правильно указано ударение в слове «небытиЕ»?",
+                o: ["нЕбытие", "небЫтие", "небытИе", "небытиЕ (на последний слог)"],
+                a: 3,
+                e: "В слове «небытие» ударение падает строго на последний слог (букву Е): [н'и-бы-т'и-йЭ]."
+            },
+            {
+                cat: "Произношение",
+                tag: "tag-pron",
+                q: "Какое фонетическое явление происходит на конце слова «шаг» [шак]?",
+                o: ["Озвончение согласного звука", "Оглушение звонкого согласного Г в глухой звук [к]", "Выпадение гласного звука", "Смягчение конечного звука"],
+                a: 1,
+                e: "В русском языке звонкие согласные на конце слов перед паузой оглушаются. Буква Г переходит в звук [к]: шаг -> [шак]."
+            },
+            {
+                cat: "Произношение",
+                tag: "tag-pron",
+                q: "Укажите верное ударение и транскрипцию формы существительного множественного числа «верстЫ» во фразе «две версты»:",
+                o: ["вЕрсты (на первый слог)", "верстЫ (на второй слог: [в'ир-стЫ])", "вЁрсты (через букву Ё)", "Допустимы оба варианта без ограничений"],
+                a: 1,
+                e: "В сочетании с числительными «две, три, четыре» существительное «верста» принимает форму родительного падежа единственного числа с ударением на окончании: две верстЫ́."
+            },
+            {
+                cat: "Произношение",
+                tag: "tag-pron",
+                q: "Как фонетически произносится безударная гласная 'О' в первом слоге слова «росы́»?",
+                o: ["Как чёткий долгий звук [о]: [ро-сы́]", "Редуцируется и звучит близко к короткому звуку [а]: [ра-сы́]", "Произносится как звук [у]: [ру-сы́]", "Слог выпадает из произношения"],
+                a: 1,
+                e: "В первом предударном слоге гласная 'О' подвергается качественной редукции и произносится как [а]: росы -> [расы́]."
+            },
+            {
+                cat: "Произношение",
+                tag: "tag-pron",
+                q: "Какая гласная буква является ударной в глаголе прошедшего времени «повторял»?",
+                o: ["повторЯл (на последний слог)", "повтоРял", "пОвторял", "повтОрял"],
+                a: 0,
+                e: "В глаголе прошедшего времени «повторял» ударение падает строго на последний слог: повторЯ́л."
+            },
+
+            // ГРАММАТИКА
+            {
+                cat: "Грамматика",
+                tag: "tag-gram",
+                q: "В каком падеже стоит имя существительное во фразе «синей каплей»?",
+                o: ["В родительном падеже", "В творительном падеже (вернусь кем? чем? — каплей)", "В дательном падеже", "В предложном падеже"],
+                a: 1,
+                e: "Глагол «вернуться» в значении способа/образа действия управляет Творительным падежом (Instrumental): (кем? чем?) каплей."
+            },
+            {
+                cat: "Grammaire",
+                tag: "tag-gram",
+                q: "Каким членом предложения является существительное «дурак» в строчке «нарисует уставший дурак»?",
+                o: ["Простое глагольное сказуемое", "Подлежащее (субъект действия)", "Прямое дополнение", "Обстоятельство образа действия"],
+                a: 1,
+                e: "Слово «дурак» отвечает на вопрос именительного падежа (кто?) и является подлежащим (Sujet), выполняющим действие «нарисует»."
+            },
+            {
+                cat: "Грамматика",
+                tag: "tag-gram",
+                q: "Определите грамматическое время и наклонение глагола «вернусь»:",
+                o: ["Прошедшее время, изъявительное наклонение", "Будущее простое время, изъявительное наклонение", "Настоящее время, сослагательное наклонение", "Повелительное наклонение"],
+                a: 1,
+                e: "Глагол «вернусь» (совершенный вид, инфинитив — вернуться) выражает реальное действие, которое произойдёт в будущем: будущее время, изъявительное наклонение."
+            },
+            {
+                cat: "Грамматика",
+                tag: "tag-gram",
+                q: "В какой падежной форме употреблено личное местоимение в выражении «после меня»?",
+                o: ["В винительном падеже", "В родительном падеже (после кого? меня)", "В дательном падеже", "В предложном падеже"],
+                a: 1,
+                e: "Предлог «после» всегда требует употребления имени или местоимения в форме Родительного падежа (Génitif): после (кого? чего?) меня."
+            },
+            {
+                cat: "Грамматика",
+                tag: "tag-gram",
+                q: "Какую грамматическую категорию представляет собой слово «побледневшие»?",
+                o: ["Краткое качественное прилагательное", "Действительное причастие прошедшего времени", "Деепричастие несовершенного вида", "Отглагольное существительное"],
+                a: 1,
+                e: "Слово образовано от глагола «побледнеть», имеет суффикс прошедшего времени «-вш-» и отвечает на вопрос «какие?», являясь причастием (Participe)."
+            }
+        ];
+
+        let currentScore = 0;
+        let userAnswers = [];
+
+        // Генерация вопросов квиза
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            quizQuestions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = `bg-rock-900 rounded-2xl border border-rock-800 p-5 md:p-6 transition-all duration-300 relative overflow-hidden`;
+                card.id = `q-card-${idx}`;
+                
+                let tagClass = 'bg-rock-800 text-slate-400';
+                if (q.cat === "Понимание") tagClass = 'bg-amberGold/10 text-amberGold border border-amberGold/20';
+                if (q.cat === "Лексика") tagClass = 'bg-rainBlue/10 text-rainBlue border border-rainBlue/20';
+                if (q.cat === "Произношение") tagClass = 'bg-orange-500/10 text-orange-400 border border-orange-500/20';
+                if (q.cat === "Грамматика") tagClass = 'bg-neonPink/10 text-neonPink border border-neonPink/20';
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider ${tagClass}">${q.cat}</span>
+                        <span class="text-xs text-rock-400 font-mono">Вопрос ${idx + 1} из 20</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-4">${q.q}</h3>
+                    <div class="grid grid-cols-1 gap-2.5" id="options-${idx}">
+                        ${q.o.map((opt, optIdx) => `
+                            <button onclick="submitAnswer(${idx}, ${optIdx})" 
+                                    class="option-btn text-left px-4 py-3 rounded-xl border border-rock-800 bg-rock-950 hover:bg-rock-800 transition-all duration-200 text-sm font-medium text-slate-300 hover:text-white flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full border border-rock-700 bg-rock-900 flex items-center justify-center text-xs font-bold text-rock-400 flex-shrink-0 mt-0.5">${String.fromCharCode(64 + optIdx)}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="explanation-${idx}" class="mt-4 p-4 rounded-xl border-l-4 border-amberGold bg-rock-950 text-xs md:text-sm text-rock-400 font-medium hidden"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Клик по варианту ответа
+        window.submitAnswer = function(qIdx, selectedOptIdx) {
+            const optionsContainer = document.getElementById(`options-${qIdx}`);
+            const buttons = optionsContainer.getElementsByClassName('option-btn');
+            const explanationBox = document.getElementById(`explanation-${qIdx}`);
+            const questionData = quizQuestions[qIdx];
+            const correctOptIdx = questionData.a;
+
+            for (let btn of buttons) {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+
+            userAnswers[qIdx] = selectedOptIdx;
+
+            const selectedBtn = buttons[selectedOptIdx];
+            const correctBtn = buttons[correctOptIdx];
+
+            selectedBtn.classList.remove('opacity-50');
+            correctBtn.classList.remove('opacity-50');
+
+            if (selectedOptIdx === correctOptIdx) {
+                selectedBtn.classList.remove('border-rock-800', 'bg-rock-950', 'hover:bg-rock-800');
+                selectedBtn.classList.add('border-emerald-500', 'bg-emerald-500/10', 'text-emerald-400');
+                selectedBtn.querySelector('span').classList.add('border-emerald-500', 'bg-emerald-500', 'text-rock-950');
+                currentScore++;
+                explanationBox.classList.add('border-emerald-500');
+                explanationBox.innerHTML = `<span class="text-emerald-400 font-bold block mb-1"><i class="fa-solid fa-circle-check"></i> Правильно!</span>${questionData.e}`;
+            } else {
+                selectedBtn.classList.remove('border-rock-800', 'bg-rock-950', 'hover:bg-rock-800');
+                selectedBtn.classList.add('border-neonPink', 'bg-neonPink/10', 'text-neonPink');
+                selectedBtn.querySelector('span').classList.add('border-neonPink', 'bg-neonPink', 'text-white');
+
+                correctBtn.classList.remove('border-rock-800', 'bg-rock-950', 'hover:bg-rock-800');
+                correctBtn.classList.add('border-emerald-500', 'bg-emerald-500/10', 'text-emerald-400');
+                correctBtn.querySelector('span').classList.add('border-emerald-500', 'bg-emerald-500', 'text-rock-950');
+                
+                explanationBox.classList.add('border-neonPink');
+                explanationBox.innerHTML = `<span class="text-neonPink font-bold block mb-1"><i class="fa-solid fa-circle-xmark"></i> Неверно!</span>${questionData.e}`;
+            }
+
+            explanationBox.classList.remove('hidden');
+
+            // Обновление прогресс-бара
+            const solvedCount = userAnswers.filter(a => a !== undefined).length;
+            const progressPercent = (solvedCount / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('quiz-progress-text').innerText = `Решено: ${solvedCount} / 20`;
+
+            if (solvedCount === quizQuestions.length) {
+                renderFinalScore();
+            }
+        }
+
+        // Финальный подсчет результатов
+        function renderFinalScore() {
+            const resultBox = document.getElementById('result-box');
+            const scoreText = document.getElementById('score-text');
+            const summaryList = document.getElementById('error-summary-list');
+
+            scoreText.innerText = `${currentScore} / 20`;
+            summaryList.innerHTML = '';
+
+            let errorsCount = 0;
+
+            quizQuestions.forEach((q, idx) => {
+                const userAnsIdx = userAnswers[idx];
+                if (userAnsIdx !== q.a) {
+                    errorsCount++;
+                    const errorCard = document.createElement('div');
+                    errorCard.className = 'pt-4 first:pt-0';
+                    errorCard.innerHTML = `
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-neonPink/20 text-neonPink">${q.cat}</span>
+                            <span class="text-xs text-rock-400">Вопрос ${idx + 1}</span>
+                        </div>
+                        <p class="text-sm font-bold text-white">${q.q}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2 text-xs">
+                            <div class="bg-neonPink/5 border border-neonPink/10 p-2.5 rounded-lg text-neonPink">
+                                <span class="font-extrabold block uppercase tracking-wide text-[9px] opacity-70">Ваш выбор</span>
+                                ${q.o[userAnsIdx] ? q.o[userAnsIdx] : 'Пропущено'}
+                            </div>
+                            <div class="bg-emerald-500/5 border border-emerald-500/10 p-2.5 rounded-lg text-emerald-400">
+                                <span class="font-extrabold block uppercase tracking-wide text-[9px] opacity-70">Правильный ответ</span>
+                                ${q.o[q.a]}
+                            </div>
+                        </div>
+                        <p class="text-xs text-rock-400 italic mt-2 bg-rock-950 p-3 rounded-lg border border-rock-800">${q.e}</p>
+                    `;
+                    summaryList.appendChild(errorCard);
+                }
+            });
+
+            if (errorsCount === 0) {
+                summaryList.innerHTML = `
+                    <div class="text-center py-6 text-emerald-400 font-bold space-y-2">
+                        <i class="fa-solid fa-medal text-4xl animate-bounce"></i>
+                        <p class="text-lg">Безупречно! Вы ответили правильно абсолютно на все вопросы!</p>
+                    </div>
+                `;
+            }
+
+            resultBox.classList.remove('hidden');
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Генерация выражений
+        function renderExpressions() {
+            const container = document.getElementById('expressions-container');
+            container.innerHTML = '';
+            
+            expressionsData.forEach(exp => {
+                const card = document.createElement('div');
+                card.className = 'bg-rock-900 rounded-2xl border border-rock-800 p-6 space-y-4 neo-border';
+                card.innerHTML = `
+                    <h3 class="text-lg font-black text-amberGold tracking-tight font-title">${exp.title}</h3>
+                    <div class="space-y-3 text-sm">
+                        <p class="text-slate-200 leading-relaxed">
+                            <span class="font-bold text-xs uppercase tracking-wider text-rock-400 block mb-0.5">Значение</span>
+                            ${exp.meaning}
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-rock-950 border border-rock-800 text-slate-300">
+                            <span class="font-bold text-xs uppercase tracking-wider text-rainBlue block mb-1"><i class="fa-solid fa-comment-dots"></i> Пример употребления</span>
+                            "${exp.context}"
+                        </div>
+                        <p class="text-slate-300">
+                            <span class="font-bold text-xs uppercase tracking-wider text-rock-400 block mb-0.5">Синонимы</span>
+                            <span class="font-mono text-xs text-neonPink">${exp.synonyms}</span>
+                        </p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Рендеринг текстов песен
+        function renderLyrics() {
+            document.getElementById('lyrics-ru').innerText = lyricsData.ru;
+            document.getElementById('lyrics-en').innerText = lyricsData.en;
+            document.getElementById('lyrics-fr').innerText = lyricsData.fr;
+        }
+
+        // Первоначальный старт при полной загрузке DOM
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderExpressions();
+            renderLyrics();
+        });
+    </script>
+</body>
+</html>

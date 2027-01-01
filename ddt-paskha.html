@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — Пасха | Интерактивное учебное приложение</title>
+    <style>
+        :root {
+            --bg: #0a0b10;
+            --panel: #13151e;
+            --panel-2: #191c28;
+            --panel-3: #0f1118;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text: #f2efe8;
+            --muted: #9a9aae;
+            --dim: #6e6e84;
+            --gold: #f0b429;
+            --gold-soft: rgba(240, 180, 41, 0.14);
+            --crimson: #e05a5a;
+            --crimson-soft: rgba(224, 90, 90, 0.14);
+            --blue: #6cb6ff;
+            --blue-soft: rgba(108, 182, 255, 0.13);
+            --green: #4ade80;
+            --green-soft: rgba(74, 222, 128, 0.12);
+            --pink: #ff86a6;
+            --pink-soft: rgba(255, 134, 166, 0.13);
+            --orange: #ffa657;
+            --orange-soft: rgba(255, 166, 87, 0.13);
+            --radius: 18px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            width: 620px;
+            height: 620px;
+            top: -260px;
+            left: 50%;
+            transform: translateX(-75%);
+            background: radial-gradient(circle, rgba(240, 180, 41, 0.16), transparent 65%);
+        }
+        body::after {
+            width: 560px;
+            height: 560px;
+            bottom: -280px;
+            right: -160px;
+            background: radial-gradient(circle, rgba(224, 90, 90, 0.13), transparent 65%);
+        }
+
+        ::selection { background: var(--gold); color: #1a1205; }
+
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: #0a0b10; }
+        ::-webkit-scrollbar-thumb { background: #262a3a; border-radius: 6px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* ---------- Barre supérieure ---------- */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 22px;
+            background: rgba(10, 11, 16, 0.82);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.15s ease;
+        }
+        .topbar a:hover { color: var(--gold); }
+        .topbar a.back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--gold), #e08a2c);
+            color: #1a1205;
+            font-weight: 800;
+            font-size: 12.5px;
+            box-shadow: 0 6px 18px rgba(240, 180, 41, 0.25);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .topbar a.back-btn:hover {
+            color: #1a1205;
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+        .topbar-brand {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+        .topbar-nav { display: flex; gap: 18px; }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 44px 20px 60px;
+        }
+
+        /* ---------- En-tête ---------- */
+        .hero {
+            text-align: center;
+            padding-bottom: 34px;
+            margin-bottom: 34px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            animation: rise 0.6s ease both;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            border-radius: 2px;
+        }
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(34px, 6vw, 56px);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            line-height: 1.05;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 25%, #c9c4b5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 15px;
+        }
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 6px 13px;
+            border-radius: 999px;
+        }
+        .chip .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(240, 180, 41, 0.8);
+        }
+
+        /* ---------- Sections ---------- */
+        section { margin-bottom: 64px; scroll-margin-top: 70px; }
+
+        .section-head { margin-bottom: 22px; }
+        .section-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin: 0 0 6px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            font-size: clamp(22px, 3.4vw, 29px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+        .section-title::before {
+            content: "";
+            flex: none;
+            width: 5px;
+            height: 26px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, var(--gold), var(--crimson));
+        }
+        .section-sub {
+            margin: 8px 0 0 17px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* ---------- Vidéo ---------- */
+        .video-card {
+            background: linear-gradient(180deg, var(--panel-2), var(--panel));
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 14px;
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+        }
+        .video-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border);
+        }
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .video-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 14px 8px 4px;
+            font-size: 12.5px;
+            color: var(--dim);
+        }
+        .video-meta strong { color: var(--muted); font-weight: 600; }
+
+        /* ---------- Quiz ---------- */
+        .quiz-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .cat-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+        .legend-pill {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
+        .pill-comprehension { color: var(--gold); background: var(--gold-soft); border-color: rgba(240, 180, 41, 0.28); }
+        .pill-vocabulary { color: var(--blue); background: var(--blue-soft); border-color: rgba(108, 182, 255, 0.28); }
+        .pill-grammar { color: var(--pink); background: var(--pink-soft); border-color: rgba(255, 134, 166, 0.28); }
+        .pill-pronunciation { color: var(--orange); background: var(--orange-soft); border-color: rgba(255, 166, 87, 0.28); }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--blue);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 26px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--gold), var(--crimson));
+            transition: width 0.35s ease;
+        }
+
+        .quiz-container { display: flex; flex-direction: column; gap: 18px; }
+
+        .q-card {
+            background: linear-gradient(180deg, var(--panel-2), var(--panel));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            transition: border-color 0.25s ease;
+        }
+        .q-card.answered { border-color: rgba(255, 255, 255, 0.14); }
+
+        .q-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .q-num {
+            font-size: 12px;
+            color: var(--dim);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            white-space: nowrap;
+        }
+        .q-text {
+            margin: 0 0 16px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .options { display: flex; flex-direction: column; gap: 9px; }
+
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 13px 15px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            background: var(--panel-3);
+            color: #d8d6cf;
+            font-family: inherit;
+            font-size: 14.5px;
+            line-height: 1.45;
+            cursor: pointer;
+            transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+        }
+        .option-btn:not(:disabled):hover {
+            background: var(--panel-2);
+            border-color: rgba(240, 180, 41, 0.45);
+            color: #fff;
+            transform: translateX(2px);
+        }
+        .option-letter {
+            flex: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--muted);
+            background: var(--panel);
+            border: 1px solid var(--border-strong);
+            margin-top: 1px;
+        }
+        .option-btn:disabled { cursor: default; }
+        .option-btn.dimmed { opacity: 0.42; }
+        .option-btn.correct {
+            opacity: 1;
+            border-color: var(--green);
+            background: var(--green-soft);
+            color: #d9ffe6;
+        }
+        .option-btn.correct .option-letter {
+            background: var(--green);
+            border-color: var(--green);
+            color: #052e16;
+        }
+        .option-btn.wrong {
+            opacity: 1;
+            border-color: var(--crimson);
+            background: var(--crimson-soft);
+            color: #ffdada;
+        }
+        .option-btn.wrong .option-letter {
+            background: var(--crimson);
+            border-color: var(--crimson);
+            color: #2b0606;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 15px;
+            padding: 15px 17px;
+            border-radius: 13px;
+            background: var(--panel-3);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            font-size: 13.5px;
+            color: #c9c6bd;
+        }
+        .explanation.show { display: block; animation: pop 0.22s ease both; }
+        .explanation.good { border-left-color: var(--green); }
+        .explanation.bad { border-left-color: var(--crimson); }
+        .ex-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            margin-bottom: 7px;
+            font-size: 13px;
+            letter-spacing: 0.03em;
+        }
+        .explanation.good .ex-title { color: var(--green); }
+        .explanation.bad .ex-title { color: var(--crimson); }
+        .ex-answer {
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .ex-answer strong { color: #fff; font-weight: 700; }
+        .ex-text { color: #cfccc3; line-height: 1.55; }
+
+        /* Résultat */
+        .result-box {
+            display: none;
+            margin-top: 28px;
+            padding: 30px 26px;
+            border-radius: 22px;
+            border: 1px solid rgba(240, 180, 41, 0.45);
+            background: linear-gradient(180deg, rgba(240, 180, 41, 0.08), var(--panel));
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            scroll-margin-top: 80px;
+        }
+        .result-box.show { display: block; animation: rise 0.4s ease both; }
+        .result-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            background: var(--panel-2);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 28px rgba(240, 180, 41, 0.25);
+        }
+        .result-box h3 {
+            margin: 0 0 6px;
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+        }
+        .result-box > p { margin: 0; color: var(--muted); font-size: 14px; }
+        .score-line {
+            font-size: 46px;
+            font-weight: 900;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            letter-spacing: -0.02em;
+            color: var(--gold);
+            margin: 14px 0 4px;
+        }
+        .result-details {
+            text-align: left;
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .result-details h4 {
+            margin: 0 0 14px;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+        .summary-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 460px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        .summary-item {
+            padding: 13px 15px;
+            border-radius: 13px;
+            background: var(--panel-3);
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .summary-item .s-q { color: #fff; font-weight: 700; margin: 4px 0 8px; }
+        .summary-item .s-cat { font-size: 10.5px; margin-right: 8px; }
+        .summary-item .s-num { color: var(--dim); font-size: 11px; }
+        .s-answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .s-ans {
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .s-ans.wrong { background: rgba(224, 90, 90, 0.08); border: 1px solid rgba(224, 90, 90, 0.22); color: #ffb3b3; }
+        .s-ans.right { background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.22); color: #a7f3c4; }
+        .s-ans span {
+            display: block;
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.7;
+            margin-bottom: 2px;
+            font-weight: 800;
+        }
+        .summary-item .s-expl {
+            color: var(--muted);
+            font-style: italic;
+            line-height: 1.5;
+            font-size: 12.5px;
+        }
+        .summary-perfect {
+            text-align: center;
+            color: var(--green);
+            font-weight: 800;
+            padding: 16px 0;
+            font-size: 15px;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            padding: 11px 24px;
+            border-radius: 999px;
+            border: 0;
+            background: linear-gradient(135deg, var(--gold), var(--crimson));
+            color: #1c1205;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .restart-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+        /* ---------- Expressions ---------- */
+        .expr-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .expr-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 22px;
+            border-radius: var(--radius);
+            background: linear-gradient(180deg, var(--panel-2), var(--panel));
+            border: 1px solid var(--border);
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .expr-card:hover {
+            border-color: rgba(240, 180, 41, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+        }
+        .expr-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .expr-num {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            font-weight: 800;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid rgba(240, 180, 41, 0.28);
+        }
+        .expr-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+        }
+        .expr-fr {
+            margin: -2px 0 0 42px;
+            font-size: 13px;
+            color: var(--gold);
+            font-weight: 600;
+            font-style: italic;
+        }
+        .expr-meaning {
+            margin: 2px 0 0;
+            font-size: 13.5px;
+            color: #cfccc3;
+        }
+        .expr-meaning b,
+        .expr-example b {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-bottom: 3px;
+        }
+        .expr-example {
+            margin-top: 4px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--panel-3);
+            border: 1px solid var(--border);
+            font-size: 13.5px;
+            color: #e6e3db;
+        }
+        .expr-example .ex-fr {
+            display: block;
+            margin-top: 6px;
+            font-size: 12.5px;
+            color: var(--blue);
+            font-style: italic;
+        }
+
+        /* ---------- Dialogue ---------- */
+        .dialogue-card {
+            padding: 26px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, var(--panel-2), var(--panel));
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+        .dialogue-intro {
+            margin: 0 0 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .dialogue-intro strong { color: var(--gold); font-weight: 700; }
+        .dialogue { display: flex; flex-direction: column; gap: 14px; }
+        .line {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            gap: 14px;
+            align-items: start;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+        .line:hover { background: rgba(255, 255, 255, 0.04); border-color: var(--border); }
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 15px;
+        }
+        .speaker-a .avatar {
+            background: var(--gold-soft);
+            border: 1px solid rgba(240, 180, 41, 0.4);
+            color: var(--gold);
+        }
+        .speaker-b .avatar {
+            background: var(--blue-soft);
+            border: 1px solid rgba(108, 182, 255, 0.4);
+            color: var(--blue);
+        }
+        .line-body { min-width: 0; }
+        .speaker-name {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .speaker-a .speaker-name { color: var(--gold); }
+        .speaker-b .speaker-name { color: var(--blue); }
+        .line-ru {
+            font-size: 15.5px;
+            color: #f4f1ea;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+        .line-fr {
+            margin-top: 5px;
+            font-size: 13px;
+            color: var(--muted);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 26px 20px 34px;
+            border-top: 1px solid var(--border);
+            background: rgba(8, 9, 13, 0.6);
+            font-size: 12px;
+            color: var(--dim);
+            letter-spacing: 0.03em;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pop {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 740px) {
+            .expr-grid { grid-template-columns: 1fr; }
+            .q-card { padding: 18px 16px; }
+            .dialogue-card { padding: 18px 14px; }
+            .s-answers { grid-template-columns: 1fr; }
+            .topbar-brand { display: none; }
+            .topbar-nav { gap: 14px; }
+            .line { grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 8px; }
+            .avatar { width: 34px; height: 34px; font-size: 13px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <a href="index.html" class="back-btn">← В главное меню</a>
+        <span class="topbar-brand">ДДТ · Пасха</span>
+        <nav class="topbar-nav" aria-label="Навигация по странице">
+            <a href="#video">Видео</a>
+            <a href="#quiz">Квиз</a>
+            <a href="#expressions">Выражения</a>
+            <a href="#dialogue">Диалог</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <header class="hero">
+            <span class="eyebrow">Русский рок: язык и смысл</span>
+            <h1>ДДТ — Пасха</h1>
+            <p>Интерактивный урок по песне Юрия Шевчука: слушайте аудиозапись, проверяйте понимание, разбирайте лексику, грамматику и произношение, а затем знакомьтесь с живыми выражениями и диалогом.</p>
+            <div class="hero-meta">
+                <span class="chip"><span class="dot"></span> Русский рок · философская баллада</span>
+                <span class="chip">Альбом «Единочество II», 2003</span>
+                <span class="chip">20 вопросов · 12 выражений · диалог</span>
+            </div>
+        </header>
+
+        <!-- 1. Видео -->
+        <section id="video">
+            <div class="section-head">
+                <p class="section-kicker">Шаг 1</p>
+                <h2 class="section-title">Слушаем песню</h2>
+                <p class="section-sub">Включите аудиозапись и следите за настроением и образами песни.</p>
+            </div>
+            <div class="video-card">
+                <div class="video-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/v5NmGIATCuk"
+                        title="ДДТ - Пасха (Аудио)"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-meta">
+                    <span><strong>Исполнитель:</strong> ДДТ (Юрий Шевчук)</span>
+                    <span><strong>Название:</strong> Пасха (аудио)</span>
+                    <span><strong>Длительность:</strong> ~6 минут</span>
+                    <a href="https://youtu.be/v5NmGIATCuk" target="_blank" rel="noopener" style="color: var(--gold); text-decoration: none; font-weight: 600;">Смотреть на YouTube ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. QCM -->
+        <section id="quiz">
+            <div class="section-head">
+                <p class="section-kicker">Шаг 2</p>
+                <h2 class="section-title">Интерактивный квиз (20 вопросов)</h2>
+                <p class="section-sub">5 вопросов на понимание, 5 — на лексику, 5 — на грамматику и 5 — на произношение. Выберите один вариант ответа: правильный ответ и краткое объяснение появятся сразу.</p>
+            </div>
+
+            <div class="quiz-top">
+                <div class="cat-legend">
+                    <span class="legend-pill pill-comprehension">Понимание</span>
+                    <span class="legend-pill pill-vocabulary">Лексика</span>
+                    <span class="legend-pill pill-grammar">Грамматика</span>
+                    <span class="legend-pill pill-pronunciation">Произношение</span>
+                </div>
+                <span class="progress-text" id="quiz-progress-text">Отвечено: 0 / 20</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="quiz-progress-bar"></div>
+            </div>
+
+            <div class="quiz-container" id="quiz-container"></div>
+
+            <div class="result-box" id="result-box">
+                <div class="result-icon" aria-hidden="true">★</div>
+                <h3 id="result-title">Квиз пройден!</h3>
+                <p id="result-subtitle">Вы ответили на все вопросы. Вот ваш результат:</p>
+                <div class="score-line" id="score-text">0 / 20</div>
+
+                <div class="result-details">
+                    <h4>Разбор ошибок и комментарии</h4>
+                    <div class="summary-list" id="error-summary-list"></div>
+                </div>
+                <button type="button" class="restart-btn" id="restart-btn">Пройти квиз ещё раз</button>
+            </div>
+        </section>
+
+        <!-- 3. Expressions -->
+        <section id="expressions">
+            <div class="section-head">
+                <p class="section-kicker">Шаг 3</p>
+                <h2 class="section-title">12 выражений на каждый день</h2>
+                <p class="section-sub">Полезные обороты из повседневной русской речи, близкие по духу и языку к песне «Пасха». Перевод выражений и примеров дан по-французски.</p>
+            </div>
+            <div class="expr-grid" id="expressions-container"></div>
+        </section>
+
+        <!-- 4. Dialogue -->
+        <section id="dialogue">
+            <div class="section-head">
+                <p class="section-kicker">Шаг 4</p>
+                <h2 class="section-title">Диалог: «Разговор накануне Пасхи»</h2>
+                <p class="section-sub">Небольшая сцена, вдохновлённая образами песни: весенний вечер, разговор о прощении, надежде и начале новой жизни.</p>
+            </div>
+            <div class="dialogue-card">
+                <p class="dialogue-intro"><strong>Действующие лица:</strong> Анна, бабушка · Илья, её внук. Действие происходит весенним вечером на кухне.</p>
+                <div class="dialogue" id="dialogue-container"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>© 2026 Учебная лаборатория русского языка · ДДТ — «Пасха»</footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* ==================== ДАННЫЕ КВИЗА ==================== */
+            var QUIZ = [
+                /* ---------- ПОНИМАНИЕ (5) ---------- */
+                {
+                    cat: "comprehension",
+                    catLabel: "Понимание",
+                    q: "С чего начинается песня, согласно её первым строкам?",
+                    options: [
+                        "С тишины и опустевшего дома",
+                        "С зимнего снега и долгой дороги",
+                        "С того, что, как думали, всё закончилось, но всё только начинается",
+                        "С праздничного застолья и весёлых песен"
+                    ],
+                    answer: 2,
+                    explanation: "Les premiers vers disent : « Думали, что всё, но только началось » — on croyait que tout était fini, mais tout ne faisait que commencer."
+                },
+                {
+                    cat: "comprehension",
+                    catLabel: "Понимание",
+                    q: "Какой контраст передают строки «На столе цветы, на душе война»?",
+                    options: [
+                        "Противопоставление внешнего праздника и внутренней тревоги",
+                        "Радость от встречи весны в кругу большой семьи",
+                        "Спокойствие и полное безразличие к происходящему",
+                        "Ожидание весёлого застолья с друзьями"
+                    ],
+                    answer: 0,
+                    explanation: "Les fleurs sur la table symbolisent la fête (Pâques), tandis que « la guerre dans l'âme » exprime le trouble et la douleur intérieurs que le héros cherche à démêler."
+                },
+                {
+                    cat: "comprehension",
+                    catLabel: "Понимание",
+                    q: "Что означает образ «Пасха началась, колокольный звон дышит медным ртом»?",
+                    options: [
+                        "Начало светского праздника с фейерверками",
+                        "Тишину и запустение в храме",
+                        "Приход зимы и затихание природы",
+                        "Праздник Воскресения, наполняющий мир звоном и дыханием жизни"
+                    ],
+                    answer: 3,
+                    explanation: "« Пасха » ici désigne la fête de la Résurrection ; le son des cloches (« la bouche de cuivre ») annonce le début de la fête et le renouveau de la vie."
+                },
+                {
+                    cat: "comprehension",
+                    catLabel: "Понимание",
+                    q: "Какая тема объединяет строки «Отпустил грехи ветер... Отворилась дверь» и финал песни о крестном пути?",
+                    options: [
+                        "Тема дальнего путешествия по миру",
+                        "Тема прощения, покаяния и искупления",
+                        "Тема городской суеты и работы",
+                        "Тема расставания с любимым человеком"
+                    ],
+                    answer: 1,
+                    explanation: "Le vent libère des péchés, une porte s'ouvre, et le final raconte la Passion et la prière de pardon : tout converge vers le repentir et la rédemption."
+                },
+                {
+                    cat: "comprehension",
+                    catLabel: "Понимание",
+                    q: "Что, по словам лирического героя, остаётся от него в мире («Всё, что было мной...»)?",
+                    options: [
+                        "Богатство, слава и всеобщее признание",
+                        "Память только о весёлых праздниках",
+                        "След, растворённый в родной природе: запах берёз, сад, поле, лунный свет",
+                        "Ничего: герой исчезает бесследно"
+                    ],
+                    answer: 2,
+                    explanation: "Les vers « Всё, что было мной — в запахе берёз... Положила в сад, в поле унесла, стали мы луной » parlent d'une dissolution du héros dans la nature natale, et non d'une disparition."
+                },
+
+                /* ---------- ЛЕКСИКА (5) ---------- */
+                {
+                    cat: "vocabulary",
+                    catLabel: "Лексика",
+                    q: "Как вы понимаете выражение «отрубил с плеча» в строке «Думал починить — отрубил с плеча»?",
+                    options: [
+                        "Действовать слишком резко и поспешно, не обдумав последствий",
+                        "Терпеливо и аккуратно исправлять свои ошибки",
+                        "Рубить дрова в саду перед праздником",
+                        "Отложить важное дело на неопределённый срок"
+                    ],
+                    answer: 0,
+                    explanation: "« Рубить (отрубить) с плеча » est une locution figée : agir avec précipitation et brusquerie, sans réfléchir aux conséquences."
+                },
+                {
+                    cat: "vocabulary",
+                    catLabel: "Лексика",
+                    q: "Что означает слово «кадило» в строке «В небесах дымит кадило»?",
+                    options: [
+                        "Праздничный церковный колокол",
+                        "Восковая церковная свеча",
+                        "Чаша со святой водой",
+                        "Церковный сосуд для каждения благовониями (ладаном)"
+                    ],
+                    answer: 3,
+                    explanation: "Le кадило est un encensoir : un récipient métallique suspendu à des chaînes où brûle l'encens ; sa fumée symbolise la prière qui monte vers le ciel."
+                },
+                {
+                    cat: "vocabulary",
+                    catLabel: "Лексика",
+                    q: "Какое значение имеет слово «рваная» в образе «рваная весна»?",
+                    options: [
+                        "Очень ранняя и необычно тёплая",
+                        "Надорванная, измученная борьбой, нецелостная",
+                        "Празднично украшенная лентами и цветами",
+                        "Холодная и затяжная, с проливными дождями"
+                    ],
+                    answer: 1,
+                    explanation: "« Рваная весна » est une image poétique : un printemps déchiré, éprouvé par le combat, car elle « se battait pour l'amour » ; elle est donc meurtrie et fragmentée."
+                },
+                {
+                    cat: "vocabulary",
+                    catLabel: "Лексика",
+                    q: "Какое значение у слова «плаха» в финале («Окровавленная плаха красивей, чем смерть на воле»)?",
+                    options: [
+                        "Праздничный стол, накрытый к Пасхе",
+                        "Высокая церковная колокольня",
+                        "Деревянный брус или доска, служившие местом казни",
+                        "Старая деревянная лодка на берегу"
+                    ],
+                    answer: 2,
+                    explanation: "La плаха est le billot sur lequel on exécutait les condamnés ; ensanglantée, elle est ici jugée plus belle que « la mort en liberté »."
+                },
+                {
+                    cat: "vocabulary",
+                    catLabel: "Лексика",
+                    q: "Что означает выражение «повели под белы руки» из финального распева?",
+                    options: [
+                        "Взяли под руки и повели (как конвоиры или провожатые)",
+                        "Подняли на руки и понесли",
+                        "Отпустили с миром домой",
+                        "Усадили за праздничный стол"
+                    ],
+                    answer: 0,
+                    explanation: "« Повести под белы руки » est une expression figée : prendre quelqu'un par les bras pour le conduire, souvent avec une nuance de contrainte ou d'accompagnement solennel."
+                },
+
+                /* ---------- ГРАММАТИКА (5) ---------- */
+                {
+                    cat: "grammar",
+                    catLabel: "Грамматика",
+                    q: "В каком времени и виде употреблён глагол «началось» в первой строке?",
+                    options: [
+                        "Настоящее время, несовершенный вид",
+                        "Прошедшее время, несовершенный вид",
+                        "Будущее время, совершенный вид",
+                        "Прошедшее время, совершенный вид"
+                    ],
+                    answer: 3,
+                    explanation: "« Началось » est la forme du passé, au neutre singulier, du verbe perfectif « начаться » : l'action a eu lieu et s'est accomplie."
+                },
+                {
+                    cat: "grammar",
+                    catLabel: "Грамматика",
+                    q: "Определите падеж существительного «дождём» в строке «Стали мы дождём».",
+                    options: [
+                        "Именительный",
+                        "Творительный",
+                        "Винительный",
+                        "Предложный"
+                    ],
+                    answer: 1,
+                    explanation: "Le verbe « стать » au sens de « se transformer en » régit l'instrumental : стали (кем? чем?) дождём."
+                },
+                {
+                    cat: "grammar",
+                    catLabel: "Грамматика",
+                    q: "Почему слово «небесах» в строке «В небесах дымит кадило» имеет окончание -ах?",
+                    options: [
+                        "Это предложный падеж множественного числа существительного «небо»",
+                        "Это родительный падеж единственного числа",
+                        "Это винительный падеж множественного числа",
+                        "Это дательный падеж единственного числа"
+                    ],
+                    answer: 0,
+                    explanation: "La préposition « в » suivie du lieu impose le locatif (prépositionnel) ; pour « небо », la forme du pluriel est « небесах »."
+                },
+                {
+                    cat: "grammar",
+                    catLabel: "Грамматика",
+                    q: "В каком падеже стоит местоимение «мной» в строке «То, что мной когда-то было»?",
+                    options: [
+                        "В родительном",
+                        "В дательном",
+                        "В творительном",
+                        "В винительном"
+                    ],
+                    answer: 2,
+                    explanation: "Le pronom « я » à l'instrumental prend la forme « мной » (ou « мною ») : то, что было (кем? чем?) мной."
+                },
+                {
+                    cat: "grammar",
+                    catLabel: "Грамматика",
+                    q: "Какой грамматической формой является слово «окровавленная» в финале песни?",
+                    options: [
+                        "Деепричастие несовершенного вида",
+                        "Наречие образа действия",
+                        "Краткое страдательное причастие",
+                        "Полное страдательное причастие прошедшего времени"
+                    ],
+                    answer: 3,
+                    explanation: "« Окровавленная » est formé sur le verbe « окровавить » avec le suffixe -енн- et la terminaison -ая : c'est un participe passé passif complet (какая?)."
+                },
+
+                /* ---------- ПРОИЗНОШЕНИЕ (5) ---------- */
+                {
+                    cat: "pronunciation",
+                    catLabel: "Произношение",
+                    q: "На какой слог падает ударение в слове «кадило»?",
+                    options: [
+                        "кАдило",
+                        "кадИло",
+                        "кадилО",
+                        "кАдилО"
+                    ],
+                    answer: 1,
+                    explanation: "La norme littéraire est кадИло : l'accent tombe sur la deuxième syllabe."
+                },
+                {
+                    cat: "pronunciation",
+                    catLabel: "Произношение",
+                    q: "Как произносится сочетание «-тся» в глаголе «разбираться»?",
+                    options: [
+                        "Как долгий звук [ца]: разбира[ца]",
+                        "Как [т'с'а] с мягким [т']",
+                        "Как [тса] с отчётливым твёрдым [т]",
+                        "Звук [т] исчезает, остаётся только [са]"
+                    ],
+                    answer: 0,
+                    explanation: "Dans les verbes russes en -тся/-ться, le groupe se prononce [ца] : разбираться → разбира[ца]."
+                },
+                {
+                    cat: "pronunciation",
+                    catLabel: "Произношение",
+                    q: "Как по правилам русской орфоэпии произносится слово «грехи»?",
+                    options: [
+                        "[гр'эх'и] — с мягким [г']",
+                        "[гр'эхи] — без изменения гласного и согласных",
+                        "[гр'их'и] — безударная «е» звучит близко к [и]",
+                        "[грэхы] — с твёрдыми согласными"
+                    ],
+                    answer: 2,
+                    explanation: "Dans la première syllabe prétonique, après une consonne molle, « е » se réduit et se prononce proche de [и] : грехи → [гр'их'и]."
+                },
+                {
+                    cat: "pronunciation",
+                    catLabel: "Произношение",
+                    q: "Как произносится конечный согласный в слове «берёз» (в запахе берёз)?",
+                    options: [
+                        "[з] — звонко",
+                        "[з'] — мягко",
+                        "[ж] — как шипящий",
+                        "[с] — глухо, из-за оглушения на конце слова"
+                    ],
+                    answer: 3,
+                    explanation: "Le consonne sonore [з] s'assourdit à la fin du mot et se prononce [с] : берёз → [б'ир'ос]."
+                },
+                {
+                    cat: "pronunciation",
+                    catLabel: "Произношение",
+                    q: "Где верно указано ударение в слове «колокольный» (колокольный звон)?",
+                    options: [
+                        "кОлокольный",
+                        "колокОльный",
+                        "колокольнЫй",
+                        "колоколЬный"
+                    ],
+                    answer: 1,
+                    explanation: "L'accent normatif est колокОльный, sur la troisième syllabe."
+                }
+            ];
+
+            /* ==================== 12 ВЫРАЖЕНИЙ ==================== */
+            var EXPRESSIONS = [
+                {
+                    ru: "Рубить с плеча",
+                    fr: "Trancher sans réfléchir, agir avec trop de précipitation",
+                    meaning: "Действовать слишком поспешно и резко, не обдумывая последствий.",
+                    example: "Не руби с плеча — сначала выслушай человека до конца.",
+                    exampleFr: "Ne tranche pas sans réfléchir — écoute d'abord la personne jusqu'au bout."
+                },
+                {
+                    ru: "Разобраться в себе",
+                    fr: "Faire le point sur soi-même, comprendre ses propres sentiments",
+                    meaning: "Понять свои чувства, мысли и причины своего внутреннего состояния.",
+                    example: "После долгого разговора с другом мне удалось разобраться в себе.",
+                    exampleFr: "Après une longue conversation avec un ami, j'ai réussi à faire le point sur moi-même."
+                },
+                {
+                    ru: "На душе тяжело / легко",
+                    fr: "Avoir le cœur lourd / léger (se sentir mal / bien intérieurement)",
+                    meaning: "Так говорят о внутреннем состоянии человека: тревожно и грустно или спокойно и радостно.",
+                    example: "На душе у меня стало легко, когда я наконец попросил прощения.",
+                    exampleFr: "J'ai eu le cœur léger quand j'ai enfin demandé pardon."
+                },
+                {
+                    ru: "Не по себе",
+                    fr: "Ne pas se sentir à l'aise, se sentir mal à l'aise",
+                    meaning: "Испытывать неловкость, тревогу или внутренний дискомфорт.",
+                    example: "Мне стало не по себе, когда я услышал эти слова.",
+                    exampleFr: "Je me suis senti mal à l'aise quand j'ai entendu ces paroles."
+                },
+                {
+                    ru: "Опустить руки",
+                    fr: "Baisser les bras, renoncer",
+                    meaning: "Потерять надежду и перестать действовать перед лицом трудностей.",
+                    example: "Даже если что-то не получается, не опускай руки.",
+                    exampleFr: "Même si quelque chose ne marche pas, ne baisse pas les bras."
+                },
+                {
+                    ru: "Взять себя в руки",
+                    fr: "Se ressaisir, reprendre le contrôle de soi",
+                    meaning: "Успокоиться, собраться с силами и начать действовать разумно.",
+                    example: "Возьми себя в руки: паника сейчас никому не поможет.",
+                    exampleFr: "Ressaisis-toi : la panique ne va aider personne maintenant."
+                },
+                {
+                    ru: "Как раз",
+                    fr: "Justement, précisément, pile au bon moment",
+                    meaning: "Именно так, в нужный момент или в нужной степени.",
+                    example: "Я как раз собирался тебе позвонить, когда ты вошёл.",
+                    exampleFr: "J'allais justement t'appeler quand tu es entré."
+                },
+                {
+                    ru: "Всё равно",
+                    fr: "Ça revient au même / quand même / peu importe",
+                    meaning: "Безразлично, одинаково или несмотря ни на что.",
+                    example: "Мне всё равно, что он об этом подумает.",
+                    exampleFr: "Peu importe ce qu'il en pensera."
+                },
+                {
+                    ru: "В конце концов",
+                    fr: "Finalement, en fin de compte, après tout",
+                    meaning: "В итоге, после всего сказанного или произошедшего.",
+                    example: "В конце концов, всё решилось само собой.",
+                    exampleFr: "Finalement, tout s'est arrangé tout seul."
+                },
+                {
+                    ru: "От всего сердца",
+                    fr: "De tout son cœur, très sincèrement",
+                    meaning: "Искренне, с большой теплотой и любовью.",
+                    example: "От всего сердца благодарю вас за помощь!",
+                    exampleFr: "Je vous remercie de tout cœur pour votre aide !"
+                },
+                {
+                    ru: "Просить прощения",
+                    fr: "Demander pardon",
+                    meaning: "Признавать свою вину и просить простить тебя.",
+                    example: "Он пришёл, чтобы попросить прощения у брата.",
+                    exampleFr: "Il est venu demander pardon à son frère."
+                },
+                {
+                    ru: "Оставить след в душе",
+                    fr: "Laisser une trace dans l'âme, marquer durablement",
+                    meaning: "Глубоко запомниться, повлиять на чувства и память человека.",
+                    example: "Эта песня навсегда оставила след в моей душе.",
+                    exampleFr: "Cette chanson a laissé une trace pour toujours dans mon âme."
+                }
+            ];
+
+            /* ==================== ДИАЛОГ ==================== */
+            var DIALOGUE = [
+                {
+                    speaker: "Анна", side: "a",
+                    ru: "Илья, почему ты такой хмурый? Весна на дворе, Пасха завтра, а на душе у тебя, кажется, война.",
+                    fr: "Ilia, pourquoi as-tu l'air si sombre ? Le printemps est là, Pâques est demain, et on dirait qu'il y a la guerre dans ton âme."
+                },
+                {
+                    speaker: "Илья", side: "b",
+                    ru: "Бабушка, я просто запутался. Думал, что всё уже решено, а оказалось — только начинается.",
+                    fr: "Grand-mère, je suis simplement perdu. Je croyais que tout était déjà réglé, mais il s'avère que tout ne fait que commencer."
+                },
+                {
+                    speaker: "Анна", side: "a",
+                    ru: "Так бывает, когда рубишь с плеча. А ты попробуй разобраться в себе не спеша.",
+                    fr: "C'est ce qui arrive quand on tranche sans réfléchir. Essaie plutôt de faire le point sur toi-même sans te presser."
+                },
+                {
+                    speaker: "Илья", side: "b",
+                    ru: "Легко сказать. Я столько всего обещал, а потом не успел — и всё сломал.",
+                    fr: "C'est facile à dire. J'avais promis tant de choses, puis je n'ai pas eu le temps — et j'ai tout cassé."
+                },
+                {
+                    speaker: "Анна", side: "a",
+                    ru: "Пока свеча горит, ещё можно всё поправить. Главное — не опускать руки.",
+                    fr: "Tant que la bougie brûle, on peut encore tout réparer. L'essentiel est de ne pas baisser les bras."
+                },
+                {
+                    speaker: "Илья", side: "b",
+                    ru: "А если я не знаю, как просить прощения? Слова кажутся пустыми.",
+                    fr: "Et si je ne sais pas comment demander pardon ? Les mots me semblent vides."
+                },
+                {
+                    speaker: "Анна", side: "a",
+                    ru: "Начни с простого: скажи «прости» от всего сердца. И сам услышишь, как отворится дверь.",
+                    fr: "Commence par le plus simple : dis « pardonne-moi » de tout ton cœur. Et tu entendras toi-même une porte s'ouvrir."
+                },
+                {
+                    speaker: "Илья", side: "b",
+                    ru: "Ты правда веришь, что после этого станет легче?",
+                    fr: "Tu crois vraiment que ce sera plus léger après ?"
+                },
+                {
+                    speaker: "Анна", side: "a",
+                    ru: "Верю. Посмотри в окно: снег тает, ветер чистый, берёзы пахнут. Всё тяжёлое уходит, как вода.",
+                    fr: "Je le crois. Regarde par la fenêtre : la neige fond, le vent est pur, les bouleaux embaument. Tout ce qui pesait s'en va comme l'eau."
+                },
+                {
+                    speaker: "Илья", side: "b",
+                    ru: "Значит, и моя весна ещё не закончилась?",
+                    fr: "Alors mon printemps non plus n'est pas encore terminé ?"
+                },
+                {
+                    speaker: "Анна", side: "a",
+                    ru: "Конечно, нет. Пасха — это не только праздник, это начало. Слышишь, колокольный звон?",
+                    fr: "Bien sûr que non. Pâques n'est pas seulement une fête, c'est un commencement. Tu entends les cloches ?"
+                },
+                {
+                    speaker: "Илья", side: "b",
+                    ru: "Слышу. Кажется, впервые за долгое время мне спокойно на душе.",
+                    fr: "Je les entends. Pour la première fois depuis longtemps, il me semble avoir l'âme en paix."
+                },
+                {
+                    speaker: "Анна", side: "a",
+                    ru: "Вот и хорошо. Садись за стол, чай готов. И помни: у тебя всё получится.",
+                    fr: "C'est bien. Assieds-toi à table, le thé est prêt. Et souviens-toi : tu vas y arriver."
+                },
+                {
+                    speaker: "Илья", side: "b",
+                    ru: "Спасибо, бабушка. С Пасхой тебя!",
+                    fr: "Merci, grand-mère. Joyeuses Pâques !"
+                }
+            ];
+
+            /* ==================== ЛОГИКА КВИЗА ==================== */
+            var LETTERS = ["А", "Б", "В", "Г"];
+            var TOTAL = QUIZ.length;
+            var answers = new Array(TOTAL).fill(null);
+            var score = 0;
+
+            var quizContainer = document.getElementById("quiz-container");
+            var progressText = document.getElementById("quiz-progress-text");
+            var progressBar = document.getElementById("quiz-progress-bar");
+            var resultBox = document.getElementById("result-box");
+            var resultTitle = document.getElementById("result-title");
+            var resultSubtitle = document.getElementById("result-subtitle");
+            var scoreText = document.getElementById("score-text");
+            var summaryList = document.getElementById("error-summary-list");
+            var restartBtn = document.getElementById("restart-btn");
+
+            function esc(str) {
+                return String(str).replace(/[&<>"']/g, function (c) {
+                    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+                });
+            }
+
+            function renderQuiz() {
+                quizContainer.innerHTML = QUIZ.map(function (q, idx) {
+                    var optionsHtml = q.options.map(function (opt, oIdx) {
+                        return (
+                            '<button type="button" class="option-btn" data-q="' + idx + '" data-o="' + oIdx + '">' +
+                                '<span class="option-letter">' + LETTERS[oIdx] + '</span>' +
+                                '<span class="option-text">' + esc(opt) + '</span>' +
+                            '</button>'
+                        );
+                    }).join("");
+
+                    return (
+                        '<article class="q-card" id="q-card-' + idx + '">' +
+                            '<div class="q-head">' +
+                                '<span class="legend-pill pill-' + q.cat + '">' + esc(q.catLabel) + '</span>' +
+                                '<span class="q-num">Вопрос ' + (idx + 1) + ' из ' + TOTAL + '</span>' +
+                            '</div>' +
+                            '<h3 class="q-text">' + esc(q.q) + '</h3>' +
+                            '<div class="options">' + optionsHtml + '</div>' +
+                            '<div class="explanation" id="explanation-' + idx + '"></div>' +
+                        '</article>'
+                    );
+                }).join("");
+            }
+
+            function updateProgress() {
+                var solved = answers.filter(function (a) { return a !== null; }).length;
+                progressText.textContent = "Отвечено: " + solved + " / " + TOTAL;
+                progressBar.style.width = ((solved / TOTAL) * 100) + "%";
+            }
+
+            function answerQuestion(qIdx, selectedIdx) {
+                if (answers[qIdx] !== null) return;
+
+                var q = QUIZ[qIdx];
+                var card = document.getElementById("q-card-" + qIdx);
+                var buttons = card.querySelectorAll(".option-btn");
+                var explanation = document.getElementById("explanation-" + qIdx);
+                var isCorrect = selectedIdx === q.answer;
+
+                answers[qIdx] = selectedIdx;
+                if (isCorrect) score++;
+                card.classList.add("answered");
+
+                buttons.forEach(function (btn, i) {
+                    btn.disabled = true;
+                    if (i === q.answer) {
+                        btn.classList.add("correct");
+                    } else if (i === selectedIdx) {
+                        btn.classList.add("wrong");
+                    } else {
+                        btn.classList.add("dimmed");
+                    }
+                });
+
+                explanation.classList.add("show", isCorrect ? "good" : "bad");
+                explanation.innerHTML =
+                    '<div class="ex-title">' + (isCorrect ? "✓ Правильно!" : "✗ Неверно!") + '</div>' +
+                    '<div class="ex-answer">Правильный ответ: <strong>' + LETTERS[q.answer] + '. ' + esc(q.options[q.answer]) + '</strong></div>' +
+                    '<div class="ex-text">' + esc(q.explanation) + '</div>';
+
+                updateProgress();
+
+                var solved = answers.filter(function (a) { return a !== null; }).length;
+                if (solved === TOTAL) {
+                    setTimeout(renderResult, 350);
+                }
+            }
+
+            function renderResult() {
+                scoreText.textContent = score + " / " + TOTAL;
+
+                if (score === TOTAL) {
+                    resultTitle.textContent = "Безупречный результат!";
+                    resultSubtitle.textContent = "Вы ответили правильно на все 20 вопросов. Отличная работа!";
+                } else if (score >= 16) {
+                    resultTitle.textContent = "Отличный результат!";
+                    resultSubtitle.textContent = "Вы прекрасно понимаете песню. Осталось разобрать несколько мелочей.";
+                } else if (score >= 10) {
+                    resultTitle.textContent = "Хороший результат!";
+                    resultSubtitle.textContent = "Основа уверенная. Загляните в разбор ошибок ниже и попробуйте ещё раз.";
+                } else {
+                    resultTitle.textContent = "Есть над чем поработать";
+                    resultSubtitle.textContent = "Не расстраивайтесь: прочитайте комментарии, послушайте песню ещё раз и попробуйте снова.";
+                }
+
+                summaryList.innerHTML = "";
+
+                if (score === TOTAL) {
+                    summaryList.innerHTML = '<div class="summary-perfect">★ Ошибок нет — вы ответили правильно абсолютно на все вопросы!</div>';
+                } else {
+                    QUIZ.forEach(function (q, idx) {
+                        var userAns = answers[idx];
+                        if (userAns === q.answer) return;
+
+                        var item = document.createElement("div");
+                        item.className = "summary-item";
+                        item.innerHTML =
+                            '<span class="legend-pill pill-' + q.cat + ' s-cat">' + esc(q.catLabel) + '</span>' +
+                            '<span class="s-num">Вопрос ' + (idx + 1) + '</span>' +
+                            '<div class="s-q">' + esc(q.q) + '</div>' +
+                            '<div class="s-answers">' +
+                                '<div class="s-ans wrong"><span>Ваш выбор</span>' + (userAns !== null ? LETTERS[userAns] + ". " + esc(q.options[userAns]) : "Нет ответа") + '</div>' +
+                                '<div class="s-ans right"><span>Правильный ответ</span>' + LETTERS[q.answer] + ". " + esc(q.options[q.answer]) + '</div>' +
+                            '</div>' +
+                            '<div class="s-expl">' + esc(q.explanation) + '</div>';
+                        summaryList.appendChild(item);
+                    });
+                }
+
+                resultBox.classList.add("show");
+                resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+
+            quizContainer.addEventListener("click", function (e) {
+                var btn = e.target.closest(".option-btn");
+                if (!btn) return;
+                answerQuestion(Number(btn.getAttribute("data-q")), Number(btn.getAttribute("data-o")));
+            });
+
+            restartBtn.addEventListener("click", function () {
+                answers = new Array(TOTAL).fill(null);
+                score = 0;
+                resultBox.classList.remove("show");
+                renderQuiz();
+                updateProgress();
+                document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+
+            /* ==================== ВЫРАЖЕНИЯ ==================== */
+            function renderExpressions() {
+                var container = document.getElementById("expressions-container");
+                container.innerHTML = EXPRESSIONS.map(function (ex, i) {
+                    return (
+                        '<article class="expr-card" style="animation: rise 0.45s ' + (0.05 * i) + 's ease both;">' +
+                            '<div class="expr-top">' +
+                                '<span class="expr-num">' + String(i + 1).padStart(2, "0") + '</span>' +
+                                '<h3 class="expr-title">' + esc(ex.ru) + '</h3>' +
+                            '</div>' +
+                            '<p class="expr-fr">' + esc(ex.fr) + '</p>' +
+                            '<p class="expr-meaning"><b>Значение</b>' + esc(ex.meaning) + '</p>' +
+                            '<div class="expr-example">' +
+                                '<b>Пример</b>' +
+                                '«' + esc(ex.example) + '»' +
+                                '<span class="ex-fr">' + esc(ex.exampleFr) + '</span>' +
+                            '</div>' +
+                        '</article>'
+                    );
+                }).join("");
+            }
+
+            /* ==================== ДИАЛОГ ==================== */
+            function renderDialogue() {
+                var container = document.getElementById("dialogue-container");
+                container.innerHTML = DIALOGUE.map(function (line) {
+                    var initial = line.speaker.charAt(0);
+                    return (
+                        '<div class="line speaker-' + line.side + '">' +
+                            '<div class="avatar" aria-hidden="true">' + esc(initial) + '</div>' +
+                            '<div class="line-body">' +
+                                '<div class="speaker-name">' + esc(line.speaker) + '</div>' +
+                                '<div class="line-ru">' + esc(line.ru) + '</div>' +
+                                '<div class="line-fr">' + esc(line.fr) + '</div>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            /* ==================== ЗАПУСК ==================== */
+            renderQuiz();
+            renderExpressions();
+            renderDialogue();
+            updateProgress();
+        })();
+    </script>
+</body>
+</html>

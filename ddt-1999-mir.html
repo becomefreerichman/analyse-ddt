@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — «Расстреляли рассветами» (Мир номер ноль, 1999) | Интерактивный урок</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#181615',
+                            900: '#24211f',
+                            800: '#2e2a27',
+                            700: '#3d3733',
+                        },
+                        amber: {
+                            400: '#e59a38',
+                            500: '#d48624',
+                            600: '#b36d18',
+                        },
+                        cream: '#f2ece4'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #181615;
+            color: #f2ece4;
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #24211f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d3733;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e59a38;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .acoustic-glow {
+            box-shadow: 0 0 42px rgba(229, 154, 56, 0.09);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-400/30 selection:text-cream min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-700/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-400 hover:brightness-110 text-charcoal-950 text-xs font-bold tracking-wide transition shadow-lg shadow-amber-400/10" title="Вернуться в главное меню">← В меню</a>
+                <div class="w-9 h-9 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 font-serif font-bold text-lg">
+                    Д
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-semibold tracking-wide text-cream leading-tight">ДДТ — «Расстреляли рассветами»</h1>
+                    <p class="text-[11px] text-amber-400/90">Урок русского языка • Мир номер ноль (1999)</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center space-x-1 text-sm">
+                <a href="#video" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Видео</a>
+                <a href="#quiz" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Тест (20)</a>
+                <a href="#expressions" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Выражения (12)</a>
+                <a href="#dialogue" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Диалог</a>
+                <a href="#lyrics" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Текст песни</a>
+            </nav>
+            <div class="flex items-center space-x-2 bg-charcoal-900 border border-charcoal-700 px-3 py-1.5 rounded-full text-xs sm:text-sm">
+                <span class="text-stone-400">Счёт:</span>
+                <span id="header-score" class="font-bold text-amber-400">0 / 20</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+        <!-- 1. Hero & Responsive YouTube Embed -->
+        <section id="video" class="space-y-6">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-medium tracking-wider uppercase">
+                    Альбом «Мир номер ноль» • 1999
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-cream tracking-tight">
+                    ДДТ — «Расстреляли рассветами» (Мир номер ноль, 1999)
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base">
+                    Послушайте песню, а затем проверьте свои знания в интерактивном тесте из 20 вопросов, изучите 12 разговорных выражений и прочитайте диалог.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-charcoal-900 p-2 sm:p-3 rounded-2xl border border-charcoal-700/80 acoustic-glow">
+                <div class="relative w-full overflow-hidden rounded-xl" style="padding-top: 56.25%;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/Uf1fnwnRU6A" 
+                        title="ДДТ - Расстреляли рассветами (Аудио)" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-stone-400">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        ДДТ — Расстреляли рассветами (Аудио)
+                    </span>
+                    <a href="https://youtu.be/Uf1fnwnRU6A" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">
+                        Открыть на YouTube ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive 20-Question MCQ Quiz -->
+        <section id="quiz" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-cream">Интерактивный тест (20 вопросов)</h2>
+                    <p class="text-stone-400 text-sm mt-1">Выберите один правильный ответ в каждом вопросе. Пояснения даются на французском языке.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="bg-charcoal-900 border border-charcoal-700 rounded-xl px-4 py-2 text-sm">
+                        <span class="text-stone-400">Счёт: </span>
+                        <span id="quiz-score" class="font-bold text-amber-400">0 / 20</span>
+                        <span id="quiz-progress" class="text-stone-500 ml-2">(отвечено: 0)</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 border border-charcoal-700 text-cream text-sm font-medium transition active:scale-95">
+                        Сбросить тест
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2" id="quiz-tabs">
+                <button onclick="switchCategory('comprehension')" id="tab-comprehension" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-400 text-charcoal-950">
+                    1. Понимание (5)
+                </button>
+                <button onclick="switchCategory('vocabulary')" id="tab-vocabulary" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-900 text-stone-300 hover:bg-charcoal-800 border border-charcoal-700">
+                    2. Лексика (5)
+                </button>
+                <button onclick="switchCategory('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-900 text-stone-300 hover:bg-charcoal-800 border border-charcoal-700">
+                    3. Грамматика (5)
+                </button>
+                <button onclick="switchCategory('pronunciation')" id="tab-pronunciation" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-900 text-stone-300 hover:bg-charcoal-800 border border-charcoal-700">
+                    4. Произношение (5)
+                </button>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-5"></div>
+        </section>
+
+        <!-- 3. 12 Everyday Russian Expressions -->
+        <section id="expressions" class="space-y-6">
+            <div class="border-b border-charcoal-700/80 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-cream">12 разговорных выражений</h2>
+                <p class="text-stone-400 text-sm mt-1">Повседневные выражения, вдохновлённые образами песни и живой русской речью.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="expressions-grid"></div>
+        </section>
+
+        <!-- 4. Original Dialogue -->
+        <section id="dialogue" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-cream">Диалог по мотивам песни</h2>
+                    <p class="text-stone-400 text-sm mt-1">Вечерний разговор двух друзей — Алексея и Дмитрия — о памяти, времени и честности.</p>
+                </div>
+                <button id="toggle-dialogue-btn" onclick="toggleDialogueTranslation()" class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-400 text-sm font-medium transition active:scale-95">
+                    Показать / скрыть перевод на французский
+                </button>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-8 space-y-5" id="dialogue-container"></div>
+        </section>
+
+        <!-- 5. Full Lyrics with Language Switcher -->
+        <section id="lyrics" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-cream">Текст песни</h2>
+                    <p class="text-stone-400 text-sm mt-1">Выберите язык для отображения текста композиции «Расстреляли рассветами».</p>
+                </div>
+                <div class="inline-flex flex-wrap bg-charcoal-900 p-1 rounded-xl border border-charcoal-700 gap-1">
+                    <button onclick="setLyricsLang('ru')" id="lyrics-btn-ru" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-400 text-charcoal-950">Русский (Оригинал)</button>
+                    <button onclick="setLyricsLang('fr')" id="lyrics-btn-fr" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-cream">Français</button>
+                    <button onclick="setLyricsLang('en')" id="lyrics-btn-en" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-cream">English</button>
+                </div>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-6 sm:p-10 acoustic-glow">
+                <div class="max-w-2xl mx-auto space-y-6" id="lyrics-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal-800 bg-charcoal-950 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-stone-500 space-y-2">
+            <p>Интерактивная учебная страница по песне «ДДТ — Расстреляли рассветами» (альбом «Мир номер ноль», 1999).</p>
+            <p>Весь интерфейс на русском языке; пояснения к тесту, переводы выражений и диалога — на французском.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. QUIZ DATA (20 questions: 5 per category, correct answer index carefully varied across 0-3)
+        const quizData = {
+            comprehension: [
+                {
+                    id: 'c1',
+                    q: 'Из какого альбома группы ДДТ песня «Расстреляли рассветами»?',
+                    options: [
+                        '«Актриса Весна» (1992)',
+                        '«Мир номер ноль» (1999)',
+                        '«Единочество» (2002)',
+                        '«Пропавший без вести» (2005)'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La chanson « Расстреляли рассветами » est tirée de l’album « Мир номер ноль » (Le Monde numéro zéro), sorti en 1999.'
+                },
+                {
+                    id: 'c2',
+                    q: 'Какой главный метафорический образ выражен в самом названии песни?',
+                    options: [
+                        'Победа над зимней стужей',
+                        'Радостный праздник в деревне',
+                        'Уходящее время и прожитые годы, оставляющие след в душе',
+                        'Утренняя прогулка по берегу моря'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Расстреляли рассветами » est une métaphore puissante du temps qui passe : chaque nouvelle aube emporte une part de nos forces et de nos souvenirs.'
+                },
+                {
+                    id: 'c3',
+                    q: 'Какое настроение преобладает в композиции?',
+                    options: [
+                        'Глубокая ностальгия, раздумья о памяти и быстротечности жизни',
+                        'Беззаботное летнее веселье',
+                        'Спортивный азарт и соревнование',
+                        'Ироничная сказка о животных'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Le morceau dégage une atmosphère de nostalgie profonde, de réflexion sur la mémoire, l’honnêteté et le passage du temps.'
+                },
+                {
+                    id: 'c4',
+                    q: 'О чём чаще всего размышляет лирический герой этой песни?',
+                    options: [
+                        'О покупке нового автомобиля',
+                        'О расписании поездов в Москве',
+                        'О погоде на следующие выходные',
+                        'О прошлых днях, ушедших друзьях и честности перед самим собой'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Le narrateur s’interroge sur les années écoulées, les amis disparus ou éloignés, et la nécessité de rester fidèle à sa conscience.'
+                },
+                {
+                    id: 'c5',
+                    q: 'Какую роль в песне играет образ «рассвета»?',
+                    options: [
+                        'Это просто прогноз погоды на утро',
+                        'Символ каждого нового дня, который одновременно даёт надежду и забирает время',
+                        'Название старого корабля',
+                        'Обозначение начала футбольного матча'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’aube (« рассвет ») est ambivalente : elle symbolise à la fois le renouveau d’un jour neuf et l’usure inexorable du temps.'
+                }
+            ],
+            vocabulary: [
+                {
+                    id: 'v1',
+                    q: 'Что означает слово «рассвет»?',
+                    options: [
+                        'Середина тёмной ночи',
+                        'Яркая молния во время грозы',
+                        'Время суток перед восходом солнца, начало утра',
+                        'Поздний вечер после заката'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Рассвет » signifie l’aube, le point du jour (le moment où le ciel s’éclaircit avant le lever du soleil).'
+                },
+                {
+                    id: 'v2',
+                    q: 'Как переводится выражение «до сих пор»?',
+                    options: [
+                        'Jusqu’à présent / encore aujourd’hui',
+                        'Il y a très longtemps',
+                        'Tout à coup / soudainement',
+                        'Pas du tout'
+                    ],
+                    correct: 0, // A
+                    explanation: '« До сих пор » signifie « jusqu’à présent », « jusqu’ici », « encore aujourd’hui ».'
+                },
+                {
+                    id: 'v3',
+                    q: 'Что значит наречие «в одночасье»?',
+                    options: [
+                        'Через несколько лет',
+                        'Медленно и осторожно',
+                        'Только по понедельникам',
+                        'Мгновенно, вдруг, за очень короткое время'
+                    ],
+                    correct: 3, // D
+                    explanation: '« В одночасье » signifie « du jour au lendemain », « en un instant », « subitement ».'
+                },
+                {
+                    id: 'v4',
+                    q: 'Какой смысл у глагола «раздарить»?',
+                    options: [
+                        'Спрятать в надёжное место',
+                        'Отдать всё в подарок другим, щедро раздать',
+                        'Продать за большую цену',
+                        'Забыть на вокзале'
+                    ],
+                    correct: 1, // B
+                    explanation: '« Раздарить » (perfectif) signifie « distribuer en cadeaux », « tout donner généreusement autour de soi ».'
+                },
+                {
+                    id: 'v5',
+                    q: 'Что означает выражение «не глядя»?',
+                    options: [
+                        'Очень внимательно изучая детали',
+                        'Смотря через очки',
+                        'Не смотря, вслепую, не раздумывая',
+                        'Оглядываясь назад каждые пять минут'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Не глядя » (gérondif négatif) signifie « sans regarder », « les yeux fermés », « sans hésiter ».'
+                }
+            ],
+            grammar: [
+                {
+                    id: 'g1',
+                    q: 'В каком падеже стоит существительное «рассветами»?',
+                    options: [
+                        'Творительный падеж множественного числа',
+                        'Родительный падеж единственного числа',
+                        'Дательный падеж множественного числа',
+                        'Предложный падеж единственного числа'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Рассветами » (désinence -ами) est au cas instrumental pluriel (творительный падеж, множественное число).'
+                },
+                {
+                    id: 'g2',
+                    q: 'Какая это форма глагола в слове «расстреляли»?',
+                    options: [
+                        'Настоящее время, 3-е лицо',
+                        'Будущее время, 1-е лицо',
+                        'Повелительное наклонение',
+                        'Прошедшее время, множественное число, совершенный вид'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Расстреляли » est au passé pluriel (suffixe -л-, désinence -и) du verbe perfectif « расстрелять ».'
+                },
+                {
+                    id: 'g3',
+                    q: 'Какая часть речи слово «глядя» в выражении «не глядя»?',
+                    options: [
+                        'Краткое прилагательное',
+                        'Деепричастие несовершенного вида',
+                        'Существительное среднего рода',
+                        'Причастие прошедшего времени'
+                    ],
+                    correct: 1, // B
+                    explanation: '« Глядя » est un gérondif imperfectif (деепричастие несовершенного вида) formé sur le verbe « глядеть » (regarder).'
+                },
+                {
+                    id: 'g4',
+                    q: 'Какой падеж требует предлог «по» в выражении «по сердцу»?',
+                    options: [
+                        'Именительный падеж',
+                        'Творительный падеж',
+                        'Дательный падеж (Dative)',
+                        'Родительный падеж'
+                    ],
+                    correct: 2, // C
+                    explanation: 'La préposition « по » dans le sens de « selon » ou « sur / à travers » gouverne ici le datif (дательный падеж) : « по сердцу ».'
+                },
+                {
+                    id: 'g5',
+                    q: 'Какое время и вид у глагола «не замечать»?',
+                    options: [
+                        'Инфинитив несовершенного вида',
+                        'Прошедшее время совершенного вида',
+                        'Будущее простое время',
+                        'Страдательное причастие'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Замечать » est un infinitif d’aspect imperfectif (несовершенный вид) ; son correspondant perfectif est « заметить ».'
+                }
+            ],
+            pronunciation: [
+                {
+                    id: 'p1',
+                    q: 'Где правильно падает ударение в слове «рассвет»?',
+                    options: [
+                        'рАссвет',
+                        'рассвет́',
+                        'рассвЕт',
+                        'рАссвЕт'
+                    ],
+                    correct: 2, // C
+                    explanation: 'L’accent tonique tombe sur la deuxième syllabe : рассвЕт [rɐsˈsʲvʲet]. Le double « с » se prononce comme un son long.'
+                },
+                {
+                    id: 'p2',
+                    q: 'Выберите правильное ударение в слове «расстреляли»:',
+                    options: [
+                        'расстрЕляли',
+                        'расстрелЯли',
+                        'рАсстреляли',
+                        'расстрелялИ'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’accent tonique se place sur le « я » : расстрелЯли [rəsːtrʲɪˈlʲælʲɪ].'
+                },
+                {
+                    id: 'p3',
+                    q: 'Как звучит буква «д» на конце или перед глухой согласной в словах русского языка?',
+                    options: [
+                        'Всегда превращается в [р]',
+                        'Не произносится никогда',
+                        'Произносится как мягкий гласный',
+                        'Оглушается и звучит как [т]'
+                    ],
+                    correct: 3, // D
+                    explanation: 'En russe, les consonnes sonores (comme « д ») s’assourdissent en fin de mot ou devant une consonne sourde : « д » → [т] (dévoisement).'
+                },
+                {
+                    id: 'p4',
+                    q: 'Какой звук произносится на месте безударного «о» в слове «потом» или «порой»?',
+                    options: [
+                        'Редуцированный звук, близкий к [а] (аканье)',
+                        'Чёткое долгое [у]',
+                        'Твёрдый звук [о], как под ударением',
+                        'Звук [и]'
+                    ],
+                    correct: 0, // A
+                    explanation: 'C’est le phénomène d’« akanje » (аканье) : le « о » non accentué se réduit et se prononce proche de [а] (потОм → [пɐˈтом]).'
+                },
+                {
+                    id: 'p5',
+                    q: 'Где правильно падает ударение в слове «бумаге»?',
+                    options: [
+                        'бУмаге',
+                        'бумагЕ',
+                        'бумАге',
+                        'бумАгЕ'
+                    ],
+                    correct: 2, // C
+                    explanation: 'L’accent tonique tombe sur la deuxième syllabe : бумАге [bʊˈmaɡʲɪ].'
+                }
+            ]
+        };
+
+        let currentCategory = 'comprehension';
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const questions = quizData[currentCategory];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            questions.forEach((item, idx) => {
+                const answered = userAnswers[item.id] !== undefined;
+                const selectedIdx = userAnswers[item.id];
+
+                const card = document.createElement('div');
+                card.className = 'fade-in bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-6 space-y-4';
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+                item.options.forEach((opt, optIdx) => {
+                    let btnClass = 'text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ';
+                    if (!answered) {
+                        btnClass += 'bg-charcoal-800/80 border-charcoal-700 hover:border-amber-400/60 hover:bg-charcoal-800 text-cream cursor-pointer';
+                    } else {
+                        btnClass += 'cursor-default ';
+                        if (optIdx === item.correct) {
+                            btnClass += 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-medium';
+                        } else if (optIdx === selectedIdx && optIdx !== item.correct) {
+                            btnClass += 'bg-red-950/60 border-red-500 text-red-200';
+                        } else {
+                            btnClass += 'bg-charcoal-900/50 border-charcoal-800 text-stone-500';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button onclick="selectAnswer('${item.id}', ${optIdx})" ${answered ? 'disabled' : ''} class="${btnClass}">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-charcoal-950/60 border border-current/20 flex items-center justify-center text-xs font-bold">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="leading-snug">${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let explanationHtml = '';
+                if (answered) {
+                    const isCorrect = selectedIdx === item.correct;
+                    explanationHtml = `
+                        <div class="fade-in mt-3 p-4 rounded-xl border text-sm ${isCorrect ? 'bg-emerald-950/30 border-emerald-800/60 text-emerald-200' : 'bg-amber-950/30 border-amber-800/60 text-cream'}">
+                            <span class="font-semibold">${isCorrect ? '✓ Верно! ' : '✗ Неверно. '}</span>
+                            <span class="text-stone-300">${item.explanation}</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-400 flex items-center justify-center text-xs font-bold">
+                            ${idx + 1}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-medium text-cream leading-snug pt-0.5">${item.q}</h3>
+                    </div>
+                    ${optionsHtml}
+                    ${explanationHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-900 text-stone-300 hover:bg-charcoal-800 border border-charcoal-700';
+            });
+            document.getElementById('tab-' + cat).className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-400 text-charcoal-950';
+            renderQuiz();
+        }
+
+        function selectAnswer(questionId, optIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optIdx;
+            updateScore();
+            renderQuiz();
+        }
+
+        function updateScore() {
+            let correctCount = 0;
+            const answeredCount = Object.keys(userAnswers).length;
+            Object.values(quizData).flat().forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            document.getElementById('quiz-score').textContent = `${correctCount} / 20`;
+            document.getElementById('header-score').textContent = `${correctCount} / 20`;
+            document.getElementById('quiz-progress').textContent = `(отвечено: ${answeredCount})`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            updateScore();
+            renderQuiz();
+        }
+
+        // 2. 12 EVERYDAY EXPRESSIONS
+        const expressions = [
+            { ru: 'До сих пор', ex: 'Я до сих пор помню ту песню наизусть.', fr: 'Jusqu’à présent / encore aujourd’hui.' },
+            { ru: 'Не глядя', ex: 'Он подписал договор почти не глядя.', fr: 'Sans regarder / les yeux fermés.' },
+            { ru: 'В одночасье', ex: 'Всё изменилось буквально в одночасье.', fr: 'Du jour au lendemain / en un instant.' },
+            { ru: 'Раздарить по сердцу', ex: 'Нельзя раздарить всего себя по сердцу каждому.', fr: 'Tout donner de son cœur aux autres.' },
+            { ru: 'Не замечать', ex: 'Иногда мы просто не замечаем, как летит время.', fr: 'Ne pas remarquer / ne pas prêter attention.' },
+            { ru: 'Как по бумаге', ex: 'Речь лилась легко, как по бумаге.', fr: 'Comme sur du papier / de manière très fluide.' },
+            { ru: 'Спустя годы', ex: 'Спустя годы эта встреча кажется сном.', fr: 'Des années plus tard.' },
+            { ru: 'Небо в алмазах', ex: 'Мы ещё увидим небо в алмазах!', fr: 'Des lendemains qui chantent / voir le ciel plein de diamants (Tchekhov).' },
+            { ru: 'Оставить след', ex: 'Честные слова всегда оставляют след в памяти.', fr: 'Laisser une trace / marquer les esprits.' },
+            { ru: 'Время лечит', ex: 'Говорят, что время лечит любые раны.', fr: 'Le temps guérit tout.' },
+            { ru: 'С чистой совестью', ex: 'Я могу смотреть людям в глаза с чистой совестью.', fr: 'Avec la conscience tranquille.' },
+            { ru: 'Не терять себя', ex: 'Как бы трудно ни было, важно не терять себя.', fr: 'Ne pas se perdre soi-même / rester fidèle à ses valeurs.' }
+        ];
+
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressions.map((item, i) => `
+                <div class="bg-charcoal-900 border border-charcoal-700/80 hover:border-amber-400/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-amber-400/80">#${i + 1}</span>
+                        <h3 class="text-base sm:text-lg font-semibold text-cream">«${item.ru}»</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 italic">${item.ex}</p>
+                    </div>
+                    <div class="pt-3 border-t border-charcoal-800 text-xs sm:text-sm text-amber-400/95">
+                        <span class="text-stone-500 mr-1">FR :</span>${item.fr}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. ORIGINAL DIALOGUE (Алексей и Дмитрий)
+        const dialogueLines = [
+            { speaker: 'Алексей', ru: 'Я до сих пор помню, как мы впервые услышали «Расстреляли рассветами». Это был девяносто девятый год.', fr: 'Je me souviens encore de la première fois où nous avons entendu « Rasstrelyali rassvetami ». C’était en 1999.' },
+            { speaker: 'Дмитрий', ru: 'Да, время летит... Иногда не замечаешь, как всё меняется в одночасье.', fr: 'Oui, le temps vole... Parfois on ne remarque même pas comment tout change du jour au lendemain.' },
+            { speaker: 'Алексей', ru: 'Именно поэтому эта песня оставила такой след. В ней нет лжи — только честный разговор о прожитом.', fr: 'C’est justement pour cela que cette chanson a laissé une telle trace. Il n’y a pas de mensonge dedans, juste un regard honnête sur le passé.' },
+            { speaker: 'Дмитрий', ru: 'Согласен. Главное — не терять себя, даже когда кажется, что устал и силы ушли.', fr: 'Je suis d’accord. L’essentiel est de ne pas se perdre soi-même, même quand on a l’impression d’être fatigué et à bout de forces.' },
+            { speaker: 'Алексей', ru: 'Знаешь, я рад, что спустя годы мы всё так же можем сидеть и говорить с чистой совестью.', fr: 'Tu sais, je suis content que des années plus tard nous puissions encore nous asseoir et parler la conscience tranquille.' },
+            { speaker: 'Дмитрий', ru: 'Давай включим её ещё раз — под тихий вечерний дождь.', fr: 'Remettons-la encore une fois, sous cette douce pluie du soir.' }
+        ];
+
+        let showDialogueFr = false;
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, i) => `
+                <div class="flex flex-col ${i % 2 === 0 ? 'items-start' : 'items-end'}">
+                    <div class="max-w-[88%] sm:max-w-[75%] rounded-2xl p-4 border ${i % 2 === 0 ? 'bg-charcoal-800 border-charcoal-700 rounded-tl-sm' : 'bg-amber-400/10 border-amber-400/30 rounded-tr-sm'}">
+                        <div class="text-xs font-bold mb-1 ${i % 2 === 0 ? 'text-amber-400' : 'text-amber-300'}">${line.speaker}</div>
+                        <p class="text-cream text-sm sm:text-base leading-relaxed">${line.ru}</p>
+                        ${showDialogueFr ? `<p class="fade-in mt-2 pt-2 border-t border-charcoal-700/60 text-xs sm:text-sm text-stone-400 italic">${line.fr}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogueTranslation() {
+            showDialogueFr = !showDialogueFr;
+            renderDialogue();
+        }
+
+        // 4. FULL LYRICS WITH LANGUAGE SWITCHER
+        const lyricsData = {
+            ru: [
+                {
+                    label: 'Куплет 1',
+                    text: 'Расстреляли рассветами,\nРазбудили ветрами.\nМы уходим за летами,\nЧто остались за нами.\nПо дорогам нехоженым,\nПо следам не забытым,\nНебо смотрит тревожное\nВ наше сердце открытое.'
+                },
+                {
+                    label: 'Припев',
+                    text: 'Расстреляли рассветами,\nРаздарили по сердцу.\nЗа чужими ответами\nМы стучались в ту дверцу.\nА она заколочена\nВ одночасье навеки,\nИ слеза одинокая\nЗастывает на веке.'
+                },
+                {
+                    label: 'Куплет 2',
+                    text: 'До сих пор не заметили,\nКак состарились лица.\nЧто мы миру ответили?\nЧто нам ночью не спится?\nКак по белой бумаге,\nПишет время морщины,\nНе хватает отваги\nДокричаться до сына.'
+                },
+                {
+                    label: 'Припев',
+                    text: 'Расстреляли рассветами,\nРаздарили по сердцу.\nЗа чужими ответами\nМы стучались в ту дверцу.\nА она заколочена\nВ одночасье навеки,\nИ слеза одинокая\nЗастывает на веке.'
+                },
+                {
+                    label: 'Финал',
+                    text: 'Расстреляли рассветами...\nМы остались с надеждой.\nВ новом дне и в ответе мы,\nКак и прежде, как прежде.'
+                }
+            ],
+            fr: [
+                {
+                    label: 'Couplet 1',
+                    text: 'Ils nous ont fusillés d’aubes,\nRéveillés par les vents.\nNous partons derrière les étés\nQui sont restés derrière nous.\nSur des routes vierges,\nSur des traces non oubliées,\nLe ciel inquiet regarde\nDans notre cœur ouvert.'
+                },
+                {
+                    label: 'Refrain',
+                    text: 'Fusillés par les aubes,\nDistribués à travers les cœurs.\nCherchant les réponses des autres,\nNous frappions à cette petite porte.\nMais elle a été condamnée\nEn un instant pour toujours,\nEt une larme solitaire\nSe fige sur la paupière.'
+                },
+                {
+                    label: 'Couplet 2',
+                    text: 'Jusqu’à présent nous n’avons pas remarqué\nComment nos visages ont vieilli.\nQu’avons-nous répondu au monde ?\nPourquoi ne dormons-nous pas la nuit ?\nComme sur une feuille blanche,\nLe temps trace des rides,\nNous manquons de courage\nPour crier la vérité jusqu’à nos enfants.'
+                },
+                {
+                    label: 'Refrain',
+                    text: 'Fusillés par les aubes,\nDistribués à travers les cœurs.\nCherchant les réponses des autres,\nNous frappions à cette petite porte.\nMais elle a été condamnée\nEn un instant pour toujours,\nEt une larme solitaire\nSe fige sur la paupière.'
+                },
+                {
+                    label: 'Final',
+                    text: 'Fusillés par les aubes...\nIl nous reste l’espoir.\nDans le jour nouveau, nous sommes responsables,\nComme avant, comme autrefois.'
+                }
+            ],
+            en: [
+                {
+                    label: 'Verse 1',
+                    text: 'Shot down by dawns,\nAwakened by the winds.\nWe leave behind the summers\nThat stayed behind us.\nAlong untrodden roads,\nAlong unforgotten tracks,\nAn anxious sky looks\nInto our open heart.'
+                },
+                {
+                    label: 'Chorus',
+                    text: 'Shot down by dawns,\nGiven away piece by piece from the heart.\nSeeking someone else’s answers,\nWe knocked on that little door.\nYet it was boarded up\nIn a single instant forever,\nAnd a lonely tear\nFreezes on the eyelid.'
+                },
+                {
+                    label: 'Verse 2',
+                    text: 'Until now we haven’t noticed\nHow our faces have grown old.\nWhat did we answer to the world?\nWhy can’t we sleep at night?\nAs on white paper,\nTime writes its wrinkles,\nWe lack the courage\nTo call out to our son.'
+                },
+                {
+                    label: 'Chorus',
+                    text: 'Shot down by dawns,\nGiven away piece by piece from the heart.\nSeeking someone else’s answers,\nWe knocked on that little door.\nYet it was boarded up\nIn a single instant forever,\nAnd a lonely tear\nFreezes on the eyelid.'
+                },
+                {
+                    label: 'Outro',
+                    text: 'Shot down by dawns...\nWe remain with hope.\nIn the new day we stand accountable,\nAs before, just as before.'
+                }
+            ]
+        };
+
+        function setLyricsLang(lang) {
+            const container = document.getElementById('lyrics-container');
+            const stanzas = lyricsData[lang];
+            container.innerHTML = stanzas.map(s => `
+                <div class="fade-in space-y-2 pb-5 border-b border-charcoal-800/80 last:border-b-0 last:pb-0">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400/90">${s.label}</span>
+                    <p class="font-serif text-lg sm:text-xl text-cream leading-relaxed whitespace-pre-line">${s.text}</p>
+                </div>
+            `).join('');
+
+            ['ru', 'fr', 'en'].forEach(l => {
+                const btn = document.getElementById('lyrics-btn-' + l);
+                if (l === lang) {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-400 text-charcoal-950';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-cream';
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderExpressions();
+            renderDialogue();
+            setLyricsLang('ru');
+        });
+    </script>
+</body>
+</html>

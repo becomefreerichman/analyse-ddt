@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — Любовь не пропала | Обучающее приложение</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #dd2c00;
+            --correct-color: #2e7d32;
+            --incorrect-color: #c62828;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 { color: #fff; margin-bottom: 5px; }
+        h2 { color: var(--accent-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-top: 40px; }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        .video-responsive {
+            overflow: hidden;
+            padding-bottom: 56.25%;
+            position: relative;
+            height: 0;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .video-responsive iframe {
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .question-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .category-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background-color: #333;
+        }
+        .options-route {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .option-btn {
+            background-color: #2a2a2a;
+            color: var(--text-color);
+            border: 1px solid #444;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1em;
+        }
+        .option-btn:hover:not([disabled]) {
+            background-color: #3a3a3a;
+        }
+        .correct {
+            background-color: var(--correct-color) !important;
+            color: white;
+            border-color: var(--correct-color);
+        }
+        .incorrect {
+            background-color: var(--incorrect-color) !important;
+            color: white;
+            border-color: var(--incorrect-color);
+        }
+        .explanation {
+            margin-top: 15px;
+            padding: 10px;
+            border-left: 4px solid var(--accent-color);
+            background-color: #252525;
+            display: none;
+            font-style: italic;
+        }
+        .phonetic {
+            font-family: monospace;
+            color: #ffb300;
+            font-size: 1.05em;
+        }
+        .stress {
+            text-decoration: underline;
+            font-weight: bold;
+            color: #ff7043;
+        }
+        #result-box {
+            display: none;
+            text-align: center;
+        }
+        .score-display {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffb300;
+            margin: 15px 0;
+        }
+        .error-summary-item {
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+            text-align: left;
+        }
+        .expression-block {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #444;
+        }
+        .expression-title {
+            font-size: 1.2em;
+            color: #ffb300;
+            font-weight: bold;
+        }
+        .context-box {
+            background-color: #252525;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        .lyrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            overflow-x: auto;
+        }
+        .lyrics-col {
+            background-color: #1a1a1a;
+            padding: 15px;
+            border-radius: 6px;
+            white-space: pre-line;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        .lyrics-col h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+            color: #fff;
+        }
+        @media (max-width: 768px) {
+            .lyrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<a href="index.html" data-back-menu style="position:fixed;top:14px;left:14px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#f0b429;color:#1a1205;border:1px solid rgba(0,0,0,.15);font:800 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s ease,filter .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.filter='brightness(1.07)'" onmouseout="this.style.transform='';this.style.filter=''" title="Вернуться в главное меню">← В главное меню</a>
+
+<div class="container">
+    <header>
+        <h1>ДДТ — Любовь не пропала</h1>
+        <p>Интерактивное веб-приложение для изучения русского языка</p>
+    </header>
+
+    <div class="video-responsive">
+        <iframe src="https://www.youtube.com/embed/bZtzYuzcRxo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <h2>Тест на понимание и язык (QCM)</h2>
+    <div id="quiz-container">
+        </div>
+
+    <div id="result-box" class="card">
+        <h3>Результаты теста</h3>
+        <div class="score-display" id="score-text">0 / 20</div>
+        <div id="error-summary-list" style="margin-top:20px;"></div>
+    </div>
+
+    <h2>10 полезных выражений из песни</h2>
+    <div class="card">
+        <div class="expression-block">
+            <div class="expression-title">1. Любовь не пропала</div>
+            <p><strong>Значение:</strong> Чувство не исчезло, всё ещё существует вопреки трудностям.</p>
+            <div class="context-box"><strong>Пример:</strong> Прошло много лет, они пережили разлуку, но их любовь не пропала.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">2. Сходить с ума</div>
+            <p><strong>Значение:</strong> Терять рассудок, сильно переживать или быть страстно увлечённым чем-то.</p>
+            <div class="context-box"><strong>Пример:</strong> Я схожу с ума от этой неопределённости.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">3. Пробиться сквозь тучи</div>
+            <p><strong>Значение:</strong> Преодолеть преграды, мрак или сложные обстоятельства.</p>
+            <div class="context-box"><strong>Пример:</strong> Солнце наконец пробилось сквозь тяжёлые осенние тучи.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">4. Надеяться на лучшее</div>
+            <p><strong>Значение:</strong> Сохранять оптимизм в трудной ситуации.</p>
+            <div class="context-box"><strong>Пример:</strong> Ситуация сложная, но мы всё равно надеемся на лучшее.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">5. Жить прошлым</div>
+            <p><strong>Значение:</strong> Постоянно вспоминать былое, не замечая настоящего.</p>
+            <div class="context-box"><strong>Пример:</strong> Не стоит жить прошлым, нужно двигаться вперёд.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">6. Потерять нить</div>
+            <p><strong>Значение:</strong> Перестать понимать логику разговора или событий.</p>
+            <div class="context-box"><strong>Пример:</strong> Извини, я отвлёкся и потерял нить твоего рассказа.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">7. Сердце бьётся</div>
+            <p><strong>Значение:</strong> Знак жизни, волнения или сильной эмоции.</p>
+            <div class="context-box"><strong>Пример:</strong> При виде неё моё сердце бьётся чаще.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">8. Встречать рассвет</div>
+            <p><strong>Значение:</strong> Бодрствовать всю ночь до утра, символизирует новое начало.</p>
+            <div class="context-box"><strong>Пример:</strong> Выпускники всю ночь гуляли по городу и встречали рассвет.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">9. Искать ответы</div>
+            <p><strong>Значение:</strong> Пытаться разобраться в сложных жизненных вопросах.</p>
+            <div class="context-box"><strong>Пример:</strong> Он долго читал книги, пытаясь искать ответы на свои внутренние вопросы.</div>
+        </div>
+        <div class="expression-block">
+            <div class="expression-title">10. Идти до конца</div>
+            <p><strong>Значение:</strong> Не сдаваться, завершить начатое дело любой ценой.</p>
+            <div class="context-box"><strong>Пример:</strong> В этом споре мы готовы идти до конца.</div>
+        </div>
+    </div>
+
+    <h2>Текст песни и переводы / Paroles и Traductions</h2>
+    <div class="lyrics-grid">
+        <div class="lyrics-col">
+            <h3>Русский (Оригинал)</h3>
+            За окном шумит мокрый город,
+            Мы с тобой одни в этой комнате.
+            Время замерло, этот вечер дорог,
+            В полумраке и тишине.
+
+            Припев:
+            А любовь не пропала,
+            Сквозь дожди проросла.
+            Нам её было мало,
+            А она нас спасла.
+
+            И пускай летят эти годы,
+            Мы и в бурю найдём причал.
+            Выше злой и капризной погоды
+            Тот мотив, что в душе звучал.
+        </div>
+        <div class="lyrics-col">
+            <h3>English (Translation)</h3>
+            Outside the window, the wet city makes noise,
+            You and I are alone in this room.
+            Time has frozen, this evening is precious,
+            In the twilight and silence.
+
+            Chorus:
+            But love is not lost,
+            It grew through the rains.
+            It felt like too little for us,
+            But it saved us.
+
+            And let these years fly by,
+            We will find a pier even in a storm.
+            Higher than the mean and whimsical weather
+            Is the melody that played in the soul.
+        </div>
+        <div class="lyrics-col">
+            <h3>Français (Traduction)</h3>
+            Derrière la fenêtre, la ville mouillée bruisse,
+            Toi et moi sommes seuls dans cette pièce.
+            Le temps s'est arrêté, cette soirée est précieuse,
+            Dans la pénombre et le silence.
+
+            Refrain :
+            Mais l'amour n'a pas disparu,
+            À travers les pluies il a germé.
+            Il nous semblait trop peu,
+            Mais il nous a sauvés.
+
+            Et laissent s'envoler ces années,
+            Nous trouverons un quai même dans la tempête.
+            Bien au-dessus du temps mauvais et capricieux,
+            Se trouve ce mélodie qui résonnait dans l'âme.
+        </div>
+    </div>
+</div>
+
+<script>
+    // База данных вопросов
+    const quizData = [
+        // ПОНИМАНИЕ (Compréhension)
+        { category: "Понимание", q: "Какое основное настроение передаёт песня?", o: ["Панический страх", "Светлая надежда и стойкость", "Агрессивный протест", "Полное безразличие"], a: 1, e: "Песня ДДТ наполнена лирическим оптимизмом: несмотря на 'дожди' и 'бури', любовь спасает людей." },
+        { category: "Понимание", q: "Где происходит действие в начале песни согласно тексту?", o: ["На оживлённой площади", "В уютной комнате у окна", "В купе поезда", "На заброшенном заводе"], a: 1, e: "Упоминаются строки 'За окном шумит мокрый город' и 'Мы с тобой одни в этой комнате'." },
+        { category: "Понимание", q: "Что сделала любовь согласно первому припеву?", o: ["Исчезла без следа", "Превратилась в ненависть", "Проросла сквозь дожди и спасла", "Вызвала долгие споры"], a: 2, e: "В тексте поётся: 'А любовь не пропала, сквозь дожди проросла... а она нас спасла'." },
+        { category: "Понимание", q: "Какое природное явление используется как метафора жизненных трудностей?", o: ["Землетрясение", "Дожди, бури и капризная погода", "Засуха и жара", "Извержение вулкана"], a: 1, e: "Образы дождя, бури и погоды символизируют внешние невзгоды, которые преодолевает любовь." },
+        { category: "Понимание", q: "Что, по мнению автора, находится выше 'злой и капризной погоды'?", o: ["Материальный достаток", "Мотив, что в душе звучал", "Общественное мнение", "Политический режим"], a: 1, e: "В финале поётся: 'Выше злой и капризной погоды тот мотив, что в душе звучал'." },
+
+        // ЛЕКСИКА (Vocabulaire)
+        { category: "Лексика", q: "Что означает глагол 'пропасть' в названии песни?", o: ["Упасть в глубокую яму", "Исчезнуть, перестать существовать", "Купить дорогую вещь", "Начать громко петь"], a: 1, e: "'Не пропала' означает 'не исчезла', 'сохранилась'." },
+        { category: "Лексика", q: "Антонимом к какому слову является существительное 'полумрак'?", o: ["Темнота", "Яркий свет", "Тишина", "Вечер"], a: 1, e: "Полумрак — это частичная темнота, его противоположность — яркий свет." },
+        { category: "Лексика", q: "Какое значение имеет слово 'причал' в контексте песни ('Мы и в бурю найдём причал')?", o: ["Место безопасности и отдыха", "Новая опасная работа", "Специальный инструмент", "Глубокая обида"], a: 0, e: "Метафорически 'причал' — это безопасное место, спасение от жизненных бурь." },
+        { category: "Лексика", q: "Выделите синоним к прилагательному 'дорог' (этот вечер дорог):", o: ["Стоит много денег", "Ценен, имеет большое душевное значение", "Дешёвый", "Длинный"], a: 1, e: "В данном контексте 'дорог' означает эмоционально ценен, важен для сердца." },
+        { category: "Лексика", q: "Что означает слово 'мотив' в строке 'тот мотив, что в душе звучал'?", o: ["Причина поступка", "Мелодия, напев", "Тяжёлый груз", "Осенний листок"], a: 1, e: "В музыкальном и поэтическом контексте 'мотив' — это мелодия." },
+
+        // ПРОИЗНОШЕНИЕ (Prononciation)
+        { category: "Произношение", q: "В каком слове выделенная гласная является ударной?", o: ["кОмната", "комнАта", "комнатА", "кОмнатА"], a: 0, e: "В слове 'комната' ударение падает строго на первый слог: [кОм-на-та]." },
+        { category: "Произношение", q: "Как фонетически произносится безударная буква 'О' в слове 'окно' [а к н о́]?", o: ["Как чёткий звук [о]", "Как звук [а]", "Как звук [у]", "Она вообще не произносится"], a: 1, e: "В русском языке происходит редукция: безударная 'О' в первом предударном слоге произносится как [а]: [ак-нО]." },
+        { category: "Произношение", q: "Где правильно указан словесный акцент в слове 'погода'?", o: ["пОгода", "погОда", "погодА", "в этом слове два ударения"], a: 1, e: "Правильно произносить с ударением на второй слог: погОда." },
+        { category: "Произношение", q: "Как правильно произнести фонетически сочетание 'сквозь дожди' с учётом оглушения и смягчения?", o: ["/сквозь дожди/", "/сквозь дожди/ без изменений", "/сквос' дажд'и́/", "/сквозу дожиди/"], a: 2, e: "На конце предлога происходит оглушение [зь] -> [с'], а безударная 'о' редуцируется в [а]." },
+        { category: "Произношение", q: "Укажите верное ударение для формы глагола прошедшего времени: 'проросла':", o: ["прОросла", "прорОсла", "пророслА", "все варианты допустимы"], a: 2, e: "В глаголах женского рода прошедшего времени ударение часто переходит на окончание: пророслА." },
+
+        // ГРАММАТИКА (Grammaire)
+        { category: "Грамматика", q: "В каком падеже стоит существительное в предложении: 'За окном шумит город'?", o: ["В родительном падеже", "В творительном падеже", "В предложном падеже", "В дательном падеже"], a: 1, e: "Вопрос: за чем? за окнОМ. Это творительный падеж (Instrumental) после предлога 'за'." },
+        { category: "Грамматика", q: "Каким членом предложения является слово 'город' в строке 'шумит мокрый город'?", o: ["Дополнение", "Подлежащее", "Обстоятельство", "Сказуемое"], a: 1, e: "Город (кто? что?) — совершает действие, это подлежащее (Sujet) в именительном падеже." },
+        { category: "Грамматика", q: "Какое грамматическое время у глагола 'замерло' (Время замерло)?", o: ["Настоящее", "Прошедшее", "Будущее", "Это инфинитив"], a: 1, e: "Суффикс '-л-' и окончание '-о' указывают на прошедшее время среднего рода (Passé, neutre)." },
+        { category: "Грамматика", q: "Определите падеж местоимения в конструкции: 'Нам её было мало':", o: ["Именительный", "Дательный", "Винительный", "Творительный"], a: 1, e: "Кому? Нам (местоимение 'мы' в дательном падеже — Datif)." },
+        { category: "Грамматика", q: "Формой какого наклонения является глагол 'пускай' ('И пускай летят эти годы')?", o: ["Изъявительное", "Повелительное (в значении уступки/пожелания)", "Сослагательное", "Неопределённая форма"], a: 1, e: "Частица 'пускай' (или 'пусть') образует форму аналитического повелительного наклонения (Impératif/Subjonctif выражающий допущение)." }
+    ];
+
+    let currentScore = 0;
+    let userAnswers = [];
+
+    // Функция генерации теста
+    function initQuiz() {
+        const container = document.getElementById('quiz-container');
+        quizData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.id = `q-card-${index}`;
+
+            card.innerHTML = `
+                <span class="category-tag">${item.category}</span>
+                <div class="question-title">${index + 1}. ${item.q}</div>
+                <div class="options-route" id="options-${index}">
+                    ${item.o.map((option, i) => `
+                        <button class="option-btn" onclick="checkAnswer(${index}, ${i})">${option}</button>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="exp-${index}">${item.e}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Функция проверки ответа в реальном времени
+    window.checkAnswer = function(qIndex, selectedOpt) {
+        const optionsContainer = document.getElementById(`options-${qIndex}`);
+        const buttons = optionsContainer.getElementsByClassName('option-btn');
+        const correctAnswer = quizData[qIndex].a;
+        
+        // Блокируем другие кнопки для этого вопроса
+        for (let button of buttons) {
+            button.disabled = true;
+        }
+
+        userAnswers[qIndex] = selectedOpt;
+
+        // Показываем правильный/неправильный
+        if (selectedOpt === correctAnswer) {
+            buttons[selectedOpt].classList.add('correct');
+            currentScore++;
+        } else {
+            buttons[selectedOpt].classList.add('incorrect');
+            buttons[correctAnswer].classList.add('correct'); // подсвечиваем верный
+        }
+
+        // Показываем объяснение
+        document.getElementById(`exp-${qIndex}`).style.display = "block";
+
+        // Проверяем, завершен ли весь тест
+        if (userAnswers.filter(el => el !== undefined).length === quizData.length) {
+            showFinalResults();
+        }
+    }
+
+    // Показ финальных результатов
+    function showFinalResults() {
+        const resultBox = document.getElementById('result-box');
+        const scoreText = document.getElementById('score-text');
+        const summaryList = document.getElementById('error-summary-list');
+        
+        scoreText.innerText = `${currentScore} / ${quizData.length}`;
+        summaryList.innerHTML = "<h4>Сводка ваших ошибок и исправлений:</h4>";
+
+        let errorsFound = false;
+
+        quizData.forEach((item, index) => {
+            if (userAnswers[index] !== item.a) {
+                errorsFound = true;
+                const errorItem = document.createElement('div');
+                errorItem.className = 'error-summary-item';
+                errorItem.innerHTML = `
+                    <strong>Вопрос ${index + 1} (${item.category}):</strong> ${item.q}<br>
+                    <span style="color:var(--incorrect-color);">Ваш ответ: ${item.o[userAnswers[index]]}</span><br>
+                    <span style="color:var(--correct-color);">Правильный ответ: ${item.o[item.a]}</span><br>
+                    <small><em>Разбор: ${item.e}</em></small>
+                `;
+                summaryList.appendChild(errorItem);
+            }
+        });
+
+        if (!errorsFound) {
+            summaryList.innerHTML += "<p style='color:var(--correct-color);'>Превосходно! Вы не допустили ни одной ошибки!</p>";
+        }
+
+        resultBox.style.display = "block";
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Инициализация при загрузке страницы
+    window.onload = initQuiz;
+</script>
+
+</body>
+</html>

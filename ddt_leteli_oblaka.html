@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — «Летели облака» (2000) | Интерактивный урок</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0f0e0d',
+                            900: '#171513',
+                            800: '#221f1c',
+                            700: '#302c27',
+                            600: '#403a33',
+                        },
+                        amber: {
+                            400: '#f5b041',
+                            500: '#d98a1c',
+                            600: '#b86f11',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0e0d;
+            color: #e8e4df;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171513;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302c27;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d98a1c;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .acoustic-glow {
+            box-shadow: 0 0 40px rgba(217, 138, 28, 0.08);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-charcoal-950 text-xs font-bold tracking-wide transition shadow-lg shadow-amber-500/10" title="Вернуться в главное меню">
+                    ← <span class="hidden sm:inline">В главное меню</span><span class="sm:hidden">Меню</span>
+                </a>
+                <div class="hidden sm:flex w-9 h-9 shrink-0 rounded-full bg-amber-500/15 border border-amber-500/40 items-center justify-center text-amber-400 font-serif font-bold text-lg">
+                    Ю
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-semibold tracking-wide text-stone-100 leading-tight truncate">ДДТ — «Летели облака»</h1>
+                    <p class="text-[11px] text-amber-400/90 truncate">Урок русского языка • Альбом «Метель августа» (2000)</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center space-x-1 text-sm">
+                <a href="#video" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Видео</a>
+                <a href="#quiz" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Тест (20)</a>
+                <a href="#expressions" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Выражения (12)</a>
+                <a href="#dialogue" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Диалог</a>
+                <a href="#song" class="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">О песне</a>
+            </nav>
+            <!-- Score Badge in Header -->
+            <div class="flex items-center space-x-2 bg-charcoal-800 border border-charcoal-700 px-3 py-1.5 rounded-full text-xs sm:text-sm shrink-0">
+                <span class="text-stone-400">Счёт:</span>
+                <span id="header-score" class="font-bold text-amber-400">0 / 20</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+        <!-- Hero & 1. YouTube Video Embed -->
+        <section id="video" class="space-y-6">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium tracking-wider uppercase">
+                    Альбом «Метель августа» • 2000
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-stone-100 tracking-tight">
+                    ДДТ — «Летели облака»
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base">
+                    Послушайте песню, а затем выполните задания на понимание, лексику, грамматику и произношение.
+                </p>
+            </div>
+
+            <!-- Responsive 16:9 Embed -->
+            <div class="max-w-4xl mx-auto bg-charcoal-900 p-2 sm:p-3 rounded-2xl border border-charcoal-700/80 acoustic-glow">
+                <div class="relative w-full overflow-hidden rounded-xl" style="padding-top: 56.25%;">
+                    <iframe
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/hZfToZa45RQ"
+                        title="ДДТ — Летели облака"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-stone-400">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        ДДТ — «Летели облака» (альбом «Метель августа», 2000)
+                    </span>
+                    <a href="https://youtu.be/hZfToZa45RQ" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">
+                        Открыть на YouTube ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive MCQ Quiz (20 questions) -->
+        <section id="quiz" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Интерактивный тест (20 вопросов)</h2>
+                    <p class="text-stone-400 text-sm mt-1">Выберите один правильный ответ в каждом вопросе. Пояснения даются на французском языке.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-2 text-sm">
+                        <span class="text-stone-400">Результат: </span>
+                        <span id="quiz-score" class="font-bold text-amber-400">0 / 20</span>
+                        <span id="quiz-progress" class="text-stone-500 ml-2">(отвечено: 0)</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-stone-200 text-sm font-medium transition active:scale-95">
+                        Сбросить тест
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2" id="quiz-tabs">
+                <button onclick="switchCategory('comprehension')" id="tab-comprehension" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950">
+                    1. Понимание текста (5)
+                </button>
+                <button onclick="switchCategory('vocabulary')" id="tab-vocabulary" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    2. Лексика (5)
+                </button>
+                <button onclick="switchCategory('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    3. Грамматика (5)
+                </button>
+                <button onclick="switchCategory('pronunciation')" id="tab-pronunciation" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    4. Произношение (5)
+                </button>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 3. 12 Everyday Expressions -->
+        <section id="expressions" class="space-y-6">
+            <div class="border-b border-charcoal-700/80 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">12 выражений на каждый день</h2>
+                <p class="text-stone-400 text-sm mt-1">Полезные разговорные выражения, вдохновлённые темами песни: небо, полёт, воображение и надежда.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="expressions-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 4. Inspired Dialogue -->
+        <section id="dialogue" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Диалог по мотивам песни</h2>
+                    <p class="text-stone-400 text-sm mt-1">Разговор двух друзей после прогулки под облаками — о песне «Летели облака» и о том, что возвращает крылья.</p>
+                </div>
+                <button id="toggle-dialogue-btn" onclick="toggleDialogueTranslation()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-sm font-medium transition active:scale-95">
+                    Показать перевод на французский
+                </button>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-8 space-y-5" id="dialogue-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 5. About the Song & Excerpt -->
+        <section id="song" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">О песне и отрывок</h2>
+                    <p class="text-stone-400 text-sm mt-1">Краткое описание истории и смысла песни «Летели облака».</p>
+                </div>
+                <!-- Language Switcher for Summary & Excerpt -->
+                <div class="inline-flex bg-charcoal-800 p-1 rounded-xl border border-charcoal-700">
+                    <button onclick="setSongLang('ru')" id="lang-btn-ru" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950">Русский</button>
+                    <button onclick="setSongLang('fr')" id="lang-btn-fr" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">Français</button>
+                    <button onclick="setSongLang('en')" id="lang-btn-en" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">English</button>
+                </div>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-6 sm:p-8 space-y-6 acoustic-glow">
+                <!-- Summary -->
+                <div class="space-y-2">
+                    <h3 id="song-summary-title" class="text-lg font-semibold text-amber-400">О песне «Летели облака»</h3>
+                    <p id="song-summary-text" class="text-stone-300 leading-relaxed text-sm sm:text-base">
+                        «Летели облака» — песня Юрия Шевчука из альбома «Метель августа» (2000). Облака здесь — образ свободы, детства и полёта: они летят «как мамина рука, как папино трико», «как рыбы-корабли, как мысли дурака», соединяя простое и неожиданное. В песне проходят купола, дороги, цветы, «недопитый чай», «солдаты старых стен» и «драконы перемен», а печальная страна остаётся родной, потому что «в ней твоё окно». Финал возвращает надежду: герой зажигает на кухне свет, достаёт из старого сундука крылья и «запускает весну», а облака оказываются у него внутри. Светлая грусть и вера в обновление делают песню одной из самых лиричных у ДДТ.
+                    </p>
+                </div>
+
+                <!-- Short Attributed Excerpt (max 4 lines) -->
+                <div class="bg-charcoal-950/70 border-l-4 border-amber-500 rounded-r-xl p-5 sm:p-6">
+                    <blockquote id="song-excerpt" class="font-serif italic text-xl sm:text-2xl text-stone-100 leading-relaxed whitespace-pre-line">«Летели облака, летели далеко,
+Как мамина рука, как папино трико,
+Как рыбы-корабли, как мысли дурака
+Над стёклами Земли летели облака.»</blockquote>
+                    <p id="song-attribution" class="text-xs sm:text-sm text-amber-400/90 mt-3 font-medium">
+                        — Юрий Шевчук, «Летели облака» (альбом «Метель августа», 2000)
+                    </p>
+                </div>
+
+                <!-- Link to find full lyrics on Google -->
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-sm text-stone-400 border-t border-charcoal-800">
+                    <span id="song-search-note">Полный текст песни можно найти через поиск Google.</span>
+                    <a id="song-search-link" href="https://www.google.com/search?q=%D0%94%D0%94%D0%A2%20%D0%9B%D0%B5%D1%82%D0%B5%D0%BB%D0%B8%20%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%BF%D0%B5%D1%81%D0%BD%D0%B8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-amber-400 font-medium transition">
+                        <span id="song-search-btn">Найти текст в Google</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal-800 bg-charcoal-950 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-stone-500 space-y-2">
+            <p>Интерактивная учебная страница по песне группы ДДТ «Летели облака» (альбом «Метель августа», 2000).</p>
+            <p>Все пояснения к тесту, переводы выражений и диалога выполнены на французском языке.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // 1. QUIZ DATA (20 questions: 5 per category, correct answer positions varied: 5 × A, 5 × B, 5 × C, 5 × D)
+        const quizData = {
+            comprehension: [
+                {
+                    id: 'c1',
+                    q: 'О чём поётся в песне «Летели облака»?',
+                    options: [
+                        'О морском путешествии на корабле',
+                        'О полёте облаков как образе свободы, памяти, детства и обновления',
+                        'О войне и разрушении городов',
+                        'О школьных экзаменах'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La chanson fait des nuages le symbole de la liberté, du souvenir, de l’enfance et du renouveau : ils relient le quotidien, l’histoire et le rêve.'
+                },
+                {
+                    id: 'c2',
+                    q: 'Что означают строки «Зажгу на кухне свет… Достану, разомну, пристрою на спине / И запущу весну, и облака во мне»?',
+                    options: [
+                        'Герой готовит ужин и ждёт гостей',
+                        'Герой чинит старый сундук',
+                        'Герой навсегда уезжает из дома',
+                        'Герой находит в старом сундуке «крылья», расправляет их и пробуждает весну и творческие силы'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Le héros allume la lumière, ouvre le vieux coffre du siècle, y trouve des « ailes », les déploie et « lance le printemps » : l’image dit le réveil de la créativité et de l’espoir.'
+                },
+                {
+                    id: 'c3',
+                    q: 'Какие образы перечислены во второй строфе?',
+                    options: [
+                        'Купола, дороги, цветы, колокола, капли молока, «здравствуй» и «прощай», недопитый чай',
+                        'Мамина рука, папино трико, рыбы-корабли, мысли дурака',
+                        'Кирпичи, солдаты старых стен, богема и бичи, драконы перемен',
+                        'Даос, Вифлеем, окраина Земли, глупые теоремы'
+                    ],
+                    correct: 0, // A
+                    explanation: 'La deuxième strophe énumère justement les coupoles, les routes, les fleurs, les cloches, les gouttes de lait, « bonjour » et « adieu », le thé inachevé.'
+                },
+                {
+                    id: 'c4',
+                    q: 'Как в песне изображена страна, в которой живёт герой?',
+                    options: [
+                        'Как богатая и беззаботная',
+                        'Как чужая земля без окон и людей',
+                        'Как «печальная страна», но в ней есть «твоё окно» — родной и близкий ориентир',
+                        'Как пустыня, где никогда не бывает весны'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Печальная страна, а в ней твоё окно » : le pays est triste, mais cette fenêtre — celle de la maison, de l’être aimé — le rend proche et cher.'
+                },
+                {
+                    id: 'c5',
+                    q: 'Какое настроение преобладает в песне?',
+                    options: [
+                        'Гнев и агрессия',
+                        'Светлая грусть и надежда, ощущение полёта и обновления',
+                        'Равнодушие и скука',
+                        'Беззаботное веселье без тени печали'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La chanson mêle une tristesse lumineuse et l’espérance : le sentiment de voler, de revivre et de retrouver le printemps.'
+                }
+            ],
+            vocabulary: [
+                {
+                    id: 'v1',
+                    q: 'Что означает слово «купола» в строке «Летели купола, дороги и цветы»?',
+                    options: [
+                        'Купола церквей — округлые завершения храмов, парящие в небе как облака',
+                        'Крыши современных небоскрёбов',
+                        'Окна старых деревенских домов',
+                        'Ветви высоких деревьев'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Купол » désigne la coupole d’une église : dans le ciel, les coupoles et les nuages se confondent presque.'
+                },
+                {
+                    id: 'v2',
+                    q: 'Что означает слово «бичи» в строке «Богема и бичи, драконы перемен»?',
+                    options: [
+                        'Богатые купцы',
+                        'Музыкальные инструменты',
+                        'Бродяги, люди без постоянного дома и работы, опустившиеся на дно',
+                        'Солдаты старой армии'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Au sens familier, « бич » désigne un vagabond, un clochard ; « богема и бичи » évoque les marginaux et les artistes.'
+                },
+                {
+                    id: 'v3',
+                    q: 'Что означает слово «неглиже» в строке «Летели не спеша, порхали неглиже»?',
+                    options: [
+                        'Торжественно, в парадной одежде',
+                        'Небрежно, по-домашнему, в лёгкой домашней одежде (от французского négligé)',
+                        'Строго по команде, строем',
+                        'Совсем беззвучно'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Le mot vient du français négligé : « en négligé », c’est-à-dire sans façon, dans une tenue légère et décontractée.'
+                },
+                {
+                    id: 'v4',
+                    q: 'Что означает слово «паранджа» в строке «Как юная душа в сгоревшей парандже»?',
+                    options: [
+                        'Старинный струнный инструмент',
+                        'Детская колыбель',
+                        'Летняя шляпа без полей',
+                        'Женская накидка-покрывало, закрывающая лицо и тело; здесь — образ сгоревшей преграды'
+                    ],
+                    correct: 3, // D
+                    explanation: 'La « паранджа » est le voile intégral porté dans certains pays d’Orient ; « brûlée », elle devient l’image d’une entrave dépassée.'
+                },
+                {
+                    id: 'v5',
+                    q: 'Что означает выражение «оставленных в пыли» в строке «От глупых теорем, оставленных в пыли»?',
+                    options: [
+                        'Забытых, заброшенных, никому не нужных',
+                        'Написанных мелом на стене',
+                        'Тщательно проверенных и доказанных',
+                        'Спрятанных в старый сундук'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Оставить в пыли » signifie abandonner, laisser à l’abandon : les vieux théorèmes ne servent plus à personne.'
+                }
+            ],
+            grammar: [
+                {
+                    id: 'g1',
+                    q: 'В каком падеже стоит слово «облака» в строке «Летели облака»?',
+                    options: [
+                        'Родительный падеж единственного числа',
+                        'Винительный падеж множественного числа',
+                        'Предложный падеж множественного числа',
+                        'Именительный падеж множественного числа'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Облака » est le sujet de la phrase : nominatif pluriel (что летело? — облака).'
+                },
+                {
+                    id: 'g2',
+                    q: 'Какой падеж нужен после предлога «на» в строке «Пристрою на спине»?',
+                    options: [
+                        'Винительный (куда? — на спину)',
+                        'Предложный (где? на чём? — на спине)',
+                        'Дательный (кому? чему?)',
+                        'Творительный (кем? чем?)'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Ici « на спине » répond à la question « où ? sur quoi ? » : c’est le prépositionnel. Pour la direction on dirait « на спину » (accusatif).'
+                },
+                {
+                    id: 'g3',
+                    q: 'Что выражает глагол «запущу» в строке «И запущу весну»?',
+                    options: [
+                        'Настоящее время, несовершенный вид',
+                        'Прошедшее время, совершенный вид',
+                        'Будущее время, совершенный вид',
+                        'Будущее время, несовершенный вид'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Запущу » est le futur du verbe perfectif « запустить » : « je lancerai le printemps ».'
+                },
+                {
+                    id: 'g4',
+                    q: 'В каком падеже стоит прилагательное «сгоревшей» в сочетании «в сгоревшей парандже»?',
+                    options: [
+                        'Предложный падеж (в чём? — в парандже)',
+                        'Родительный падеж',
+                        'Дательный падеж',
+                        'Винительный падеж'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Après « в » marquant le lieu, l’adjectif et le nom sont au prépositionnel : в (какой?) сгоревшей парандже.'
+                },
+                {
+                    id: 'g5',
+                    q: 'Что означает выражение «летели не спеша»?',
+                    options: [
+                        'Летели очень быстро',
+                        'Летели по команде',
+                        'Летели, боясь опоздать',
+                        'Летели медленно, неторопливо; «не спеша» — деепричастие от «спешить»'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Не спеша » est un gérondif figé : « sans se presser », lentement, tranquillement.'
+                }
+            ],
+            pronunciation: [
+                {
+                    id: 'p1',
+                    q: 'Где верно указано ударение в слове «теоремы»?',
+                    options: [
+                        'те́оремы',
+                        'тео́ремы',
+                        'теоре́мы',
+                        'теоремы́'
+                    ],
+                    correct: 2, // C
+                    explanation: 'L’accent tombe sur la troisième syllabe : теоре́ма, théorèmes = теоре́мы.'
+                },
+                {
+                    id: 'p2',
+                    q: 'Где верно указано ударение в слове «облака» (множественное число)?',
+                    options: [
+                        'облака́',
+                        'о́блака',
+                        'облАка',
+                        'о́блако (ед. ч.)'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Au pluriel, l’accent passe à la fin : облака́ [əblɐˈka], tandis que le singulier est о́блако.'
+                },
+                {
+                    id: 'p3',
+                    q: 'Где верно указано ударение в слове «парандже» (предложный падеж)?',
+                    options: [
+                        'па́рандже',
+                        'пара́ндже',
+                        'па́ранджа',
+                        'парандже́'
+                    ],
+                    correct: 3, // D
+                    explanation: 'L’accent reste sur la dernière syllabe : паранджа́ → парандже́ [pərɐnˈd͡ʐɛ].'
+                },
+                {
+                    id: 'p4',
+                    q: 'Как произносится начальное сочетание «сг» в слове «сгоревшей»?',
+                    options: [
+                        '[сг] — глухой [с]',
+                        '[зг] — звонкий [з] перед звонким [г]',
+                        '[шг]',
+                        '[с’г’] — мягкий [с’]'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Devant une consonne sonore, le « с » s’assimile et devient sonore : « сгоревшей » se prononce [згар’эфшый].'
+                },
+                {
+                    id: 'p5',
+                    q: 'В каком слове ударение падает на последний слог?',
+                    options: [
+                        'беспе́чные',
+                        'печа́льная',
+                        'колокола́',
+                        'недопи́тый'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Le pluriel de « ко́локол » est « колокола́ » : l’accent tombe sur la dernière syllabe ; les autres mots sont accentués plus tôt.'
+                }
+            ]
+        };
+
+        let currentCategory = 'comprehension';
+        let userAnswers = {}; // { questionId: selectedIndex }
+
+        // Render Quiz Category
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const questions = quizData[currentCategory];
+
+            questions.forEach((item, idx) => {
+                const answered = userAnswers[item.id] !== undefined;
+                const selectedIdx = userAnswers[item.id];
+                const letters = ['A', 'B', 'C', 'D'];
+
+                const card = document.createElement('div');
+                card.className = 'fade-in bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-6 space-y-4';
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+                item.options.forEach((opt, optIdx) => {
+                    let btnClass = 'text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ';
+                    if (!answered) {
+                        btnClass += 'bg-charcoal-800/80 border-charcoal-700 hover:border-amber-500/60 hover:bg-charcoal-800 text-stone-200 cursor-pointer';
+                    } else {
+                        btnClass += 'cursor-default ';
+                        if (optIdx === item.correct) {
+                            btnClass += 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-medium';
+                        } else if (optIdx === selectedIdx && optIdx !== item.correct) {
+                            btnClass += 'bg-red-950/60 border-red-500 text-red-200';
+                        } else {
+                            btnClass += 'bg-charcoal-900/50 border-charcoal-800 text-stone-500';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button
+                            onclick="selectAnswer('${item.id}', ${optIdx})"
+                            ${answered ? 'disabled' : ''}
+                            class="${btnClass}">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-charcoal-950/60 border border-current/20 flex items-center justify-center text-xs font-bold">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="leading-snug">${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let explanationHtml = '';
+                if (answered) {
+                    const isCorrect = selectedIdx === item.correct;
+                    explanationHtml = `
+                        <div class="fade-in mt-3 p-4 rounded-xl border text-sm ${isCorrect ? 'bg-emerald-950/30 border-emerald-800/60 text-emerald-200' : 'bg-amber-950/30 border-amber-800/60 text-amber-100'}">
+                            <span class="font-semibold">${isCorrect ? '✓ Верно! ' : '✗ Неверно. '}</span>
+                            <span class="text-stone-300">Правильный ответ: <strong class="text-white">${letters[item.correct]}. ${item.options[item.correct]}</strong></span>
+                            <p class="text-stone-300 mt-1.5">Explication : ${item.explanation}</p>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs font-bold">
+                            ${idx + 1}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-medium text-stone-100 leading-snug pt-0.5">${item.q}</h3>
+                    </div>
+                    ${optionsHtml}
+                    ${explanationHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700';
+            });
+            document.getElementById('tab-' + cat).className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950';
+            renderQuiz();
+        }
+
+        function selectAnswer(questionId, optIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optIdx;
+            updateScore();
+            renderQuiz();
+        }
+
+        function updateScore() {
+            let correctCount = 0;
+            let answeredCount = Object.keys(userAnswers).length;
+            Object.values(quizData).flat().forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            document.getElementById('quiz-score').textContent = `${correctCount} / 20`;
+            document.getElementById('header-score').textContent = `${correctCount} / 20`;
+            document.getElementById('quiz-progress').textContent = `(отвечено: ${answeredCount})`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            updateScore();
+            renderQuiz();
+        }
+
+        // 2. 12 EVERYDAY EXPRESSIONS
+        const expressions = [
+            { ru: 'Витать в облаках', ex: 'Он вечно витает в облаках и пропускает важные детали.', fr: 'Être dans les nuages, rêvasser.' },
+            { ru: 'Лететь на крыльях', ex: 'После хорошей новости она летела на крыльях домой.', fr: 'Voler sur des ailes, se sentir porté par l’enthousiasme.' },
+            { ru: 'Душа поёт', ex: 'Весной, когда светит солнце, душа поёт.', fr: 'L’âme chante : éprouver une joie profonde.' },
+            { ru: 'На седьмом небе', ex: 'Он был на седьмом небе от счастья.', fr: 'Au septième ciel, au comble du bonheur.' },
+            { ru: 'Оторваться от земли', ex: 'После отпуска он будто оторвался от земли.', fr: 'S’élever au-dessus du quotidien, décoller.' },
+            { ru: 'Дать волю воображению', ex: 'Дайте волю воображению — и вы увидите облака в каждой луже.', fr: 'Donner libre cours à son imagination.' },
+            { ru: 'Расправить крылья', ex: 'После долгой паузы группа вновь расправила крылья.', fr: 'Déployer ses ailes, s’épanouir, prendre son essor.' },
+            { ru: 'Смотреть вдаль', ex: 'Он любит стоять у окна и смотреть вдаль.', fr: 'Regarder au loin, envisager l’avenir.' },
+            { ru: 'Поднять голову', ex: 'После неудачи важно поднять голову и идти дальше.', fr: 'Relever la tête, reprendre courage.' },
+            { ru: 'С лёгким сердцем', ex: 'Она с лёгким сердцем отпустила прошлое.', fr: 'Le cœur léger, sans souci.' },
+            { ru: 'Идти вперёд', ex: 'Несмотря на трудности, нужно идти вперёд.', fr: 'Aller de l’avant, avancer.' },
+            { ru: 'Всему своё время', ex: 'Не торопи события: всему своё время.', fr: 'Chaque chose en son temps.' }
+        ];
+
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressions.map((item, i) => `
+                <div class="bg-charcoal-900 border border-charcoal-700/80 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-400/80">#${i + 1}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-semibold text-stone-100">«${item.ru}»</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 italic">${item.ex}</p>
+                    </div>
+                    <div class="pt-3 border-t border-charcoal-800 text-xs sm:text-sm text-amber-300/90">
+                        <span class="text-stone-500 mr-1">FR :</span>${item.fr}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. INSPIRED DIALOGUE
+        const dialogueLines = [
+            { speaker: 'Анна', ru: 'Смотри, какие сегодня облака! Как в песне ДДТ: «Летели облака, летели далеко…»', fr: 'Regarde les nuages aujourd’hui ! Comme dans la chanson de DDT : « Les nuages volaient, volaient au loin… »' },
+            { speaker: 'Игорь', ru: 'Да, я слышал её вчера в машине. Такая светлая грусть — и сразу вспоминается детство.', fr: 'Oui, je l’ai entendue hier en voiture. Une tristesse si lumineuse — et l’enfance revient aussitôt.' },
+            { speaker: 'Анна', ru: 'Мне особенно нравится строчка «Как мамина рука, как папино трико» — простые вещи, а согревают.', fr: 'J’aime surtout le vers « Comme la main d’une mère, comme le tricot du père » : des choses simples, et pourtant elles réchauffent.' },
+            { speaker: 'Игорь', ru: 'А ещё «Печальная страна, а в ней твоё окно». В этих словах весь дом, вся родина.', fr: 'Et aussi « Un pays triste, et pourtant ta fenêtre s’y trouve ». Dans ces mots, il y a toute la maison, toute la patrie.' },
+            { speaker: 'Анна', ru: 'И финал: «Зажгу на кухне свет… Достану, разомну, пристрою на спине / И запущу весну, и облака во мне».', fr: 'Et la fin : « J’allumerai la lumière dans la cuisine… Je les sortirai, les déplierai, les fixerai sur mon dos / Et je lancerai le printemps, et les nuages en moi ».' },
+            { speaker: 'Игорь', ru: 'Кажется, песня о том, что даже когда всё вокруг серо, можно найти в старом сундуке свои крылья.', fr: 'On dirait que la chanson dit que même quand tout est gris autour, on peut retrouver ses ailes dans un vieux coffre.' },
+            { speaker: 'Анна', ru: '«Метель августа» вообще удивительный альбом — 2000 год, а звучит так, будто записан вчера.', fr: '« Метель августа » est décidément un album étonnant : il date de 2000, mais on dirait qu’il a été enregistré hier.' },
+            { speaker: 'Игорь', ru: 'Пойдём на улицу, посмотрим на небо и послушаем «Летели облака» ещё раз.', fr: 'Allons dehors, regardons le ciel et écoutons « Летели облака » encore une fois.' }
+        ];
+
+        let showDialogueFr = false;
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, i) => `
+                <div class="flex flex-col ${i % 2 === 0 ? 'items-start' : 'items-end'}">
+                    <div class="max-w-[88%] sm:max-w-[75%] rounded-2xl p-4 border ${i % 2 === 0 ? 'bg-charcoal-800 border-charcoal-700 rounded-tl-sm' : 'bg-amber-500/10 border-amber-500/30 rounded-tr-sm'}">
+                        <div class="text-xs font-bold mb-1 ${i % 2 === 0 ? 'text-amber-400' : 'text-amber-300'}">${line.speaker}</div>
+                        <p class="text-stone-100 text-sm sm:text-base leading-relaxed">${line.ru}</p>
+                        ${showDialogueFr ? `<p class="fade-in mt-2 pt-2 border-t border-charcoal-700/60 text-xs sm:text-sm text-stone-400 italic">${line.fr}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogueTranslation() {
+            showDialogueFr = !showDialogueFr;
+            const btn = document.getElementById('toggle-dialogue-btn');
+            btn.textContent = showDialogueFr ? 'Скрыть перевод на французский' : 'Показать перевод на французский';
+            renderDialogue();
+        }
+
+        // 4. ABOUT THE SONG & EXCERPT LANGUAGE TOGGLE
+        const songContent = {
+            ru: {
+                title: 'О песне «Летели облака»',
+                summary: '«Летели облака» — песня Юрия Шевчука из альбома «Метель августа» (2000). Облака здесь — образ свободы, детства и полёта: они летят «как мамина рука, как папино трико», «как рыбы-корабли, как мысли дурака», соединяя простое и неожиданное. В песне проходят купола, дороги, цветы, «недопитый чай», «солдаты старых стен» и «драконы перемен», а печальная страна остаётся родной, потому что «в ней твоё окно». Финал возвращает надежду: герой зажигает на кухне свет, достаёт из старого сундука крылья и «запускает весну», а облака оказываются у него внутри. Светлая грусть и вера в обновление делают песню одной из самых лиричных у ДДТ.',
+                excerpt: '«Летели облака, летели далеко,\nКак мамина рука, как папино трико,\nКак рыбы-корабли, как мысли дурака\nНад стёклами Земли летели облака.»',
+                attr: '— Юрий Шевчук, «Летели облака» (альбом «Метель августа», 2000)',
+                note: 'Полный текст песни можно найти через поиск Google.',
+                btn: 'Найти текст в Google',
+                searchUrl: 'https://www.google.com/search?q=%D0%94%D0%94%D0%A2%20%D0%9B%D0%B5%D1%82%D0%B5%D0%BB%D0%B8%20%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%20%D0%BF%D0%B5%D1%81%D0%BD%D0%B8'
+            },
+            fr: {
+                title: 'À propos de la chanson « Летели облака »',
+                summary: '« Летели облака » (Les nuages volaient) est une chanson de Youri Chevtchouk tirée de l’album « Метель августа » (La Tempête d’août, 2000). Les nuages y sont l’image de la liberté, de l’enfance et de l’envol : ils filent « comme la main d’une mère, comme le tricot du père », « comme des poissons-navires, comme les pensées d’un sot », mêlant le simple et l’inattendu. La chanson traverse les coupoles, les routes, les fleurs, le « thé inachevé », les « soldats des vieux murs » et les « dragons des changements », et le pays triste reste cher parce que « ta fenêtre s’y trouve ». La fin redonne l’espoir : le héros allume la lumière dans la cuisine, sort du vieux coffre des ailes et « lance le printemps », tandis que les nuages se retrouvent en lui. Tristesse lumineuse et foi dans le renouveau font de cette chanson l’un des morceaux les plus lyriques de DDT.',
+                excerpt: '« Les nuages volaient, volaient au loin,\nComme la main d’une mère, comme le tricot du père,\nComme des poissons-navires, comme les pensées d’un sot,\nAu-dessus des vitres de la Terre volaient les nuages. »',
+                attr: '— Youri Chevtchouk, « Летели облака » (traduction)',
+                note: 'Vous pouvez trouver les paroles complètes via la recherche Google.',
+                btn: 'Rechercher les paroles sur Google',
+                searchUrl: 'https://www.google.com/search?q=DDT+Leteli+oblaka+paroles'
+            },
+            en: {
+                title: 'About the song “Летели облака”',
+                summary: '“Летели облака” (The Clouds Were Flying) is a song by Yuri Shevchuk from the album “Метель августа” (The August Blizzard, 2000). The clouds here stand for freedom, childhood and flight: they glide “like a mother’s hand, like a father’s knitwear,” “like fish-ships, like a fool’s thoughts,” blending the ordinary and the unexpected. The song passes through church domes, roads, flowers, “unfinished tea,” “soldiers of old walls” and “dragons of change,” and the sad country remains dear because “your window is in it.” The ending restores hope: the hero turns on the kitchen light, takes wings from an old chest and “launches spring,” while the clouds turn out to be inside him. Luminous sadness and faith in renewal make this one of DDT’s most lyrical songs.',
+                excerpt: '“The clouds were flying, flying far away,\nLike a mother’s hand, like a father’s knitwear,\nLike fish-ships, like a fool’s thoughts,\nAbove the Earth’s glass panes the clouds were flying.”',
+                attr: '— Yuri Shevchuk, “Летели облака” (translation)',
+                note: 'You can find the full lyrics by searching Google.',
+                btn: 'Find lyrics on Google',
+                searchUrl: 'https://www.google.com/search?q=DDT+Leteli+oblaka+lyrics+English'
+            }
+        };
+
+        function setSongLang(lang) {
+            const c = songContent[lang];
+            document.getElementById('song-summary-title').textContent = c.title;
+            document.getElementById('song-summary-text').textContent = c.summary;
+            document.getElementById('song-excerpt').textContent = c.excerpt;
+            document.getElementById('song-attribution').textContent = c.attr;
+            document.getElementById('song-search-note').textContent = c.note;
+            document.getElementById('song-search-btn').textContent = c.btn;
+            document.getElementById('song-search-link').href = c.searchUrl;
+
+            ['ru', 'fr', 'en'].forEach(l => {
+                const btn = document.getElementById('lang-btn-' + l);
+                if (l === lang) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white';
+                }
+            });
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderExpressions();
+            renderDialogue();
+        });
+    </script>
+</body>
+</html>

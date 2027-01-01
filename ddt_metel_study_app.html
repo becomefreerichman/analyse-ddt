@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Изучаем русский язык: ДДТ - Метель</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+        body { font-family: 'Roboto', sans-serif; background-color: #f3f4f6; }
+        .quiz-option:hover { background-color: #e5e7eb; transition: 0.3s; }
+        .correct { background-color: #10b981 !important; color: white; }
+        .incorrect { background-color: #ef4444 !important; color: white; }
+    </style>
+</head>
+<body class="text-gray-800">
+<a href="index.html" data-back-menu style="position:fixed;top:14px;left:14px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#f0b429;color:#1a1205;border:1px solid rgba(0,0,0,.15);font:800 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s ease,filter .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.filter='brightness(1.07)'" onmouseout="this.style.transform='';this.style.filter=''" title="Вернуться в главное меню">← В главное меню</a>
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-10 text-center shadow-lg">
+        <h1 class="text-4xl font-bold mb-2 uppercase tracking-widest">ДДТ — Метель</h1>
+        <p class="text-xl italic">Интерактивный урок русского языка</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6 space-y-12">
+
+        <!-- Info Section -->
+        <section id="info" class="bg-white p-8 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold border-b-2 border-blue-500 pb-2 mb-4">О песне и группе</h2>
+            <div class="grid md:grid-cols-2 gap-6 leading-relaxed">
+                <p>
+                    <strong>ДДТ</strong> — одна из самых влиятельных рок-групп в истории России, основанная в 1980 году в Уфе. Бессменным лидером и автором большинства песен является <strong>Юрий Шевчук</strong>. Группа известна своей гражданской позицией и глубокой философской лирикой.
+                </p>
+                <p>
+                    Песня <strong>«Метель»</strong> (впервые представлена в конце 90-х) — это меланхоличная и поэтичная баллада. Образ метели в русской литературе традиционно символизирует жизненную неразбериху, судьбу и одиночество. В этой песне природа переплетается с внутренним состоянием человека, ищущего покой и ответы.
+                </p>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section id="videos" class="grid md:grid-cols-2 gap-6 text-center">
+            <div class="bg-white p-4 rounded-xl shadow-md">
+                <h3 class="font-bold mb-3 uppercase">Оригинальный клип</h3>
+                <iframe class="w-full aspect-video rounded-lg" src="https://www.youtube.com/embed/VAyJPrK6WQ8" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-md">
+                <h3 class="font-bold mb-3 uppercase">Караоке (Текст)</h3>
+                <iframe class="w-full aspect-video rounded-lg" src="https://www.youtube.com/embed/sGala0Qy8u4" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz -->
+        <section id="quiz-container" class="bg-white p-8 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-6 text-center">Интерактивный тест (20 вопросов)</h2>
+            <div id="quiz-content">
+                <!-- Question will be injected here by JS -->
+                <div id="question-box" class="space-y-4">
+                    <p id="question-text" class="text-xl font-medium mb-4"></p>
+                    <div id="options-list" class="grid gap-3"></div>
+                    <div id="feedback" class="mt-4 p-4 rounded-lg hidden"></div>
+                    <button id="next-btn" class="mt-6 bg-blue-600 text-white px-6 py-2 rounded hidden hover:bg-blue-700 transition">Далее</button>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="result-box" class="hidden text-center space-y-6">
+                <h3 class="text-3xl font-bold text-blue-600">Тест завершен!</h3>
+                <p id="score-text" class="text-2xl"></p>
+                <div id="error-summary" class="text-left bg-gray-50 p-4 rounded border">
+                    <h4 class="font-bold mb-2">Ваши ошибки:</h4>
+                    <ul id="error-list" class="list-disc ml-6 space-y-1"></ul>
+                </div>
+                <button onclick="location.reload()" class="bg-slate-800 text-white px-8 py-3 rounded-full hover:bg-slate-700">Начать заново</button>
+            </div>
+        </section>
+
+        <!-- Expressions Section -->
+        <section id="expressions" class="bg-white p-8 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold border-b-2 border-green-500 pb-2 mb-6">10 ключевых выражений из песни</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>1. За окном стеной метель</strong> — Сильный снегопад.
+                    <p class="text-sm italic">"Когда мы проснулись, за окном стеной стоял снег."</p>
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>2. По горло занесло</strong> — Быть полностью погруженным (или много снега).
+                    <p class="text-sm italic">"У меня дел по горло!" (Очень много дел).</p>
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>3. Сорвало с петель</strong> — Сломать (о двери) или выйти из-под контроля.
+                    <p class="text-sm italic">Синоним: Вдребезги.</p>
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>4. Натощак</strong> — До еды, утром.
+                    <p class="text-sm italic">"Лекарство нужно принимать натощак."</p>
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>5. Ищи землю</strong> — Искать опору, ориентир.
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>6. Тянется свеча</strong> — Стремление к свету/Богу.
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>7. Не пропади</strong> — Пожелание выжить, не исчезнуть.
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>8. До колеи поклонись</strong> — Признать судьбу или путь.
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>9. Озябшая душа</strong> — Замерзшая душа (метафора одиночества).
+                </div>
+                <div class="p-3 border-l-4 border-green-500 bg-green-50">
+                    <strong>10. Будешь вечно со мной</strong> — Обещание верности и памяти.
+                </div>
+            </div>
+        </section>
+
+        <!-- Lyrics Section -->
+        <section id="lyrics" class="bg-white rounded-xl shadow-md overflow-hidden">
+            <h2 class="text-2xl font-bold bg-slate-100 p-6 border-b">Текст песни и переводы</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-50 uppercase text-xs font-bold">
+                        <tr>
+                            <th class="px-6 py-3">Русский</th>
+                            <th class="px-6 py-3">English</th>
+                            <th class="px-6 py-3">Français</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        <tr>
+                            <td class="px-6 py-4 font-medium">За окном стеной метель,<br>Двор по горло занесло.</td>
+                            <td class="px-6 py-4 italic">A snowstorm is a wall outside,<br>The yard is buried neck-deep.</td>
+                            <td class="px-6 py-4 italic">La tempête de neige fait un mur,<br>La cour est ensevelie jusqu'au cou.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Сорвало финал с петель,<br>Да поело всё тепло.</td>
+                            <td class="px-6 py-4 italic">The final was torn off its hinges,<br>And all the warmth was eaten up.</td>
+                            <td class="px-6 py-4 italic">La finale a été arrachée de ses gonds,<br>Et toute la chaleur a été dévorée.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium">И будешь вечно со мной,<br>И будешь вечно со мной...</td>
+                            <td class="px-6 py-4 italic text-blue-600">And you will be with me forever,<br>And you will be with me forever...</td>
+                            <td class="px-6 py-4 italic text-blue-600">Et tu seras éternellement avec moi,<br>Et tu seras éternellement avec moi...</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Ищу землю, фонари,<br>К небу тянется свеча.</td>
+                            <td class="px-6 py-4 italic">I'm looking for earth, for lanterns,<br>A candle reaches for the sky.</td>
+                            <td class="px-6 py-4 italic">Je cherche la terre, les lanternes,<br>Une bougie s'étire vers le ciel.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-white py-6 text-center text-sm">
+        <p>&copy; 2023 Обучающий проект ДДТ-Русский. Используйте музыку для вдохновения.</p>
+    </footer>
+
+    <script>
+        const quizData = [
+            // Comprehension
+            { q: "Что происходит за окном в начале песни?", a: ["Снегопад", "Дождь", "Листопад", "Солнечно"], c: 0, r: "Метель — это сильный снегопад с ветром." },
+            { q: "Где занесло двор 'по горло'?", a: ["В Москве", "Во дворе", "В лесу", "На крыше"], c: 1, r: "В песне поется: 'Двор по горло занесло'." },
+            { q: "Какое состояние души описывается в песне?", a: ["Веселая", "Озябшая", "Злая", "Равнодушная"], c: 1, r: "'Озябшая' означает замерзшая, холодная." },
+            { q: "Что тянется к небу?", a: ["Рука", "Дерево", "Свеча", "Птица"], c: 2, r: "Лирика: 'К небу тянется свеча'." },
+            { q: "С кем герой будет вечно?", a: ["С другом", "С тобой (обращение к образу)", "С собакой", "С метелью"], c: 1, r: "Это главная тема припева — вечная связь." },
+            // Vocabulary
+            { q: "Что такое 'Метель'?", a: ["Strong wind with snow", "Summer rain", "Falling leaves", "Clear sky"], c: 0, r: "Это слово описывает зимнюю бурю." },
+            { q: "Значение фразы 'по горло'?", a: ["A little bit", "To the throat (a lot)", "In the mouth", "Hurts"], c: 1, r: "Идиома 'по горло' означает 'очень много'." },
+            { q: "Что такое 'натощак'?", a: ["After dinner", "Before eating", "During sleep", "Quickly"], c: 1, r: "Натощак — это на пустой желудок." },
+            { q: "Синоним слова 'финал'?", a: ["Конец", "Начало", "Середина", "Глава"], c: 0, r: "Финал и конец — это синонимы." },
+            { q: "Что такое 'свеча'?", a: ["Candle", "Electric bulb", "Matchstick", "Fireplace"], c: 0, r: "Свеча используется для освещения огнем." },
+            // Pronunciation
+            { q: "Как произносится буква 'О' в слове 'Метель'?", a: ["Как О", "Как А", "Как У", "Не произносится"], c: 3, r: "В слове 'Метель' нет буквы 'О'. Проверка на внимательность!" },
+            { q: "Где ударение в слове 'Занесло'?", a: ["Зáнесло", "Занеслó", "Занéсло", "На все гласные"], c: 1, r: "Правильно: занеслó." },
+            { q: "Как звучит 'ль' в конце слова 'Метель'?", a: ["Твердо", "Мягко", "Как Й", "Как Л"], c: 1, r: "Мягкий знак (ь) делает звук мягким." },
+            { q: "Сколько слогов в слове 'фонари'?", a: ["2", "3", "4", "1"], c: 1, r: "фо-на-ри (3 гласных = 3 слога)." },
+            { q: "Как произносится слово 'окном'?", a: ["Акном", "Окном", "Икном", "Укном"], c: 0, r: "Безударная 'о' превращается в звук, близкий к 'а'." },
+            // Grammar
+            { q: "В каком падеже стоит слово 'окном' в фразе 'За окном'?", a: ["Именительный", "Дательный", "Творительный", "Предложный"], c: 2, r: "Предлог 'за' с указанием места требует творительного падежа (кем? чем?)." },
+            { q: "Какое время у глагола 'будешь'?", a: ["Прошедшее", "Настоящее", "Будущее", "Его нет"], c: 2, r: "Будущее время глагола 'быть'." },
+            { q: "Найдите глагол в повелительном наклонении:", a: ["Ищу", "Пой", "Тянется", "Сорвало"], c: 1, r: "'Пой' (не пой) — это приказ или просьба." },
+            { q: "Слово 'озябшая' это какой части речи?", a: ["Существительное", "Причастие (как прилагательное)", "Наречие", "Глагол"], c: 1, r: "Оно описывает признак предмета по действию (замерзшая)." },
+            { q: "Какое число у слова 'фонари'?", a: ["Единственное", "Множественное", "Среднее", "Двойственное"], c: 1, r: "Один фонарь — много фонари." }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let errors = [];
+
+        const qText = document.getElementById("question-text");
+        const oList = document.getElementById("options-list");
+        const feedback = document.getElementById("feedback");
+        const nextBtn = document.getElementById("next-btn");
+        const resultBox = document.getElementById("result-box");
+        const qBox = document.getElementById("question-box");
+
+        function loadQuestion() {
+            const data = quizData[currentQuestion];
+            qText.innerText = `${currentQuestion + 1}. ${data.q}`;
+            oList.innerHTML = "";
+            feedback.classList.add("hidden");
+            nextBtn.classList.add("hidden");
+
+            data.a.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.innerText = opt;
+                btn.className = "quiz-option p-4 text-left border-2 rounded-lg font-medium";
+                btn.onclick = () => checkAnswer(index);
+                oList.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx) {
+            const data = quizData[currentQuestion];
+            const options = oList.querySelectorAll("button");
+            
+            // Disable all buttons
+            options.forEach(b => b.disabled = true);
+
+            if (idx === data.c) {
+                options[idx].classList.add("correct");
+                score++;
+                feedback.innerHTML = `<strong>Верно!</strong> ${data.r}`;
+                feedback.className = "mt-4 p-4 rounded-lg bg-green-100 text-green-800";
+            } else {
+                options[idx].classList.add("incorrect");
+                options[data.c].classList.add("correct");
+                errors.push({q: data.q, user: data.a[idx], correct: data.a[data.c]});
+                feedback.innerHTML = `<strong>Ошибка.</strong> ${data.r}`;
+                feedback.className = "mt-4 p-4 rounded-lg bg-red-100 text-red-800";
+            }
+            feedback.classList.remove("hidden");
+            nextBtn.classList.remove("hidden");
+        }
+
+        nextBtn.onclick = () => {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        };
+
+        function showResult() {
+            qBox.classList.add("hidden");
+            resultBox.classList.remove("hidden");
+            document.getElementById("score-text").innerText = `Ваш результат: ${score} из ${quizData.length}`;
+            
+            const errList = document.getElementById("error-list");
+            if (errors.length === 0) {
+                errList.innerHTML = "<li>Идеально! Ошибок нет.</li>";
+            } else {
+                errors.forEach(e => {
+                    const li = document.createElement("li");
+                    li.innerHTML = `Вопрос: ${e.q} <br> <span class="text-red-500">Ваш ответ: ${e.user}</span> | <span class="text-green-600">Правильно: ${e.correct}</span>`;
+                    errList.appendChild(li);
+                });
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

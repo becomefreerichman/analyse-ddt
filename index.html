@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — Поиск песен (Search for a DDT song)</title>
+    <style>
+        :root {
+            --bg: #0a0a0e;
+            --panel: #13131b;
+            --panel-2: #1a1a25;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text: #f4f2ec;
+            --muted: #9b9aa8;
+            --accent: #ff5a36;
+            --accent-2: #ffb020;
+            --radius: 18px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body { min-height: 100%; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Halos d'ambiance */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            width: 560px;
+            height: 560px;
+            top: -220px;
+            left: 50%;
+            transform: translateX(-70%);
+            background: radial-gradient(circle, rgba(255, 90, 54, 0.22), transparent 65%);
+        }
+        body::after {
+            width: 520px;
+            height: 520px;
+            bottom: -240px;
+            right: -120px;
+            background: radial-gradient(circle, rgba(255, 176, 32, 0.13), transparent 65%);
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 64px 20px 56px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ---------- En-tête ---------- */
+        .hero {
+            text-align: center;
+            margin-bottom: 34px;
+            animation: rise 0.6s ease both;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .logo-mark {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 19px;
+            letter-spacing: -0.5px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 10px 30px rgba(255, 90, 54, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(30px, 5.5vw, 46px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            background: linear-gradient(180deg, #ffffff 30%, #b9b7c4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            margin: 0 auto;
+            max-width: 520px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        /* ---------- Barre de recherche ---------- */
+        .search-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            margin-bottom: 14px;
+            animation: rise 0.6s 0.08s ease both;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 8px 8px 20px;
+            background: rgba(22, 22, 31, 0.86);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-bar:focus-within {
+            border-color: rgba(255, 90, 54, 0.65);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(255, 90, 54, 0.14);
+        }
+
+        .search-icon {
+            flex: none;
+            width: 20px;
+            height: 20px;
+            color: var(--muted);
+        }
+
+        #search-input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 17px;
+            font-family: inherit;
+            padding: 12px 0;
+        }
+
+        #search-input::placeholder { color: #77768a; }
+
+        .clear-btn {
+            flex: none;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            display: none;
+            place-items: center;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .clear-btn.visible { display: grid; }
+        .clear-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+
+        .submit-btn {
+            flex: none;
+            height: 44px;
+            padding: 0 22px;
+            border: 0;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #1a0d05;
+            font-weight: 700;
+            font-size: 14px;
+            font-family: inherit;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .submit-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .submit-btn:active { transform: translateY(0); }
+
+        /* Suggestions */
+        .suggestions {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            background: rgba(19, 19, 27, 0.97);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            padding: 8px;
+            z-index: 30;
+            display: none;
+            max-height: 380px;
+            overflow-y: auto;
+        }
+        .suggestions.open { display: block; animation: pop 0.16s ease both; }
+
+        .suggestion {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text);
+            cursor: pointer;
+        }
+        .suggestion:hover,
+        .suggestion.active { background: rgba(255, 90, 54, 0.13); }
+
+        .suggestion .s-index {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+            width: 20px;
+            flex: none;
+        }
+        .suggestion.active .s-index { color: var(--accent-2); }
+
+        .suggestion .s-text { flex: 1; min-width: 0; }
+
+        .suggestion .s-title {
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .suggestion .s-title .trans { color: var(--muted); font-weight: 400; }
+
+        .suggestion .s-enter {
+            flex: none;
+            font-size: 11px;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2px 6px;
+            opacity: 0;
+        }
+        .suggestion.active .s-enter { opacity: 1; }
+
+        .suggestion .s-empty {
+            padding: 16px;
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* ---------- Mode recherche : la liste complète laisse place aux seuls résultats ---------- */
+        .search-results-head {
+            display: none;
+            margin: 18px 8px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .search-results-head strong { color: var(--accent-2); }
+        body.searching .search-results-head { display: block; }
+        body.searching .hint,
+        body.searching .decades,
+        body.searching .list-head,
+        body.searching .songs,
+        body.searching .no-results { display: none; }
+        body.searching .search-wrap { margin-bottom: 44px; }
+        body.searching .suggestions {
+            position: static;
+            display: block;
+            margin-top: 0;
+            max-height: none;
+            background: rgba(19, 19, 27, 0.9);
+            animation: pop 0.16s ease both;
+        }
+        body.searching .suggestion { padding: 14px 16px; }
+
+        .hint {
+            font-size: 12.5px;
+            color: #77768a;
+            margin: 0 0 40px;
+            text-align: center;
+            animation: rise 0.6s 0.14s ease both;
+        }
+        .hint .mobile-only { display: none; }
+        .hint kbd {
+            font-family: inherit;
+            font-size: 11px;
+            border: 1px solid var(--border-strong);
+            border-bottom-width: 2px;
+            border-radius: 5px;
+            padding: 1px 6px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* ---------- Liste des chansons ---------- */
+        .list-head {
+            width: 100%;
+            max-width: 760px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            animation: rise 0.6s 0.18s ease both;
+        }
+
+        .list-head h2 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        #count {
+            font-size: 12.5px;
+            color: #77768a;
+            white-space: nowrap;
+        }
+
+        /* ---------- Catégories par décennie ---------- */
+        .decades {
+            width: 100%;
+            max-width: 880px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 0 26px;
+            animation: rise 0.6s 0.16s ease both;
+        }
+
+        .decade-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--muted);
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+        .decade-tab:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+            transform: translateY(-1px);
+        }
+        .decade-tab:focus-visible {
+            outline: 2px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+        .decade-count {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .decade-tab[aria-pressed="true"] {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-color: transparent;
+            color: #1a1205;
+        }
+        .decade-tab[aria-pressed="true"] .decade-count {
+            background: rgba(0, 0, 0, 0.18);
+            color: #1a1205;
+        }
+        .decade-tab.is-empty { opacity: 0.45; }
+
+        .songs {
+            width: 100%;
+            max-width: 760px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .song {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            background: linear-gradient(180deg, rgba(26, 26, 37, 0.9), rgba(19, 19, 27, 0.9));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+            animation: rise 0.45s ease both;
+        }
+        .song::after {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+        .song:hover,
+        .song:focus-visible {
+            transform: translateY(-2px);
+            border-color: rgba(255, 90, 54, 0.45);
+            background: linear-gradient(180deg, rgba(32, 32, 46, 0.95), rgba(22, 22, 32, 0.95));
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+            outline: none;
+        }
+        .song:hover::after,
+        .song:focus-visible::after { opacity: 1; }
+
+        .song-index {
+            flex: none;
+            width: 34px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #6c6b7d;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .song-body { flex: 1; min-width: 0; }
+
+        .song-title {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0 0 3px;
+            letter-spacing: -0.01em;
+        }
+        .song-title .trans {
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 0.92em;
+            white-space: nowrap;
+        }
+
+        .song-meta {
+            font-size: 12px;
+            color: #6c6b7d;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .song-meta .dot { opacity: 0.5; }
+        .song-year {
+            color: var(--accent-2);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+        }
+
+        .song-arrow {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.04);
+            transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+        }
+        .song:hover .song-arrow,
+        .song:focus-visible .song-arrow {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #1a0d05;
+            transform: translateX(2px);
+        }
+
+        .song.hidden { display: none; }
+
+        .no-results {
+            display: none;
+            width: 100%;
+            max-width: 760px;
+            padding: 36px 20px;
+            text-align: center;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius);
+            color: var(--muted);
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+        .no-results.show { display: block; animation: pop 0.2s ease both; }
+        .no-results strong { color: var(--text); }
+        .no-results button {
+            margin-top: 12px;
+            display: inline-block;
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .no-results button:hover { background: rgba(255, 90, 54, 0.15); border-color: rgba(255, 90, 54, 0.5); }
+
+        mark {
+            background: rgba(255, 176, 32, 0.28);
+            color: inherit;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 18px 20px 26px;
+            font-size: 12px;
+            color: #5d5c6b;
+            letter-spacing: 0.04em;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pop {
+            from { opacity: 0; transform: translateY(-6px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 680px) {
+            main { padding-top: 44px; }
+            .songs { grid-template-columns: 1fr; }
+            .submit-btn { padding: 0 16px; }
+            .hint .desktop-only { display: none; }
+            .hint .mobile-only { display: inline; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header class="hero">
+            <div class="logo">
+                <div class="logo-mark" aria-hidden="true">ДДТ</div>
+            </div>
+            <p class="eyebrow">Поиск песен · Search for a DDT song</p>
+            <h1>Поиск песен ДДТ</h1>
+            <p class="subtitle">Tapez le titre d'une chanson en russe ou en anglais, puis appuyez sur Entrée pour ouvrir sa page interactive. Les chansons sont classées par ordre chronologique et regroupées par décennie, des années 80 aux années 2020.</p>
+        </header>
+
+        <div class="search-wrap">
+            <form class="search-bar" id="search-form" role="search" autocomplete="off">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <input
+                    id="search-input"
+                    type="text"
+                    name="q"
+                    placeholder="Search for a DDT song…"
+                    aria-label="Search for a DDT song"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-controls="suggestions"
+                    aria-autocomplete="list"
+                    spellcheck="false"
+                >
+                <button type="button" class="clear-btn" id="clear-btn" aria-label="Effacer la recherche">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
+                <button type="submit" class="submit-btn">Найти</button>
+            </form>
+
+            <div class="search-results-head" id="search-results-head" aria-live="polite"></div>
+            <div class="suggestions" id="suggestions" role="listbox" aria-label="Suggestions de chansons"></div>
+        </div>
+
+        <p class="hint">
+            <span class="desktop-only"><kbd>↑</kbd> <kbd>↓</kbd> pour naviguer · <kbd>Entrée</kbd> pour ouvrir · <kbd>Échap</kbd> pour effacer</span>
+            <span class="mobile-only">Touchez une chanson pour ouvrir sa page</span>
+        </p>
+
+        <nav class="decades" id="decades" role="group" aria-label="Catégories par décennie"></nav>
+
+        <div class="list-head">
+            <h2 id="list-title">Все песни · Toutes les chansons</h2>
+            <span id="count" aria-live="polite"></span>
+        </div>
+
+        <section class="songs" id="songs" aria-label="Liste des chansons de DDT"></section>
+
+        <div class="no-results" id="no-results" role="status">
+            <div>Aucune chanson ne correspond à « <strong id="no-results-query"></strong> ».</div>
+            <button type="button" id="reset-btn">Afficher toutes les chansons</button>
+        </div>
+    </main>
+
+    <footer>ДДТ · Интерактивные уроки русского языка</footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // Chaque chanson : titre russe, traduction anglaise entre parenthèses, page cible.
+            var SONGS = [
+                {
+                    ru: "Дождь",
+                    en: "Rain",
+                    year: 1982,
+                    file: "ddt_dojd_app.html",
+                    meta: "Vocabulaire · grammaire · quiz",
+                    keywords: "dozhd dojd rain 1982 svinya na raduge свинья на радуге"
+                },
+                {
+                    ru: "Что такое осень",
+                    en: "What Is Autumn",
+                    year: 1992,
+                    file: "ddt-takoe.html",
+                    meta: "Vocabulaire · traduction · quiz",
+                    keywords: "chto takoe osen 1992 aktrisa vesna актриса весна autumn fall"
+                },
+                {
+                    ru: "Беда",
+                    en: "Trouble",
+                    year: 1993,
+                    file: "ddt_1993_beda.html",
+                    meta: "Compréhension · vocabulaire",
+                    keywords: "beda 1993 беда чёрный пёс петербург черный пес петербург live"
+                },
+                {
+                    ru: "Это всё",
+                    en: "This Is All",
+                    year: 1994,
+                    file: "ddt-eta-fsio.html",
+                    meta: "Vocabulaire · traduction · quiz",
+                    keywords: "eto vsyo 1994 this is all это всё"
+                },
+                {
+                    ru: "Правда на правду",
+                    en: "Truth Against Truth",
+                    year: 1997,
+                    file: "ddt_pravda_na_pravdu.html",
+                    meta: "Vocabulaire · grammaire",
+                    keywords: "pravda na pravdu 1997 truth against truth shevchuk шевчук рожденный в ссср"
+                },
+                {
+                    ru: "Расстреляли рассветами",
+                    en: "They Shot the Dawns",
+                    year: 1999,
+                    file: "ddt-1999-mir.html",
+                    meta: "Compréhension · vocabulaire",
+                    keywords: "rasstrelyali rassvetami 1999 мир номер ноль mir nomer nol расстреляли рассветами"
+                },
+                {
+                    ru: "Метель",
+                    en: "The Blizzard",
+                    year: 2000,
+                    file: "ddt_metel_study_app.html",
+                    meta: "Étude · vocabulaire · test",
+                    keywords: "metel 2000 blizzard snowstorm метель августа"
+                },
+                {
+                    ru: "Летели облака",
+                    en: "The Clouds Were Flying",
+                    year: 2000,
+                    file: "ddt_leteli_oblaka.html",
+                    meta: "Compréhension · vocabulaire",
+                    keywords: "leteli oblaka 2000 clouds were flying летели облака метель августа"
+                },
+                {
+                    ru: "Пасха",
+                    en: "Easter",
+                    year: 2003,
+                    file: "ddt-paskha.html",
+                    meta: "Vocabulaire · grammaire · quiz",
+                    keywords: "paskha pasha pascha 2003 easter пасха единочество"
+                },
+                {
+                    ru: "Она",
+                    en: "She",
+                    year: 2003,
+                    file: "ddt_ona.html",
+                    meta: "Compréhension · vocabulaire",
+                    keywords: "ona she 2003 единочество живой она единочество 2"
+                },
+                {
+                    ru: "Новая жизнь",
+                    en: "New Life",
+                    year: 2007,
+                    file: "ddt_novaya_jizn.html",
+                    meta: "Compréhension · dialogue",
+                    keywords: "novaya zhizn 2007 new life новая жизнь прекрасная любовь"
+                },
+                {
+                    ru: "Песня о Свободе",
+                    en: "Song of Freedom",
+                    year: 2011,
+                    file: "ddt-zvobodye.html",
+                    meta: "Vocabulaire · traduction · quiz",
+                    keywords: "pesnya o svobode 2011 song of freedom песня о свободе иначе"
+                },
+                {
+                    ru: "Любовь не пропала",
+                    en: "Love Did Not Disappear",
+                    year: 2018,
+                    file: "ddt-lioubof.html",
+                    meta: "Vocabulaire · traduction · quiz",
+                    keywords: "lyubov lioubof 2018 love did not disappear любовь не пропала галя ходи"
+                },
+                {
+                    ru: "2020",
+                    en: "2020",
+                    year: 2020,
+                    file: "ddt_2020_app.html",
+                    meta: "Vocabulaire · grammaire · quiz",
+                    keywords: "2020 deux mille vingt творчество в пустоте"
+                },
+                {
+                    ru: "Акустический блок",
+                    en: "Acoustic Set",
+                    year: 2022,
+                    file: "ddt_acoustic_vlog.html",
+                    meta: "Concert · 2 chansons",
+                    keywords: "akusticheskiy blok 2022 acoustic set акустический блок пропавший без вести не стреляй уфа"
+                },
+                {
+                    ru: "Волки в тире",
+                    en: "Wolves in the Shooting Range",
+                    year: 2023,
+                    file: "ddt_volki_v_tire.html",
+                    meta: "Compréhension · vocabulaire",
+                    keywords: "volki v tire 2023 wolves in the shooting range волки в тире шевчук емельянов сан-франциско"
+                }
+            ];
+
+            var input = document.getElementById("search-input");
+            var form = document.getElementById("search-form");
+            var clearBtn = document.getElementById("clear-btn");
+            var suggestionsEl = document.getElementById("suggestions");
+            var songsEl = document.getElementById("songs");
+            var countEl = document.getElementById("count");
+            var noResultsEl = document.getElementById("no-results");
+            var noResultsQuery = document.getElementById("no-results-query");
+            var resetBtn = document.getElementById("reset-btn");
+            var decadesEl = document.getElementById("decades");
+            var listTitleEl = document.getElementById("list-title");
+            var searchResultsHeadEl = document.getElementById("search-results-head");
+
+            var DECADES = [
+                { id: "all", label: "Toutes", ru: "Все песни" },
+                { id: "1980", label: "Années 80", ru: "1980-е" },
+                { id: "1990", label: "Années 90", ru: "1990-е" },
+                { id: "2000", label: "Années 2000", ru: "2000-е" },
+                { id: "2010", label: "Années 2010", ru: "2010-е" },
+                { id: "2020", label: "Années 2020", ru: "2020-е" }
+            ];
+            var activeDecade = "all";
+
+            var activeIndex = -1;
+            var currentResults = [];
+
+            function normalize(str) {
+                return String(str)
+                    .toLowerCase()
+                    .replace(/ё/g, "е")
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/[^a-zа-я0-9\s-]/g, " ")
+                    .replace(/\s+/g, " ")
+                    .trim();
+            }
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, function (c) {
+                    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+                });
+            }
+
+            function pad(n) {
+                return String(n).padStart(2, "0");
+            }
+
+            function displayTitle(song) {
+                return song.ru + " (" + song.en + ")";
+            }
+
+            function searchableText(song) {
+                return normalize(song.ru + " " + song.en + " " + song.year + " " + song.file + " " + song.keywords);
+            }
+
+            function matches(song, query) {
+                if (!query) return true;
+                var haystack = searchableText(song);
+                var tokens = normalize(query).split(" ").filter(Boolean);
+                return tokens.every(function (token) {
+                    return haystack.indexOf(token) !== -1;
+                });
+            }
+
+            // Surligne les occurrences du premier jeton dans un texte.
+            function highlight(text, query) {
+                var tokens = normalize(query).split(" ").filter(function (t) { return t.length > 0; });
+                if (!tokens.length) return escapeHtml(text);
+                var pattern = tokens
+                    .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); })
+                    .sort(function (a, b) { return b.length - a.length; })
+                    .join("|");
+                try {
+                    var re = new RegExp("(" + pattern + ")", "gi");
+                    return escapeHtml(text).replace(re, "<mark>$1</mark>");
+                } catch (e) {
+                    return escapeHtml(text);
+                }
+            }
+
+            // Rendu de la grille complète des chansons
+            function renderSongs() {
+                songsEl.innerHTML = SONGS.map(function (song, i) {
+                    return (
+                        '<a class="song" href="' + escapeHtml(song.file) + '" target="_blank" rel="noopener noreferrer" data-index="' + i + '" style="animation-delay:' + (0.2 + i * 0.05) + 's">' +
+                            '<span class="song-index" aria-hidden="true">' + pad(i + 1) + '</span>' +
+                            '<span class="song-body">' +
+                                '<span class="song-title">' + escapeHtml(song.ru) + ' <span class="trans">(' + escapeHtml(song.en) + ')</span></span>' +
+                                '<span class="song-meta"><span class="song-year">' + escapeHtml(song.year) + '</span><span class="dot">•</span><span>' + escapeHtml(song.meta) + '</span></span>' +
+                            '</span>' +
+                            '<span class="song-arrow" aria-hidden="true">' +
+                                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>' +
+                            '</span>' +
+                        '</a>'
+                    );
+                }).join("");
+            }
+
+            function decadeOf(song) {
+                return String(Math.floor(song.year / 10) * 10);
+            }
+
+            function inActiveDecade(song) {
+                return activeDecade === "all" || decadeOf(song) === activeDecade;
+            }
+
+            function renderDecades() {
+                decadesEl.innerHTML = DECADES.map(function (d) {
+                    return '<button type="button" class="decade-tab" data-decade="' + d.id + '" aria-pressed="' + (d.id === activeDecade ? "true" : "false") + '">' +
+                        '<span>' + escapeHtml(d.label) + '</span>' +
+                        '<span class="decade-count">0</span>' +
+                    '</button>';
+                }).join("");
+            }
+
+            function updateDecadeTabs(query) {
+                var base = SONGS.filter(function (song) { return matches(song, query); });
+                decadesEl.querySelectorAll(".decade-tab").forEach(function (btn) {
+                    var id = btn.getAttribute("data-decade");
+                    var n = id === "all" ? base.length : base.filter(function (song) { return decadeOf(song) === id; }).length;
+                    var countSpan = btn.querySelector(".decade-count");
+                    if (countSpan) countSpan.textContent = n;
+                    btn.classList.toggle("is-empty", n === 0 && id !== "all");
+                    btn.setAttribute("aria-pressed", id === activeDecade ? "true" : "false");
+                });
+
+                var current = DECADES.filter(function (d) { return d.id === activeDecade; })[0] || DECADES[0];
+                listTitleEl.textContent = current.id === "all"
+                    ? "Все песни · Toutes les chansons"
+                    : current.label + " · " + current.ru;
+            }
+
+            function filteredSongs(query) {
+                return SONGS.filter(function (song) { return inActiveDecade(song) && matches(song, query); });
+            }
+
+            function updateGrid(query) {
+                var results = filteredSongs(query);
+                var cards = songsEl.querySelectorAll(".song");
+                var visible = 0;
+                var normalizedQuery = normalize(query);
+
+                cards.forEach(function (card) {
+                    var idx = Number(card.getAttribute("data-index"));
+                    var song = SONGS[idx];
+                    var show = inActiveDecade(song) && matches(song, query);
+                    card.classList.toggle("hidden", !show);
+                    if (show) visible++;
+
+                    var titleEl = card.querySelector(".song-title");
+                    if (titleEl) {
+                        if (normalizedQuery) {
+                            titleEl.innerHTML = highlight(song.ru, query) + ' <span class="trans">(' + highlight(song.en, query) + ')</span>';
+                        } else {
+                            titleEl.innerHTML = escapeHtml(song.ru) + ' <span class="trans">(' + escapeHtml(song.en) + ')</span>';
+                        }
+                    }
+                });
+
+                countEl.textContent = visible + (visible === 1 ? " chanson" : " chansons");
+                noResultsEl.classList.toggle("show", visible === 0);
+                if (visible === 0) noResultsQuery.textContent = query.trim();
+                songsEl.style.display = visible === 0 ? "none" : "";
+                return results;
+            }
+
+            function renderSuggestions(results, query) {
+                if (!results.length) {
+                    suggestionsEl.innerHTML = '<div class="s-empty">Essayez un autre titre ou effacez la recherche.</div>';
+                    return;
+                }
+                suggestionsEl.innerHTML = results.map(function (song) {
+                    var originalIndex = SONGS.indexOf(song);
+                    return (
+                        '<a class="suggestion" role="option" href="' + escapeHtml(song.file) + '" target="_blank" rel="noopener noreferrer" data-pos="' + results.indexOf(song) + '">' +
+                            '<span class="s-index">' + pad(originalIndex + 1) + '</span>' +
+                            '<span class="s-text"><span class="s-title">' + highlight(song.ru, query) + ' <span class="trans">(' + highlight(song.en, query) + ')</span></span></span>' +
+                            '<span class="s-enter">↵</span>' +
+                        '</a>'
+                    );
+                }).join("");
+            }
+
+            function setActive(pos) {
+                var items = suggestionsEl.querySelectorAll(".suggestion");
+                items.forEach(function (el, i) {
+                    var isActive = i === pos;
+                    el.classList.toggle("active", isActive);
+                    el.setAttribute("aria-selected", isActive ? "true" : "false");
+                    if (isActive) el.scrollIntoView({ block: "nearest" });
+                });
+                activeIndex = pos;
+            }
+
+            function openSuggestions() {
+                if (currentResults.length || input.value.trim()) {
+                    suggestionsEl.classList.add("open");
+                    input.setAttribute("aria-expanded", "true");
+                }
+            }
+
+            function closeSuggestions() {
+                suggestionsEl.classList.remove("open");
+                input.setAttribute("aria-expanded", "false");
+                activeIndex = -1;
+            }
+
+            function refresh() {
+                var query = input.value;
+                var trimmed = query.trim();
+                var searching = trimmed.length > 0;
+                clearBtn.classList.toggle("visible", query.length > 0);
+                document.body.classList.toggle("searching", searching);
+                updateGrid(query);
+                currentResults = SONGS.filter(function (song) { return matches(song, query); });
+                renderSuggestions(currentResults, query);
+                updateDecadeTabs(query);
+                activeIndex = -1;
+                if (searching) {
+                    // Dès que l'on tape, la liste complète disparaît : seuls les résultats s'affichent.
+                    searchResultsHeadEl.innerHTML = currentResults.length
+                        ? '<strong>' + currentResults.length + '</strong> ' + (currentResults.length === 1 ? "chanson trouvée" : "chansons trouvées") + ' pour « ' + escapeHtml(trimmed) + ' »'
+                        : 'Aucune chanson pour « ' + escapeHtml(trimmed) + ' »';
+                    openSuggestions();
+                } else {
+                    searchResultsHeadEl.textContent = "";
+                    closeSuggestions();
+                }
+            }
+
+            function openSong(song) {
+                if (!song) return;
+                window.open(song.file, "_blank", "noopener,noreferrer");
+            }
+
+            function goToFirst() {
+                var query = input.value;
+                // En mode recherche, on cherche dans toutes les chansons (la décennie est masquée).
+                var results = query.trim().length > 0
+                    ? SONGS.filter(function (song) { return matches(song, query); })
+                    : filteredSongs(query);
+                if (results.length > 0) openSong(results[0]);
+            }
+
+            input.addEventListener("input", refresh);
+
+            input.addEventListener("focus", function () {
+                if (input.value.trim().length > 0) openSuggestions();
+            });
+
+            input.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (!suggestionsEl.classList.contains("open")) openSuggestions();
+                    if (!currentResults.length) return;
+                    setActive((activeIndex + 1) % currentResults.length);
+                } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (!currentResults.length) return;
+                    setActive((activeIndex - 1 + currentResults.length) % currentResults.length);
+                } else if (e.key === "Enter") {
+                    if (activeIndex >= 0 && currentResults[activeIndex]) {
+                        e.preventDefault();
+                        openSong(currentResults[activeIndex]);
+                    }
+                } else if (e.key === "Escape") {
+                    if (input.value) {
+                        input.value = "";
+                        refresh();
+                        closeSuggestions();
+                    } else {
+                        closeSuggestions();
+                        input.blur();
+                    }
+                }
+            });
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                if (activeIndex >= 0 && currentResults[activeIndex]) {
+                    openSong(currentResults[activeIndex]);
+                } else {
+                    goToFirst();
+                }
+            });
+
+            clearBtn.addEventListener("click", function () {
+                input.value = "";
+                refresh();
+                input.focus();
+            });
+
+            resetBtn.addEventListener("click", function () {
+                activeDecade = "all";
+                input.value = "";
+                refresh();
+                input.focus();
+            });
+
+            decadesEl.addEventListener("click", function (e) {
+                var btn = e.target.closest(".decade-tab");
+                if (!btn) return;
+                activeDecade = btn.getAttribute("data-decade");
+                closeSuggestions();
+                refresh();
+            });
+
+            // Fermeture des suggestions au clic extérieur
+            document.addEventListener("click", function (e) {
+                if (!e.target.closest(".search-wrap")) closeSuggestions();
+            });
+
+            // Survol souris des suggestions
+            suggestionsEl.addEventListener("mousemove", function (e) {
+                var item = e.target.closest(".suggestion");
+                if (item) setActive(Number(item.getAttribute("data-pos")));
+            });
+
+            // Décennie passée dans l'URL (?decade=1990) pour partager un filtre.
+            try {
+                var requestedDecade = new URLSearchParams(window.location.search).get("decade");
+                if (requestedDecade && DECADES.some(function (d) { return d.id === requestedDecade; })) {
+                    activeDecade = requestedDecade;
+                }
+            } catch (e) { /* URLSearchParams indisponible : on ignore */ }
+
+            renderDecades();
+            renderSongs();
+            refresh();
+        })();
+    </script>
+</body>
+</html>

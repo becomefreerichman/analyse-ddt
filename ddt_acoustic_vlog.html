@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ – Акустический блок | Интерактивный урок</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cormorant Garamond for acoustic concert vibe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0f0e0d',
+                            900: '#171513',
+                            800: '#221f1c',
+                            700: '#302c27',
+                        },
+                        amber: {
+                            400: '#f5b041',
+                            500: '#d98a1c',
+                            600: '#b86f11',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0e0d;
+            color: #e8e4df;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171513;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #302c27;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d98a1c;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .acoustic-glow {
+            box-shadow: 0 0 40px rgba(217, 138, 28, 0.08);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-700/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-charcoal-950 text-xs font-bold tracking-wide transition shadow-lg shadow-amber-500/10" title="Вернуться в главное меню">← В меню</a>
+                <div class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 font-serif font-bold text-lg">
+                    Д
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-semibold tracking-wide text-stone-100 leading-tight">ДДТ – Акустический блок</h1>
+                    <p class="text-[11px] text-amber-400/90">Урок русского языка • Уфа, 18.05.2022</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center space-x-1 text-sm">
+                <a href="#video" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Видео</a>
+                <a href="#quiz" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Тест (20)</a>
+                <a href="#expressions" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Выражения (12)</a>
+                <a href="#dialogue" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">Диалог</a>
+                <a href="#songs" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-800 transition">О песнях</a>
+            </nav>
+            <!-- Score Badge in Header -->
+            <div class="flex items-center space-x-2 bg-charcoal-800 border border-charcoal-700 px-3 py-1.5 rounded-full text-xs sm:text-sm">
+                <span class="text-stone-400">Счёт:</span>
+                <span id="header-score" class="font-bold text-amber-400">0 / 20</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+        <!-- Hero & 1. YouTube Video Embed -->
+        <section id="video" class="space-y-6">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium tracking-wider uppercase">
+                    Концерт в Уфе • 18.05.2022
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-stone-100 tracking-tight">
+                    ДДТ – Акустический блок
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base">
+                    Посмотрите фрагмент акустического выступления, а затем выполните задания на понимание, лексику, грамматику и произношение.
+                </p>
+            </div>
+
+            <!-- Responsive 16:9 Embed -->
+            <div class="max-w-4xl mx-auto bg-charcoal-900 p-2 sm:p-3 rounded-2xl border border-charcoal-700/80 acoustic-glow">
+                <div class="relative w-full overflow-hidden rounded-xl" style="padding-top: 56.25%;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/NiiYOTSTD_k" 
+                        title="ДДТ – Акустический блок (Уфа, 18.05.2022)" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-stone-400">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        ДДТ – Акустический блок (Уфа, 18.05.2022)
+                    </span>
+                    <a href="https://youtu.be/NiiYOTSTD_k" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">
+                        Открыть на YouTube ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive MCQ Quiz (20 questions) -->
+        <section id="quiz" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Интерактивный тест (20 вопросов)</h2>
+                    <p class="text-stone-400 text-sm mt-1">Выберите один правильный ответ в каждом вопросе. Пояснения даются на французском языке.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-charcoal-800 border border-charcoal-700 rounded-xl px-4 py-2 text-sm">
+                        <span class="text-stone-400">Результат: </span>
+                        <span id="quiz-score" class="font-bold text-amber-400">0 / 20</span>
+                        <span id="quiz-progress" class="text-stone-500 ml-2">(отвечено: 0)</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-stone-200 text-sm font-medium transition active:scale-95">
+                        Сбросить тест
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2" id="quiz-tabs">
+                <button onclick="switchCategory('comprehension')" id="tab-comprehension" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950">
+                    1. Понимание текста (5)
+                </button>
+                <button onclick="switchCategory('vocabulary')" id="tab-vocabulary" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    2. Лексика (5)
+                </button>
+                <button onclick="switchCategory('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    3. Грамматика (5)
+                </button>
+                <button onclick="switchCategory('pronunciation')" id="tab-pronunciation" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700">
+                    4. Произношение (5)
+                </button>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 3. 12 Everyday Expressions -->
+        <section id="expressions" class="space-y-6">
+            <div class="border-b border-charcoal-700/80 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">12 выражений на каждый день</h2>
+                <p class="text-stone-400 text-sm mt-1">Полезные разговорные выражения, вдохновлённые темами и образами концерта.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="expressions-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 4. Inspired Dialogue -->
+        <section id="dialogue" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Диалог по мотивам концерта</h2>
+                    <p class="text-stone-400 text-sm mt-1">Разговор двух друзей после акустического вечера ДДТ.</p>
+                </div>
+                <button id="toggle-dialogue-btn" onclick="toggleDialogueTranslation()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 text-sm font-medium transition active:scale-95">
+                    Показать перевод на французский
+                </button>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-8 space-y-5" id="dialogue-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- 5. Song Lyrics & Themes Section -->
+        <section id="songs" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100">О песнях и отрывок</h2>
+                    <p class="text-stone-400 text-sm mt-1">Краткое описание тем акустического блока и знаменитый отрывок.</p>
+                </div>
+                <!-- Language Switcher for Summary & Excerpt -->
+                <div class="inline-flex bg-charcoal-800 p-1 rounded-xl border border-charcoal-700">
+                    <button onclick="setSongLang('ru')" id="lang-btn-ru" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950">Русский</button>
+                    <button onclick="setSongLang('fr')" id="lang-btn-fr" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">Français</button>
+                    <button onclick="setSongLang('en')" id="lang-btn-en" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white">English</button>
+                </div>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-6 sm:p-8 space-y-6 acoustic-glow">
+                <!-- Summary -->
+                <div class="space-y-2">
+                    <h3 id="song-summary-title" class="text-lg font-semibold text-amber-400">Темы акустического блока</h3>
+                    <p id="song-summary-text" class="text-stone-300 leading-relaxed text-sm sm:text-base">
+                        Акустический блок концерта ДДТ в Уфе (18 мая 2022 года) объединяет композиции «Пропавший без вести» и «Не стреляй!». Камерное звучание гитары и голоса подчёркивает антивоенный смысл песен, тему человеческой памяти, сострадания и поиска тепла друг в друге в трудные времена.
+                    </p>
+                </div>
+
+                <!-- Short Attributed Excerpt (max 4 lines) -->
+                <div class="bg-charcoal-950/70 border-l-4 border-amber-500 rounded-r-xl p-5 sm:p-6">
+                    <blockquote id="song-excerpt" class="font-serif italic text-xl sm:text-2xl text-stone-100 leading-relaxed whitespace-pre-line">«Не стреляй воробьёв, не стреляй голубей,
+Не стреляй просто так из рогатки своей...»</blockquote>
+                    <p id="song-attribution" class="text-xs sm:text-sm text-amber-400/90 mt-3 font-medium">
+                        — ДДТ, «Не стреляй!»
+                    </p>
+                </div>
+
+                <!-- Link to find full lyrics on Google -->
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3 text-sm text-stone-400 border-t border-charcoal-800">
+                    <span id="song-search-note">Полные тексты песен можно найти через поиск Google.</span>
+                    <a href="https://www.google.com/search?q=ДДТ+Не+стреляй+Пропавший+без+вести+текст+песни" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-amber-400 font-medium transition">
+                        <span id="song-search-btn">Найти тексты в Google</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal-800 bg-charcoal-950 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-stone-500 space-y-2">
+            <p>Интерактивная учебная страница по мотивам концерта «ДДТ – Акустический блок» (Уфа, 18.05.2022).</p>
+            <p>Все пояснения к тесту, переводы выражений и диалога выполнены на французском языке.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // 1. QUIZ DATA (20 questions: 5 per category, correct answer positions carefully varied)
+        const quizData = {
+            comprehension: [
+                {
+                    id: 'c1',
+                    q: 'В каком городе и когда прошёл этот акустический концерт ДДТ?',
+                    options: [
+                        'В Москве, 9 мая 2021 года',
+                        'В Уфе, 18 мая 2022 года',
+                        'В Санкт-Петербурге, 12 июня 2022 года',
+                        'В Казани, 18 мая 2020 года'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Le concert acoustique de DDT présenté dans la vidéo a eu lieu à Oufa (Уфа) le 18 mai 2022.'
+                },
+                {
+                    id: 'c2',
+                    q: 'Какие две известные песни звучат в этом акустическом блоке?',
+                    options: [
+                        '«Что такое осень» и «Родина»',
+                        '«Просвистела» и «Дождь»',
+                        '«Пропавший без вести» и «Не стреляй!»',
+                        '«Метель» и «В последнюю осень»'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Ce bloc acoustique réunit deux chansons emblématiques : « Пропавший без вести » (Porté disparu) et « Не стреляй! » (Ne tire pas !).'
+                },
+                {
+                    id: 'c3',
+                    q: 'Какая главная идея объединяет песни этого выступления?',
+                    options: [
+                        'Антивоенный призыв, память и человечность',
+                        'Летний отдых и путешествия на море',
+                        'Соревнования по стрельбе в городе',
+                        'Описание старинного дворца в Уфе'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Le message central des chansons est profondément pacifiste (anti-guerre), centré sur la mémoire, la compassion et l’humanité.'
+                },
+                {
+                    id: 'c4',
+                    q: 'Какое настроение создаёт акустический формат исполнения?',
+                    options: [
+                        'Шумное и танцевальное',
+                        'Весёлое и беззаботное',
+                        'Спортивное и напряжённое',
+                        'Камерное, искреннее и доверительное'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Le format acoustique crée une atmosphère intime (камерное), sincère (искреннее) et proche du public.'
+                },
+                {
+                    id: 'c5',
+                    q: 'К чему призывает песня «Не стреляй!»?',
+                    options: [
+                        'Учиться стрелять из рогатки',
+                        'Беречь жизнь, не причинять вреда и остановить насилие',
+                        'Чаще ходить в кинотеатры',
+                        'Уехать далеко из родного города'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La chanson appelle à préserver la vie, à ne pas faire de mal inutilement et à refuser la violence.'
+                }
+            ],
+            vocabulary: [
+                {
+                    id: 'v1',
+                    q: 'Что означает слово «рогатка» в песне «Не стреляй!»?',
+                    options: [
+                        'Вид музыкального инструмента',
+                        'Маленькая птица в парке',
+                        'Простое ручное оружие (игрушка) с резинкой для стрельбы',
+                        'Ветка дерева осенью'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Рогатка » signifie « lance-pierre » (fronde), souvent utilisé comme jouet mais qui devient ici le symbole d’une violence absurde.'
+                },
+                {
+                    id: 'v2',
+                    q: 'Как переводится выражение «без вести» (например, пропавший без вести)?',
+                    options: [
+                        'Без новостей, бесследно',
+                        'Очень быстро',
+                        'С хорошими новостями',
+                        'Громко и ясно'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Без вести » signifie « sans nouvelles », « sans laisser de trace » (comme dans « пропавший без вести » : porté disparu).'
+                },
+                {
+                    id: 'v3',
+                    q: 'Что такое «мишень»?',
+                    options: [
+                        'Солнечный луч',
+                        'Полевая дорога',
+                        'Песня о войне',
+                        'Предмет или цель, в которую стреляют'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Мишень » désigne une cible (l’objet ou le point que l’on vise en tirant).'
+                },
+                {
+                    id: 'v4',
+                    q: 'Выберите правильное определение слова «аллея»:',
+                    options: [
+                        'Большой концертный зал',
+                        'Дорожка в парке, по бокам которой растут деревья',
+                        'Старый деревянный мост',
+                        'Высокий горный перевал'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Une « аллея » est une allée bordée d’arbres, typiquement dans un parc ou un jardin.'
+                },
+                {
+                    id: 'v5',
+                    q: 'Что означает собирательное слово «листва»?',
+                    options: [
+                        'Осенний дождь',
+                        'Холодный ветер',
+                        'Множество листьев на деревьях или на земле',
+                        'Старая газета'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Листва » est un nom collectif qui désigne le feuillage (l’ensemble des feuilles).'
+                }
+            ],
+            grammar: [
+                {
+                    id: 'g1',
+                    q: 'Какая грамматическая форма используется в названии «Не стреляй!»?',
+                    options: [
+                        'Повелительное наклонение (императив) с отрицанием',
+                        'Прошедшее время единственного числа',
+                        'Будущее время множественного числа',
+                        'Инфинитив совершенного вида'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Не стреляй! » est à l’impératif négatif (2e personne du singulier). On utilise généralement l’aspect imperfectif avec la négation à l’impératif.'
+                },
+                {
+                    id: 'g2',
+                    q: 'В каком падеже стоит существительное в словосочетании «в листве сырой»?',
+                    options: [
+                        'Родительный падеж (Genitive)',
+                        'Дательный падеж (Dative)',
+                        'Винительный падеж (Accusative)',
+                        'Предложный падеж (Prepositional)'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Après la préposition « в » indiquant le lieu (où ?), « листве сырой » est au cas prépositionnel (локатив / предложный падеж).'
+                },
+                {
+                    id: 'g3',
+                    q: 'Какой падеж требует предлог «без» в выражении «без промаха»?',
+                    options: [
+                        'Творительный падеж',
+                        'Родительный падеж',
+                        'Именительный падеж',
+                        'Предложный падеж'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La préposition « без » (sans) est toujours suivie du génitif (родительный падеж).'
+                },
+                {
+                    id: 'g4',
+                    q: 'Какая это форма местоимения в слове «тобой» (например, с тобой)?',
+                    options: [
+                        'Дательный падеж от «ты»',
+                        'Винительный падеж от «ты»',
+                        'Творительный падеж от «ты»',
+                        'Родительный падеж от «ты»'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Тобой » (ou « тобою ») est le cas instrumental (творительный падеж) du pronom personnel « ты » (tu).'
+                },
+                {
+                    id: 'g5',
+                    q: 'Какой вид глагола у пары «пропасть» (в выражении «пропавший без вести»)?',
+                    options: [
+                        'Совершенный вид (что сделать?)',
+                        'Несовершенный вид (что делать?)',
+                        'Это глагол движения',
+                        'Это безличный глагол'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Пропасть » (disparaître) est un verbe d’aspect perfectif (совершенный вид). Son équivalent imperfectif est « пропадать ».'
+                }
+            ],
+            pronunciation: [
+                {
+                    id: 'p1',
+                    q: 'Где правильно падает ударение в слове «воробей»?',
+                    options: [
+                        'вОробей',
+                        'ворОбей',
+                        'воробЕй',
+                        'воробЁй'
+                    ],
+                    correct: 2, // C
+                    explanation: 'L’accent tonique tombe sur la dernière syllabe : воробЕй [vərɐˈbʲej]. Les deux premiers « о » sont réduits.'
+                },
+                {
+                    id: 'p2',
+                    q: 'Выберите правильное ударение в слове «пропавший»:',
+                    options: [
+                        'прОпавший',
+                        'пропАвший',
+                        'пропавшИй',
+                        'пропавшЫй'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’accent tonique est sur le « А » : пропАвший [prɐˈpafʂɨj]. Le premier « о » se prononce comme un « а » court.'
+                },
+                {
+                    id: 'p3',
+                    q: 'Как правильно произносится ударение в слове «стрелок»?',
+                    options: [
+                        'стрЕлок',
+                        'стрЁлок',
+                        'стрелОк',
+                        'стрёлОк'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Dans « стрелок » (tireur), l’accent tonique tombe sur le dernier « О » : стрелОк [strʲɪˈɫok].'
+                },
+                {
+                    id: 'p4',
+                    q: 'Какой звук произносится на конце слова «промах» и перед «ш» в «пропавший»?',
+                    options: [
+                        'В «пропавший» буква «в» оглушается и звучит как [ф]',
+                        'В «пропавший» буква «в» звучит очень звонко как [в]',
+                        'Буква «в» не произносится вообще',
+                        'Буква «в» превращается в [м]'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Devant la consonne sourde « ш », la consonne sonore « в » s’assourdit et se prononce [ф] : пропА[ф]ший.'
+                },
+                {
+                    id: 'p5',
+                    q: 'Как правильно ставить ударение в глаголе «звонить» (частая ошибка)?',
+                    options: [
+                        'звОнит (в 3-м лице)',
+                        'звОнИт',
+                        'звОнить',
+                        'звонИть / звонИт'
+                    ],
+                    correct: 3, // D
+                    explanation: 'En russe standard, l’accent tonique dans le verbe « звонить » tombe toujours sur la terminaison : звонИть, он звонИт, мы звонИм.'
+                }
+            ]
+        };
+
+        let currentCategory = 'comprehension';
+        let userAnswers = {}; // { questionId: selectedIndex }
+
+        // Render Quiz Category
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const questions = quizData[currentCategory];
+
+            questions.forEach((item, idx) => {
+                const answered = userAnswers[item.id] !== undefined;
+                const selectedIdx = userAnswers[item.id];
+                const letters = ['A', 'B', 'C', 'D'];
+
+                const card = document.createElement('div');
+                card.className = 'fade-in bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-6 space-y-4';
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+                item.options.forEach((opt, optIdx) => {
+                    let btnClass = 'text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ';
+                    if (!answered) {
+                        btnClass += 'bg-charcoal-800/80 border-charcoal-700 hover:border-amber-500/60 hover:bg-charcoal-800 text-stone-200 cursor-pointer';
+                    } else {
+                        btnClass += 'cursor-default ';
+                        if (optIdx === item.correct) {
+                            btnClass += 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-medium';
+                        } else if (optIdx === selectedIdx && optIdx !== item.correct) {
+                            btnClass += 'bg-red-950/60 border-red-500 text-red-200';
+                        } else {
+                            btnClass += 'bg-charcoal-900/50 border-charcoal-800 text-stone-500';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button 
+                            onclick="selectAnswer('${item.id}', ${optIdx})" 
+                            ${answered ? 'disabled' : ''} 
+                            class="${btnClass}">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-charcoal-950/60 border border-current/20 flex items-center justify-center text-xs font-bold">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="leading-snug">${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let explanationHtml = '';
+                if (answered) {
+                    const isCorrect = selectedIdx === item.correct;
+                    explanationHtml = `
+                        <div class="fade-in mt-3 p-4 rounded-xl border text-sm ${isCorrect ? 'bg-emerald-950/30 border-emerald-800/60 text-emerald-200' : 'bg-amber-950/30 border-amber-800/60 text-amber-100'}">
+                            <span class="font-semibold">${isCorrect ? '✓ Верно! ' : '✗ Неверно. '}</span>
+                            <span class="text-stone-300">Explication : ${item.explanation}</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs font-bold">
+                            ${idx + 1}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-medium text-stone-100 leading-snug pt-0.5">${item.q}</h3>
+                    </div>
+                    ${optionsHtml}
+                    ${explanationHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 border border-charcoal-700';
+            });
+            document.getElementById('tab-' + cat).className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-500 text-charcoal-950';
+            renderQuiz();
+        }
+
+        function selectAnswer(questionId, optIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optIdx;
+            updateScore();
+            renderQuiz();
+        }
+
+        function updateScore() {
+            let correctCount = 0;
+            let answeredCount = Object.keys(userAnswers).length;
+            Object.values(quizData).flat().forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            document.getElementById('quiz-score').textContent = `${correctCount} / 20`;
+            document.getElementById('header-score').textContent = `${correctCount} / 20`;
+            document.getElementById('quiz-progress').textContent = `(отвечено: ${answeredCount})`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            updateScore();
+            renderQuiz();
+        }
+
+        // 2. 12 EVERYDAY EXPRESSIONS
+        const expressions = [
+            { ru: 'Пропасть без вести', ex: 'После шторма лодка пропала без вести.', fr: 'Disparaître sans laisser de traces / être porté disparu.' },
+            { ru: 'Бить без промаха', ex: 'Его слова всегда бьют без промаха.', fr: 'Frapper juste / atteindre sa cible à chaque fois.' },
+            { ru: 'Искать тепло друг в друге', ex: 'В трудные дни важно искать тепло друг в друге.', fr: 'Chercher de la chaleur (du réconfort) l’un auprès de l’autre.' },
+            { ru: 'Разбить как стекло', ex: 'Одно неосторожное слово может разбить доверие как стекло.', fr: 'Briser comme du verre (très fragile).' },
+            { ru: 'Удивлять народ', ex: 'Музыканты не перестают удивлять народ искренностью.', fr: 'Étonner / surprendre les gens.' },
+            { ru: 'Держать слово', ex: 'Настоящий друг всегда держит своё слово.', fr: 'Tenir sa parole / sa promesse.' },
+            { ru: 'Идти навстречу', ex: 'Нужно уметь идти навстречу друг другу.', fr: 'Aller à la rencontre de / faire un pas vers l’autre.' },
+            { ru: 'Всё к лучшему', ex: 'Не переживай, всё обязательно будет к лучшему.', fr: 'Tout arrive pour le mieux.' },
+            { ru: 'Не стрелять по воробьям', ex: 'Не стреляй из пушки по воробьям.', fr: 'Ne pas sortir l’artillerie lourde pour une broutille.' },
+            { ru: 'Смотреть в глаза', ex: 'Человек должен уметь спокойно смотреть в глаза.', fr: 'Regarder droit dans les yeux (avec franchise).' },
+            { ru: 'Тяжёлый день', ex: 'Сегодня был очень тяжёлый день, давай отдохнём.', fr: 'Une journée difficile / éprouvante.' },
+            { ru: 'Найти общий язык', ex: 'На концерте все быстро нашли общий язык.', fr: 'Trouver un terrain d’entente / se comprendre.' }
+        ];
+
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressions.map((item, i) => `
+                <div class="bg-charcoal-900 border border-charcoal-700/80 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-400/80">#${i + 1}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-semibold text-stone-100">«${item.ru}»</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 italic">${item.ex}</p>
+                    </div>
+                    <div class="pt-3 border-t border-charcoal-800 text-xs sm:text-sm text-amber-300/90">
+                        <span class="text-stone-500 mr-1">FR :</span>${item.fr}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. INSPIRED DIALOGUE
+        const dialogueLines = [
+            { speaker: 'Анна', ru: 'Ты уже слышал акустический блок ДДТ из Уфы?', fr: 'Tu as déjà écouté le bloc acoustique de DDT à Oufa ?' },
+            { speaker: 'Максим', ru: 'Да, вчера вечером смотрел. Невероятно сильное выступление.', fr: 'Oui, je l’ai regardé hier soir. Une performance incroyablement forte.' },
+            { speaker: 'Анна', ru: 'Мне кажется, без громких барабанов тексты звучат ещё глубже.', fr: 'Il me semble que sans la batterie bruyante, les paroles sonnent encore plus profondément.' },
+            { speaker: 'Максим', ru: 'Согласен. Когда Юрий Шевчук поёт «Не стреляй!», в зале стоит тишина.', fr: 'Je suis d’accord. Quand Youri Chevtchouk chante « Ne tire pas ! », le silence règne dans la salle.' },
+            { speaker: 'Анна', ru: 'Да, это напоминание о том, как важно беречь мир и друг друга.', fr: 'Oui, c’est un rappel de combien il est important de préserver la paix et de prendre soin les uns des autres.' },
+            { speaker: 'Максим', ru: 'В такие моменты музыка действительно помогает найти общий язык.', fr: 'Dans ces moments-là, la musique aide vraiment à trouver un langage commun.' }
+        ];
+
+        let showDialogueFr = false;
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, i) => `
+                <div class="flex flex-col ${i % 2 === 0 ? 'items-start' : 'items-end'}">
+                    <div class="max-w-[88%] sm:max-w-[75%] rounded-2xl p-4 border ${i % 2 === 0 ? 'bg-charcoal-800 border-charcoal-700 rounded-tl-sm' : 'bg-amber-500/10 border-amber-500/30 rounded-tr-sm'}">
+                        <div class="text-xs font-bold mb-1 ${i % 2 === 0 ? 'text-amber-400' : 'text-amber-300'}">${line.speaker}</div>
+                        <p class="text-stone-100 text-sm sm:text-base leading-relaxed">${line.ru}</p>
+                        ${showDialogueFr ? `<p class="fade-in mt-2 pt-2 border-t border-charcoal-700/60 text-xs sm:text-sm text-stone-400 italic">${line.fr}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogueTranslation() {
+            showDialogueFr = !showDialogueFr;
+            const btn = document.getElementById('toggle-dialogue-btn');
+            btn.textContent = showDialogueFr ? 'Скрыть перевод на французский' : 'Показать перевод на французский';
+            renderDialogue();
+        }
+
+        // 4. SONG SUMMARY & EXCERPT LANGUAGE TOGGLE
+        const songContent = {
+            ru: {
+                title: 'Темы акустического блока',
+                summary: 'Акустический блок концерта ДДТ в Уфе (18 мая 2022 года) объединяет композиции «Пропавший без вести» и «Не стреляй!». Камерное звучание гитары и голоса подчёркивает антивоенный смысл песен, тему человеческой памяти, сострадания и поиска тепла друг в друге в трудные времена.',
+                excerpt: '«Не стреляй воробьёв, не стреляй голубей,\nНе стреляй просто так из рогатки своей...»',
+                attr: '— ДДТ, «Не стреляй!»',
+                note: 'Полные тексты песен можно найти через поиск Google.',
+                btn: 'Найти тексты в Google'
+            },
+            fr: {
+                title: 'Thèmes du bloc acoustique',
+                summary: 'Le bloc acoustique du concert de DDT à Oufa (18 mai 2022) réunit les chansons « Пропавший без вести » (Porté disparu) et « Не стреляй! » (Ne tire pas !). L’accompagnement intime à la guitare met en relief le message pacifiste, le devoir de mémoire, la compassion et la recherche de chaleur humaine dans les temps difficiles.',
+                excerpt: '« Ne tire pas sur les moineaux, ne tire pas sur les pigeons,\nNe tire pas juste comme ça avec ton lance-pierre... »',
+                attr: '— DDT, « Ne tire pas ! » (traduction)',
+                note: 'Vous pouvez trouver les paroles complètes sous licence via la recherche Google.',
+                btn: 'Rechercher les paroles sur Google'
+            },
+            en: {
+                title: 'Themes of the Acoustic Set',
+                summary: 'The acoustic set from DDT’s concert in Ufa (May 18, 2022) brings together the songs "Missing in Action" and "Don’t Shoot!". The intimate guitar and vocal arrangement highlights the anti-war message, memory, compassion, and seeking warmth in one another during difficult times.',
+                excerpt: '“Don’t shoot sparrows, don’t shoot pigeons,\nDon’t shoot just for fun from your slingshot...”',
+                attr: '— DDT, “Don’t Shoot!” (translation)',
+                note: 'You can find the full licensed lyrics by searching for the songs on Google.',
+                btn: 'Find lyrics on Google'
+            }
+        };
+
+        function setSongLang(lang) {
+            const c = songContent[lang];
+            document.getElementById('song-summary-title').textContent = c.title;
+            document.getElementById('song-summary-text').textContent = c.summary;
+            document.getElementById('song-excerpt').textContent = c.excerpt;
+            document.getElementById('song-attribution').textContent = c.attr;
+            document.getElementById('song-search-note').textContent = c.note;
+            document.getElementById('song-search-btn').textContent = c.btn;
+
+            ['ru', 'fr', 'en'].forEach(l => {
+                const btn = document.getElementById('lang-btn-' + l);
+                if (l === lang) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-charcoal-950';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-white';
+                }
+            });
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderExpressions();
+            renderDialogue();
+        });
+    </script>
+</body>
+</html>

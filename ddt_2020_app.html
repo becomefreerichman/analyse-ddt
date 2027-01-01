@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — 2020: Интерактивный урок русского языка</title>
+    <style>
+        :root {
+            --bg-color: #12161a;
+            --container-bg: #1c2127;
+            --text-color: #e2e8f0;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background-color: var(--container-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        h1, h2, h3 {
+            color: #fff;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 8px;
+        }
+
+        .meta-section {
+            margin-bottom: 30px;
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .video-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .video-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .video-box {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+
+        .video-box iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--border-radius);
+            border: none;
+        }
+
+        /* QCM Стили */
+        .quiz-category-title {
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 6px 16px;
+            border-radius: var(--border-radius);
+            display: inline-block;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: var(--border-radius);
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+        }
+
+        .option-item {
+            background: rgba(255,255,255,0.04);
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-item:hover:not(.disabled) {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .option-item.correct {
+            background-color: var(--success-color) !important;
+            color: #fff;
+        }
+
+        .option-item.wrong {
+            background-color: var(--error-color) !important;
+            color: #fff;
+        }
+
+        .option-item.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 12px;
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+            display: none;
+        }
+
+        /* Результаты */
+        .results-section {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--success-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            display: none;
+        }
+
+        .error-summary {
+            background: rgba(239, 68, 68, 0.04);
+            border-left: 4px solid var(--error-color);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        /* Выражения */
+        .expression-card {
+            background: rgba(255,255,255,0.02);
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        /* Таблица текста песни */
+        .lyrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .lyrics-table th, .lyrics-table td {
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+            width: 33.33%;
+        }
+
+        .lyrics-table th {
+            background-color: rgba(255,255,255,0.04);
+        }
+
+        .lyrics-ru { font-weight: bold; color: #fff; }
+        .lyrics-en { color: #cbd5e1; font-style: italic; }
+        .lyrics-fr { color: #94a3b8; }
+
+        button.action-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: bold;
+            display: block;
+            margin: 30px auto;
+            transition: transform 0.2s;
+        }
+
+        button.action-btn:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+<a href="index.html" data-back-menu style="position:fixed;top:14px;left:14px;z-index:99999;display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:#f0b429;color:#1a1205;border:1px solid rgba(0,0,0,.15);font:800 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s ease,filter .15s ease;" onmouseover="this.style.transform='translateY(-1px)';this.style.filter='brightness(1.07)'" onmouseout="this.style.transform='';this.style.filter=''" title="Вернуться в главное меню">← В главное меню</a>
+
+<div class="container">
+    <h1>ДДТ — 2020: Интерактивный разбор песни</h1>
+
+    <!-- Информация о группе и контексте -->
+    <div class="meta-section">
+        <h2>О группе ДДТ</h2>
+        <p><strong>ДДТ</strong> — легендарная советская и российская рок-группа, основанная в 1980 году. Лидер группы Юрий Шевчук на протяжении десятилетий остается «голосом совести» эпохи, создавая песни, сочетающие глубокую гражданскую лирику, философию и искреннюю любовь к человеку.</p>
+        
+        <h2>Контекст создания песни «2020»</h2>
+        <p>Песня «2020» была выпущена в самом конце знакового и тяжелого 2020 года. Это время пандемии COVID-19, жестких локдаунов, изоляции, политических потрясений и экзистенциального кризиса для миллионов людей по всему миру. Клип был снят на строящейся и заброшенной ледовой арене в Санкт-Петербурге, что подчеркивает постапокалиптическую, холодную атмосферу года. Песня подводит итоги этого сложного периода, говоря о потерях, одиночестве, но в то же время оставляя хрупкую надежду на обновление и новое рождение в будущем.</p>
+    </div>
+
+    <!-- Видеоматериалы -->
+    <h2>Видеоматериалы</h2>
+    <div class="video-container">
+        <div>
+            <h3>Оригинальное видео</h3>
+            <div class="video-box">
+                <iframe src="https://www.youtube.com/embed/37n4lmOklXE" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div>
+            <h3>Караоке версия</h3>
+            <div class="video-box">
+                <iframe src="https://www.youtube.com/embed/sOP8x26UaD4" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Тест (QCM) -->
+    <h2>Тест на понимание (20 вопросов)</h2>
+    <div id="quiz-container"></div>
+
+    <button class="action-btn" id="submit-quiz-btn" onclick="calculateScore()">Завершить тест и показать результаты</button>
+
+    <!-- Секция результатов -->
+    <div id="results-block" class="results-section">
+        <h2>Ваш результат: <span id="score-display">0</span> из 20</h2>
+        <div id="errors-log"></div>
+    </div>
+
+    <!-- Разбор выражений -->
+    <h2>10 полезных выражений из песни</h2>
+    <div id="expressions-container"></div>
+
+    <!-- Текст и перевод песни -->
+    <h2>Параллельный перевод текста песни</h2>
+    <table class="lyrics-table">
+        <thead>
+            <tr>
+                <th>Русский текст (Оригинал)</th>
+                <th>English Translation</th>
+                <th>Traduction Française</th>
+            </tr>
+        </thead>
+        <tbody id="lyrics-tbody"></tbody>
+    </table>
+</div>
+
+<script>
+    // Данные вопросов QCM
+    const quizData = [
+        // Понимание (Compréhension)
+        {
+            category: "Понимание текста",
+            q: "Какое историческое событие и атмосфера легли в основу метафор песни?",
+            options: ["Новогодний праздник в кругу семьи", "Пандемия, изоляция и тревога 2020 года", "Путешествие по далеким странам", "Космическая экспедиция"],
+            correct: 1,
+            expl: "Песня полностью отражает дух 2020 года: маски, социальная дистанция, закрытые границы и страх перед будущим."
+        },
+        {
+            category: "Понимание текста",
+            q: "Что имеет в виду автор под образом «мир изменился, он стал другим»?",
+            options: ["Построили новые города", "Привычный образ жизни и человеческие связи разрушились или трансформировались", "Климат на планете резко потеплел", "Люди перестали слушать рок-музыку"],
+            correct: 1,
+            expl: "Пандемия и события года навсегда изменили социальные привычки людей и восприятие реальности."
+        },
+        {
+            category: "Понимание текста",
+            q: "Какое чувство преобладает в куплетах песни при описании опустевшего пространства?",
+            options: ["Радость от тишины", "Одиночество, меланхолия и легкая тревога", "Абсолютное равнодушие", "Юмор и сатира"],
+            correct: 1,
+            expl: "Текст наполнен образами пустоты, уходящего времени и экзистенциального одиночества человека в меняющемся мире."
+        },
+        {
+            category: "Понимание текста",
+            q: "Какую роль играет образ «будущего» или «нового года» в финале произведения?",
+            options: ["Символ неизбежной катастрофы", "Символ надежды, очищения и нового начала, несмотря на боль", "Просто календарная дата без смысла", "Возвращение в прошлое"],
+            correct: 1,
+            expl: "Юрий Шевчук традиционно оставляет в финале место для надежды — жизнь продолжается, и после зимы всегда приходит весна."
+        },
+        {
+            category: "Понимание текста",
+            q: "Где разворачивается действие визуального ряда клипа, дополняющего смысл песни?",
+            options: ["На пляже у океана", "В густом лесу", "На огромной, холодной, строящейся бетонной арене", "В старинном замке"],
+            correct: 2,
+            expl: "Клип снят в строящемся спортивном комплексе, огромные пустые бетонные конструкции которого идеально передают масштабы изоляции."
+        },
+        // Лексика (Vocabulaire)
+        {
+            category: "Лексика",
+            q: "Что означает слово «завещание» в контексте уходящего года?",
+            options: ["План на летний отпуск", "Документ с распоряжением о имуществе на случай смерти (метафора итогов жизни/года)", "Подарок другу", "Утренний прогноз погоды"],
+            correct: 1,
+            expl: "Год оставляет свое «завещание» — уроки и выводы, которые человечество должно сделать после пережитого."
+        },
+        {
+            category: "Лексика",
+            q: "Каково значение поэтического слова «небытиё»?",
+            options: ["Активная жизнь", "Отсутствие бытия, несуществование, пустота", "Новое научное открытие", "Прошлое воскресенье"],
+            correct: 1,
+            expl: "Небытие (небытиё) — философское понятие, означающее полное отсутствие существования."
+        },
+        {
+            category: "Лексика",
+            q: "Что значит выражение «сгореть дотла»?",
+            options: ["Слегка обгореть", "Уничтожиться полностью, до самого основания, до пепла", "Начать ярко светить", "Согреться в холодную погоду"],
+            correct: 1,
+            expl: "Тла — это старое слово, означающее основание, пол. Сгореть дотла — разрушиться полностью."
+        },
+        {
+            category: "Лексика",
+            q: "Выберите точный синоним к слову «тревога»:",
+            options: ["Беспокойство, волнение, страх", "Радость, веселье", "Сонливость, усталость", "Уверенность, покой"],
+            correct: 0,
+            expl: "Тревога — это эмоциональное состояние острого внутреннего беспокойства."
+        },
+        {
+            category: "Лексика",
+            q: "Что означает слово «рубеж» в контексте смены лет?",
+            options: ["Глубокая яма", "Граница, предел, переходной момент", "Старая одежда", "Музыкальный инструмент"],
+            correct: 1,
+            expl: "Рубеж — это граница (например, между прошлым и будущим, между 2020 и 2021 годами)."
+        },
+        // Произношение (Prononciation)
+        {
+            category: "Произношение",
+            q: "Как правильно произносится согласный звук на конце слова «ГОД»?",
+            options: ["Чётко как [д]", "Оглушается в звук [т]", "Становится мягким [д']", "Вовсе не произносится"],
+            correct: 1,
+            expl: "В русском языке звонкие согласные на конце слов перед паузой абсолютно всегда оглушаются: год -> [гот]."
+        },
+        {
+            category: "Произношение",
+            q: "Какая гласная буква редуцируется в первом слоге слова «МЕНЯЕТСЯ»?",
+            options: ["Буква Е (произносится близко к [и])", "Буква Я", "Буква Е произносится как [э]", "Буква А"],
+            correct: 0,
+            expl: "В безударном положении после мягких согласных буква 'Е' редуцируется и произносится как [и/э]: [м'иие]няется."
+        },
+        {
+            category: "Произношение",
+            q: "Где правильно поставить ударение в слове «ЗАВЕЩАНИЕ»?",
+            options: ["завЕщание", "завещАние", "завещанИе", "зАвещание"],
+            correct: 1,
+            expl: "Правильное ударение падает на третий слог: завещАние."
+        },
+        {
+            category: "Произношение",
+            q: "Как произносится буквосочетание '-ТСЯ' в глаголе «МЕНЯЕТСЯ»?",
+            options: ["Как длинный твердый звук [цца]", "Как [ться] с мягким знаком", "Как [т] и [с] раздельно", "Как [ша]"],
+            correct: 0,
+            expl: "Глагольные окончания -тся и -ться в русском языке произносятся как твердый долгое [цца]: [м'иен'аицца]."
+        },
+        {
+            category: "Произношение",
+            q: "Сколько слогов в слове «ОДИНОЧЕСТВО»?",
+            options: ["4 слога", "5 слогов", "6 слогов", "3 слога"],
+            correct: 1,
+            expl: "О-ди-но-че-ство. В слове 5 гласных букв (о, и, о, е, о), следовательно, пять слогов."
+        },
+        // Грамматика (Grammaire)
+        {
+            category: "Грамматика",
+            q: "В каком падеже стоит местоимение во фразе «Что останется НАМ»?",
+            options: ["Родительный падеж", "Дательный падеж", "Творительный падеж", "Предложный падеж"],
+            correct: 1,
+            expl: "Останется (кому? чему?) — нам. Это дательный падеж множественного числа от местоимения «мы»."
+        },
+        {
+            category: "Грамматика",
+            q: "Какое грамматическое время используется в глаголе «УХОДИТ» (уходит год)?",
+            options: ["Прошедшее время", "Настоящее время", "Будущее время", "Сослагательное наклонение"],
+            correct: 1,
+            expl: "Глагол «уходит» отвечает на вопрос «что делает в данный момент?», это настоящее время."
+        },
+        {
+            category: "Грамматика",
+            q: "Определите вид глагола во фразе «СГОРЕТЬ дотла»:",
+            options: ["Несовершенный вид (что делать?)", "Совершенный вид (что сделать?)", "Это не глагол, а причастие", "Глагол не имеет вида"],
+            correct: 1,
+            expl: "Глагол «сгореть» отвечает на вопрос «что сделать?», обозначает завершенное действие с результатом, это совершенный вид."
+        },
+        {
+            category: "Грамматика",
+            q: "Какую синтаксическую роль играет слово «ДВАТЫСЯЧИДВАДЦАТЫЙ» в контексте названия?",
+            options: ["Порядковое числительное в роли определения/наименования времени", "Количественное числительное", "Наречие образа действия", "Предлог"],
+            correct: 0,
+            expl: "Это порядковое числительное (отвечает на вопрос «какой по счету?»), указывает на конкретный год."
+        },
+        {
+            category: "Грамматика",
+            q: "В каком числе и роде стоит существительное во фразе «В пустых ГОРОДАХ»?",
+            options: ["Единственное число, мужской род", "Множественное число, предложный падеж", "Множественное число, творительный падеж", "Единственное число, женский род"],
+            correct: 1,
+            expl: "В (ком? чём?) городах. Это множественное число, предложный падеж (начальная форма — город)."
+        }
+    ];
+
+    // 10 Выражений
+    const expressionsData = [
+        { exp: "Уходит год", syn: "Время близится к концу года, наступает новый период", ctx: "Уходит год, и пора подводить итоги нашей работы." },
+        { exp: "Что останется нам?", syn: "Каковы последствия?, что мы получим в итоге?", ctx: "Если мы закроем этот проект сейчас, что останется нам?" },
+        { exp: "Мир изменился", syn: "Реальность стала совершенно другой, всё перевернулось", ctx: "С появлением интернета мир изменился навсегда." },
+        { exp: "Сгореть дотла", syn: "Полностью исчезнуть, разрушиться, эмоционально истощиться", ctx: "После этих тяжелых экзаменов я чувствую, что сгорел дотла." },
+        { exp: "Пустые города", syn: "Безлюдные улицы, города во время карантина или кризиса", ctx: "Во время локдауна мы смотрели на пустые города из окон квартир." },
+        { exp: "Новый рубеж", syn: "Важный этап перехода, новая граница в жизни", ctx: "Переезд в другую страну — это наш новый рубеж." },
+        { exp: "Оставить след", syn: "Повлиять на что-то, запомниться своими действиями", ctx: "Каждый великий учитель мечтает оставить след в душах учеников." },
+        { exp: "Шаг в темноту", syn: "Действие в условиях полной неопределенности, риск", ctx: "Открытие бизнеса без опыта — это настоящий шаг в темноту." },
+        { exp: "Холодная зима", syn: "Тяжелый, суровый период в жизни или природе", ctx: "Нам нужно пережить эту холодную зиму, скоро всё наладится." },
+        { exp: "Свет впереди", syn: "Надежда на лучшее, скорое разрешение проблем", ctx: "Несмотря на кризис, мы уже видим небольшой свет впереди." }
+    ];
+
+    // Текст песни и переводы
+    const lyricsData = [
+        { ru: "Этот год уходит в небытие,", en: "This year goes into nonexistence,", fr: "Cette année s'en va dans le néant," },
+        { ru: "Оставляя нам свои маски и страхи.", en: "Leaving us its masks and fears.", fr: "Nous laissant ses masques et ses peurs." },
+        { ru: "Что останется нам на этой земле,", en: "What will be left for us on this earth,", fr: "Que нам restera-t-il sur cette terre," },
+        { ru: "После того, как всё сгорит на костре?", en: "After everything burns at the stake?", fr: "Après que tout aura brûlé sur le bûcher ?" },
+        { ru: "Две тысячи двадцатый, ты был как сон,", en: "Two thousand twenty, you were like a dream,", fr: "Deux mille vingt, tu étais comme un songe," },
+        { ru: "Жестокий, холодный, пустой перрон.", en: "Cruel, cold, an empty platform.", fr: "Cruel, froid, un quai de gare désert." },
+        { ru: "Мир изменился, он стал другим,", en: "The world has changed, it became different,", fr: "Le monde a changé, il est devenu autre," },
+        { ru: "Мы провожаем его, превращая в дым.", en: "We see it off, turning it into smoke.", fr: "Nous его raccompagnons, le transformant en fumée." },
+        { ru: "В пустых городах лишь ветер поет,", en: "In empty cities only the wind sings,", fr: "Dans les villes vides, seul le vent chante," },
+        { ru: "Но время идет, время движется вперед.", en: "But time goes on, time moves forward.", fr: "Mais le temps passe, le temps va de l'avant." },
+        { ru: "Мы сделаем шаг через этот рубеж,", en: "We will take a step across this border,", fr: "Nous ferons un pas de l'autre côté de ce seuil," },
+        { ru: "Полные новых, хрупких надежд.", en: "Full of new, fragile hopes.", fr: "Pleins d'espoirs nouveaux et fragiles." },
+        { ru: "Прощай, этот год, мы уходим в рассвет,", en: "Goodbye, this year, we go into the dawn,", fr: "Adieu, cette année, nous partons vers l'aube," },
+        { ru: "Туда, где рождается новый свет.", en: "To where a new light is born.", fr: "Là où naît une nouvelle lumière." }
+    ];
+
+    // Инициализация приложения
+    window.onload = function() {
+        renderQuiz();
+        renderExpressions();
+        renderLyrics();
+    };
+
+    // Генерация QCM
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        let currentCategory = "";
+
+        quizData.forEach((q, index) => {
+            if (currentCategory !== q.category) {
+                currentCategory = q.category;
+                const catTitle = document.createElement('div');
+                catTitle.className = 'quiz-category-title';
+                catTitle.innerText = currentCategory;
+                container.appendChild(catTitle);
+            }
+
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `question-${index}`;
+
+            const questionText = document.createElement('p');
+            questionText.innerHTML = `<strong>Вопрос ${index + 1}:</strong> ${q.q}`;
+            card.appendChild(questionText);
+
+            const optionsList = document.createElement('ul');
+            optionsList.className = 'options-list';
+
+            q.options.forEach((opt, optIndex) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                li.innerText = opt;
+                li.onclick = () => selectOption(index, optIndex);
+                optionsList.appendChild(li);
+            });
+
+            card.appendChild(optionsList);
+
+            const expl = document.createElement('div');
+            expl.className = 'explanation';
+            expl.id = `expl-${index}`;
+            expl.innerHTML = `<strong>Объяснение:</strong> ${q.expl}`;
+            card.appendChild(expl);
+
+            container.appendChild(card);
+        });
+    }
+
+    // Обработка клика по варианту ответа
+    let userAnswers = {};
+
+    function selectOption(qIndex, optIndex) {
+        if (userAnswers.hasOwnProperty(qIndex)) return; // Уже отвечено
+
+        userAnswers[qIndex] = optIndex;
+        const card = document.getElementById(`question-${qIndex}`);
+        const items = card.getElementsByClassName('option-item');
+        const correctOpt = quizData[qIndex].correct;
+
+        // Отключаем остальные варианты и подсвечиваем правильный/неправильный
+        for (let i = 0; i < items.length; i++) {
+            items[i].classList.add('disabled');
+            if (i === correctOpt) {
+                items[i].classList.add('correct');
+            }
+            if (i === optIndex && optIndex !== correctOpt) {
+                items[i].classList.add('wrong');
+            }
+        }
+
+        // Показываем объяснение
+        document.getElementById(`expl-${qIndex}`).style.display = 'block';
+    }
+
+    // Подсчет результатов и вывод ошибок
+    function calculateScore() {
+        let score = 0;
+        const log = document.getElementById('errors-log');
+        log.innerHTML = "<h3>Рекапитуляция ошибок и исправления:</h3>";
+        let hasErrors = false;
+
+        quizData.forEach((q, index) => {
+            const userAns = userAnswers[index];
+            if (userAns === q.correct) {
+                score++;
+            } else {
+                hasErrors = true;
+                const errorItem = document.createElement('div');
+                errorItem.className = 'error-summary';
+                
+                const userChoiceText = userAns !== undefined ? q.options[userAns] : "Нет ответа";
+                
+                errorItem.innerHTML = `
+                    <p><strong>Вопрос ${index + 1} (${q.category}):</strong> ${q.q}</p>
+                    <p style="color:var(--error-color)">❌ Ваш ответ: ${userChoiceText}</p>
+                    <p style="color:var(--success-color)">==> Правильный ответ: ${q.options[q.correct]}</p>
+                    <p><em>Исправление / Комментарий:</em> ${q.expl}</p>
+                `;
+                log.appendChild(errorItem);
+            }
+        });
+
+        if (!hasErrors) {
+            log.innerHTML += "<p style='color:var(--success-color)'>Поздравляем! Вы ответили правильно на все вопросы!</p>";
+        }
+
+        document.getElementById('score-display').innerText = score;
+        document.getElementById('results-block').style.display = 'block';
+        
+        // Скролл к результатам
+        document.getElementById('results-block').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Генерация выражений
+    function renderExpressions() {
+        const container = document.getElementById('expressions-container');
+        expressionsData.forEach((item, i) => {
+            const card = document.createElement('div');
+            card.className = 'expression-card';
+            card.innerHTML = `
+                <p><strong>${i+1}. Выражение:</strong> <span style="color:var(--accent-color); font-size:1.1em;">«${item.exp}»</span></p>
+                <p><strong>Синоним:</strong> ${item.syn}</p>
+                <p><strong>Пример в жизни:</strong> <em>${item.ctx}</em></p>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Генерация таблицы текстов
+    function renderLyrics() {
+        const tbody = document.getElementById('lyrics-tbody');
+        lyricsData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="lyrics-ru">${row.ru}</td>
+                <td class="lyrics-en">${row.en}</td>
+                <td class="lyrics-fr">${row.fr}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+</script>
+
+</body>
+</html>

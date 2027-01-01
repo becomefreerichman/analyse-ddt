@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юрий Шевчук — «Новая жизнь» (2007) | Интерактивный урок</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#141210',
+                            900: '#1e1b18',
+                            800: '#27231f',
+                            700: '#35302a',
+                        },
+                        amber: {
+                            400: '#d99b52',
+                            500: '#c9883b',
+                            600: '#a96e2a',
+                        },
+                        cream: '#f0eae1'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #141210;
+            color: #f0eae1;
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1b18;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #35302a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d99b52;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .acoustic-glow {
+            box-shadow: 0 0 42px rgba(217, 155, 82, 0.08);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-400/30 selection:text-cream min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-700/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-400 hover:brightness-110 text-charcoal-950 text-xs font-bold tracking-wide transition shadow-lg shadow-amber-400/10" title="Вернуться в главное меню">← В меню</a>
+                <div class="w-9 h-9 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 font-serif font-bold text-lg">
+                    Ю
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-semibold tracking-wide text-cream leading-tight">Юрий Шевчук — «Новая жизнь»</h1>
+                    <p class="text-[11px] text-amber-400/90">Интерактивный урок • Альбом «Прекрасная любовь» (2007)</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center space-x-1 text-sm">
+                <a href="#video" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Видео</a>
+                <a href="#quiz" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Тест (20)</a>
+                <a href="#expressions" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Выражения (12)</a>
+                <a href="#dialogue" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Диалог</a>
+                <a href="#lyrics" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-charcoal-900 transition">Текст песни</a>
+            </nav>
+            <div class="flex items-center space-x-2 bg-charcoal-900 border border-charcoal-700 px-3 py-1.5 rounded-full text-xs sm:text-sm">
+                <span class="text-stone-400">Счёт:</span>
+                <span id="header-score" class="font-bold text-amber-400">0 / 20</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+        <!-- 1. Hero & YouTube Embed -->
+        <section id="video" class="space-y-6">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-medium tracking-wider uppercase">
+                    Альбом «Прекрасная любовь» • 2007
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-cream tracking-tight">
+                    Юрий Шевчук — «Новая жизнь»
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base">
+                    Интерактивный урок русского языка • Альбом «Прекрасная любовь»
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-charcoal-900 p-2 sm:p-3 rounded-2xl border border-charcoal-700/80 acoustic-glow">
+                <div class="relative w-full overflow-hidden rounded-xl" style="padding-top: 56.25%;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/r4GNBq3fPis" 
+                        title="Юрий Шевчук - Новая жизнь (Аудио)" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-stone-400">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        Юрий Шевчук — Новая жизнь (Аудио)
+                    </span>
+                    <a href="https://youtu.be/r4GNBq3fPis" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">
+                        Открыть на YouTube ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive MCQ Quiz (20 questions) -->
+        <section id="quiz" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-cream">Интерактивный тест (20 вопросов)</h2>
+                    <p class="text-stone-400 text-sm mt-1">Выберите один правильный ответ. Пояснения к решениям даются на французском языке.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="bg-charcoal-900 border border-charcoal-700 rounded-xl px-4 py-2 text-sm">
+                        <span class="text-stone-400">Счёт: </span>
+                        <span id="quiz-score" class="font-bold text-amber-400">0 / 20</span>
+                        <span id="quiz-progress" class="text-stone-500 ml-2">(отвечено: 0)</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 border border-charcoal-700 text-cream text-sm font-medium transition active:scale-95">
+                        Начать заново
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2" id="quiz-tabs">
+                <button onclick="switchCategory('comprehension')" id="tab-comprehension" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-400 text-charcoal-950">
+                    1. Понимание (5)
+                </button>
+                <button onclick="switchCategory('vocabulary')" id="tab-vocabulary" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-900 text-stone-300 hover:bg-charcoal-800 border border-charcoal-700">
+                    2. Лексика (5)
+                </button>
+                <button onclick="switchCategory('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-900 text-stone-300 hover:bg-charcoal-800 border border-charcoal-700">
+                    3. Грамматика (5)
+                </button>
+                <button onclick="switchCategory('pronunciation')" id="tab-pronunciation" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-900 text-stone-300 hover:bg-charcoal-800 border border-charcoal-700">
+                    4. Фонетика / Произношение (5)
+                </button>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-5"></div>
+        </section>
+
+        <!-- 3. 12 Everyday Russian Expressions -->
+        <section id="expressions" class="space-y-6">
+            <div class="border-b border-charcoal-700/80 pb-4">
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-cream">12 повседневных выражений</h2>
+                <p class="text-stone-400 text-sm mt-1">Живые русские выражения, вдохновлённые образами песни и повседневной речью.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="expressions-grid"></div>
+        </section>
+
+        <!-- 4. Original Dialogue -->
+        <section id="dialogue" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-cream">Диалог по мотивам песни</h2>
+                    <p class="text-stone-400 text-sm mt-1">Встреча двух старых друзей — Андрея и Сергея — в чайной возле вокзала.</p>
+                </div>
+                <button id="toggle-dialogue-btn" onclick="toggleDialogueTranslation()" class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-400 text-sm font-medium transition active:scale-95">
+                    Показать / скрыть перевод на французский
+                </button>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-8 space-y-5" id="dialogue-container"></div>
+        </section>
+
+        <!-- 5. Complete Song Lyrics with Translation Switcher -->
+        <section id="lyrics" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal-700/80 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-cream">Полный текст песни</h2>
+                    <p class="text-stone-400 text-sm mt-1">Переключайтесь между оригиналом на русском языке и переводами.</p>
+                </div>
+                <div class="inline-flex bg-charcoal-900 p-1 rounded-xl border border-charcoal-700">
+                    <button onclick="setLyricsLang('ru')" id="lyrics-btn-ru" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-400 text-charcoal-950">Русский</button>
+                    <button onclick="setLyricsLang('fr')" id="lyrics-btn-fr" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-cream">Français</button>
+                    <button onclick="setLyricsLang('en')" id="lyrics-btn-en" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-cream">English</button>
+                </div>
+            </div>
+
+            <div class="bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-6 sm:p-10 acoustic-glow">
+                <div class="max-w-2xl mx-auto space-y-6" id="lyrics-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal-800 bg-charcoal-950 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-stone-500 space-y-2">
+            <p>Интерактивная учебная страница по песне «Юрий Шевчук — Новая жизнь» (альбом «Прекрасная любовь», 2007).</p>
+            <p>Все элементы интерфейса выполнены на русском языке; пояснения к тесту и переводы — на французском и английском.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. QUIZ DATA (20 questions: 5 per category, varied correct indices 0-3)
+        const quizData = {
+            comprehension: [
+                {
+                    id: 'c1',
+                    q: 'Когда и при каких обстоятельствах герой начинает свою «новую жизнь»?',
+                    options: [
+                        'Ранним утром на берегу моря',
+                        'Вышел из комы ночью',
+                        'После долгого перелёта в поезде',
+                        'Зимой во время сильного снегопада'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La chanson commence par l’image forte « Вышел из комы ночью » (Je suis sorti du coma la nuit), symbole d’une renaissance.'
+                },
+                {
+                    id: 'c2',
+                    q: 'С чем поэт сравнивает новую жизнь в припеве?',
+                    options: [
+                        'С тихим зимним вечером у печки',
+                        'С громом и молнией в поле',
+                        'С весенним ручьём («разбежалась весенним ручьём»)',
+                        'С большой дорогой без конца'
+                    ],
+                    correct: 2, // C
+                    explanation: 'L’auteur utilise la métaphore du ruisseau de printemps : « разбежалась весенним ручьём » (elle s’est élancée comme un ruisseau printanier).'
+                },
+                {
+                    id: 'c3',
+                    q: 'Что герой предлагает сделать вместе в песне?',
+                    options: [
+                        'Посидеть и помолчать ни о чём («посидим, помолчим ни о чём»)',
+                        'Уехать далеко в другой город',
+                        'Пойти на шумный концерт в центре',
+                        'Спорить о прошлом до утра'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Посидим, помолчим ни о чём » exprime le besoin de calme, de proximité et de silence partagé.'
+                },
+                {
+                    id: 'c4',
+                    q: 'Какая важная мысль о новой жизни звучит в тексте?',
+                    options: [
+                        'Она всегда приходит легко и без усилий',
+                        'Её можно купить за большие деньги',
+                        'Она длится всего один день',
+                        'Она никогда не даётся даром'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Le refrain rappelle que « Новая жизнь никогда не даётся даром » (Une nouvelle vie ne s’offre jamais gratuitement / sans effort).'
+                },
+                {
+                    id: 'c5',
+                    q: 'Какой традиционный русский образ очищения и обновления использует автор?',
+                    options: [
+                        'Купание в тёплом море',
+                        'Баня — «парюсь в бане», с мокрым веником и лёгким паром',
+                        'Прогулка по большому торговому центру',
+                        'Поход в горный лагерь'
+                    ],
+                    correct: 1, // B
+                    explanation: 'La banya russe (« парюсь в бане », « с мокрым веником да лёгким паром ») symbolise la purification du corps et de l’esprit.'
+                }
+            ],
+            vocabulary: [
+                {
+                    id: 'v1',
+                    q: 'Что означает наречие «даром» в строке «не даётся даром»?',
+                    options: [
+                        'Очень медленно',
+                        'С большим шумом',
+                        'Бесплатно, за так, без усилий',
+                        'В тайне от всех'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Даром » signifie « gratuitement », « pour rien », « sans payer le prix / sans effort ».'
+                },
+                {
+                    id: 'v2',
+                    q: 'Как точнее всего объяснить слово «ливень»?',
+                    options: [
+                        'Очень сильный проливной дождь',
+                        'Лёгкий утренний туман',
+                        'Тёплый летний ветерок',
+                        'Мелкий снег весной'
+                    ],
+                    correct: 0, // A
+                    explanation: 'Un « ливень » est une averse torrentielle, une pluie très forte.'
+                },
+                {
+                    id: 'v3',
+                    q: 'Что такое «веник» в контексте русской бани?',
+                    options: [
+                        'Деревянная скамейка у стены',
+                        'Горячий камень в печи',
+                        'Керамический стакан для чая',
+                        'Связка берёзовых или дубовых веток для парения'
+                    ],
+                    correct: 3, // D
+                    explanation: 'Dans la banya, le « веник » est un bouquet de branches (souvent de bouleau ou de chêne) utilisé pour se fouetter légèrement dans la vapeur.'
+                },
+                {
+                    id: 'v4',
+                    q: 'Какое значение имеет слово «завалинка»?',
+                    options: [
+                        'Большой мост через реку',
+                        'Невысокая земляная насыпь вдоль стен избы (место для сидения)',
+                        'Осенняя тропинка в лесу',
+                        'Старая деревянная лодка'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Une « завалинка » est un petit talus ou rebord en terre/bois le long du mur extérieur d’une izba où l’on s’assoit pour discuter.'
+                },
+                {
+                    id: 'v5',
+                    q: 'Кого обычно называют словом «родный / родной» в разговорной речи?',
+                    options: [
+                        'Только начальника на работе',
+                        'Незнакомца из далёкой страны',
+                        'Близкого человека (или тепло обращаются к незнакомцу)',
+                        'Только соседа по квартире'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Родной » (ou la forme poétique/populaire « родный ») s’emploie comme terme affectueux envers un proche ou un interlocuteur.'
+                }
+            ],
+            grammar: [
+                {
+                    id: 'g1',
+                    q: 'В каком падеже стоит словосочетание «весенним ручьём»?',
+                    options: [
+                        'Творительный падеж (Instrumental)',
+                        'Родительный падеж (Génitif)',
+                        'Винительный падеж (Accusatif)',
+                        'Предложный падеж (Prépositionnel)'
+                    ],
+                    correct: 0, // A
+                    explanation: '« Весенним ручьём » est au cas instrumental (творительный падеж), fréquemment utilisé après des verbes de transformation ou de comparaison (« как »).'
+                },
+                {
+                    id: 'g2',
+                    q: 'Определите форму глагола «разбежалась»:',
+                    options: [
+                        'Настоящее время, множественное число',
+                        'Будущее время, 1-е лицо',
+                        'Повелительное наклонение',
+                        'Прошедшее время, возвратный глагол, женский род'
+                    ],
+                    correct: 3, // D
+                    explanation: '« Разбежалась » est au passé féminin singulier (suffixe -л-, désinence -а) et c’est un verbe pronominal/réfléchi grâce au postfixe -ся / -сь.'
+                },
+                {
+                    id: 'g3',
+                    q: 'Какую роль играют формы «посидим, помолчим»?',
+                    options: [
+                        'Описание действия в прошлом',
+                        'Побуждение к совместному действию (императив 1-го лица мн. ч.)',
+                        'Отрицание факта в будущем',
+                        'Причастие настоящего времени'
+                    ],
+                    correct: 1, // B
+                    explanation: 'Bien que de forme future (perfectif), « посидим, помолчим » servent ici d’impératif inclusif : « asseyons-nous, restons un peu en silence ».'
+                },
+                {
+                    id: 'g4',
+                    q: 'В каком падеже стоит сочетание «воды холодной»?',
+                    options: [
+                        'Именительный падеж',
+                        'Дательный падеж',
+                        'Родительный падеж (Genitive)',
+                        'Творительный падеж'
+                    ],
+                    correct: 2, // C
+                    explanation: '« Воды холодной » est au génitif (родительный падеж), qui indique ici une quantité partitive (de l’eau froide).'
+                },
+                {
+                    id: 'g5',
+                    q: 'Какое правило иллюстрирует строка «никогда не даётся»?',
+                    options: [
+                        'Двойное отрицание в русском языке (никогда + не)',
+                        'Использование только одного отрицания',
+                        'Употребление прошедшего времени с наречием',
+                        'Инверсия подлежащего в вопросе'
+                    ],
+                    correct: 0, // A
+                    explanation: 'En russe, la double négation est obligatoire : le pronom/adverbe négatif « никогда » (jamais) s’accompagne toujours de la particule « не » devant le verbe.'
+                }
+            ],
+            pronunciation: [
+                {
+                    id: 'p1',
+                    q: 'На какой слог падает ударение в слове «новая»?',
+                    options: [
+                        'новАя',
+                        'новАЯ',
+                        'нОвая',
+                        'новая́'
+                    ],
+                    correct: 2, // C
+                    explanation: 'L’accent tonique tombe sur la première syllabe : нОвая [ˈnovəjə]. Les voyelles « а » et « я » non accentuées sont réduites.'
+                },
+                {
+                    id: 'p2',
+                    q: 'Выберите правильное ударение в слове «никогда»:',
+                    options: [
+                        'нИкогда',
+                        'никогдА',
+                        'никОгда',
+                        'нико́гда'
+                    ],
+                    correct: 1, // B
+                    explanation: 'L’accent tonique est sur la dernière syllabe : никогдА [nʲɪkɐɡˈda]. Le « о » prétonique se prononce comme un « а » bref (akanje).'
+                },
+                {
+                    id: 'p3',
+                    q: 'Где находится ударение в слове «весенним»?',
+                    options: [
+                        'вЕсенним',
+                        'весеннИм',
+                        'весенни́м',
+                        'весЕнним'
+                    ],
+                    correct: 3, // D
+                    explanation: 'L’accent tombe sur la deuxième syllabe : весЕнним [vʲɪˈsʲenʲːɪm]. Les consonnes « в » et « с » devant « е » sont mouillées (palatalisées).'
+                },
+                {
+                    id: 'p4',
+                    q: 'Как правильно произносится ударение в слове «холодной»?',
+                    options: [
+                        'холОдной',
+                        'хОлодной',
+                        'холоднОй',
+                        'хо́лодно́й'
+                    ],
+                    correct: 0, // A
+                    explanation: 'L’accent tonique tombe sur le deuxième « о » : холОдной [xɐˈɫodnəj]. Le premier « о » est réduit et sonne proche de [ɐ].'
+                },
+                {
+                    id: 'p5',
+                    q: 'Укажите правильное ударение в глаголе «помолчим»:',
+                    options: [
+                        'пОмолчим',
+                        'помОлчим',
+                        'помолчИм',
+                        'помо́лчи́м'
+                    ],
+                    correct: 2, // C
+                    explanation: 'Dans « помолчИм » [pəmɐɫˈtɕim], l’accent tombe sur la dernière syllabe « -им ». La consonne « ч » est toujours mouillée en russe.'
+                }
+            ]
+        };
+
+        let currentCategory = 'comprehension';
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const questions = quizData[currentCategory];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            questions.forEach((item, idx) => {
+                const answered = userAnswers[item.id] !== undefined;
+                const selectedIdx = userAnswers[item.id];
+
+                const card = document.createElement('div');
+                card.className = 'fade-in bg-charcoal-900 border border-charcoal-700/80 rounded-2xl p-5 sm:p-6 space-y-4';
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
+                item.options.forEach((opt, optIdx) => {
+                    let btnClass = 'text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ';
+                    if (!answered) {
+                        btnClass += 'bg-charcoal-800/80 border-charcoal-700 hover:border-amber-400/60 hover:bg-charcoal-800 text-cream cursor-pointer';
+                    } else {
+                        btnClass += 'cursor-default ';
+                        if (optIdx === item.correct) {
+                            btnClass += 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-medium';
+                        } else if (optIdx === selectedIdx && optIdx !== item.correct) {
+                            btnClass += 'bg-red-950/60 border-red-500 text-red-200';
+                        } else {
+                            btnClass += 'bg-charcoal-900/50 border-charcoal-800 text-stone-500';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button onclick="selectAnswer('${item.id}', ${optIdx})" ${answered ? 'disabled' : ''} class="${btnClass}">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-charcoal-950/60 border border-current/20 flex items-center justify-center text-xs font-bold">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="leading-snug">${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let explanationHtml = '';
+                if (answered) {
+                    const isCorrect = selectedIdx === item.correct;
+                    explanationHtml = `
+                        <div class="fade-in mt-3 p-4 rounded-xl border text-sm ${isCorrect ? 'bg-emerald-950/30 border-emerald-800/60 text-emerald-200' : 'bg-amber-950/30 border-amber-800/60 text-cream'}">
+                            <span class="font-semibold">${isCorrect ? '✓ Верно! ' : '✗ Неверно. '}</span>
+                            <span class="text-stone-300">${item.explanation}</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-400 flex items-center justify-center text-xs font-bold">
+                            ${idx + 1}
+                        </span>
+                        <h3 class="text-base sm:text-lg font-medium text-cream leading-snug pt-0.5">${item.q}</h3>
+                    </div>
+                    ${optionsHtml}
+                    ${explanationHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-charcoal-900 text-stone-300 hover:bg-charcoal-800 border border-charcoal-700';
+            });
+            document.getElementById('tab-' + cat).className = 'tab-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-amber-400 text-charcoal-950';
+            renderQuiz();
+        }
+
+        function selectAnswer(questionId, optIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optIdx;
+            updateScore();
+            renderQuiz();
+        }
+
+        function updateScore() {
+            let correctCount = 0;
+            const answeredCount = Object.keys(userAnswers).length;
+            Object.values(quizData).flat().forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+            document.getElementById('quiz-score').textContent = `${correctCount} / 20`;
+            document.getElementById('header-score').textContent = `${correctCount} / 20`;
+            document.getElementById('quiz-progress').textContent = `(отвечено: ${answeredCount})`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            updateScore();
+            renderQuiz();
+        }
+
+        // 2. 12 EVERYDAY EXPRESSIONS
+        const expressions = [
+            { ru: 'С лёгким паром!', ex: 'Ты уже из бани? С лёгким паром!', fr: 'Bon bain de vapeur ! / Que la vapeur te soit légère ! (formule traditionnelle après la banya).' },
+            { ru: 'Начать с чистого листа', ex: 'После переезда он решил начать с чистого листа.', fr: 'Repartir à zéro / faire table rase du passé.' },
+            { ru: 'Даром не пройдёт', ex: 'Эта доброта тебе точно даром не пройдёт.', fr: 'Cela ne restera pas sans suite / cela ne passera pas inaperçu.' },
+            { ru: 'Помолчим о своём', ex: 'Устали говорить — давай просто помолчим о своём.', fr: 'Restons en silence, chacun dans ses pensées.' },
+            { ru: 'Выйти из себя', ex: 'Из-за пробок он чуть не вышел из себя.', fr: 'Sortir de ses gonds / perdre son calme.' },
+            { ru: 'Ни о чём', ex: 'Мы проговорили до ночи буквально ни о чём.', fr: 'De rien / sans sujet précis (de tout et de rien).' },
+            { ru: 'Белая ворона', ex: 'В новой школе он чувствовал себя белой вороной.', fr: 'Un mouton noir / un vilain petit канard (quelqu’un de différent).' },
+            { ru: 'Как снег на голову', ex: 'Его приезд был для всех как снег на голову.', fr: 'Tomber comme un cheveu sur la soupe / arriver de façon totalement inattendue.' },
+            { ru: 'На свежую голову', ex: 'Давай обсудим это завтра на свежую голову.', fr: 'À tête reposée / avec les idées claires.' },
+            { ru: 'Дождь как из ведра', ex: 'Второй час на улице льёт дождь как из ведра.', fr: 'Il pleut des cordes / à verse.' },
+            { ru: 'Живой и здоровый', ex: 'Главное, что ты вернулся живой и здоровый!', fr: 'Sain et sauf !' },
+            { ru: 'С богом!', ex: 'Ну всё, пора в дорогу. С богом!', fr: 'À la grâce de Dieu ! / Bonne route !' }
+        ];
+
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressions.map((item, i) => `
+                <div class="bg-charcoal-900 border border-charcoal-700/80 hover:border-amber-400/40 rounded-2xl p-5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-amber-400/80">#${i + 1}</span>
+                        <h3 class="text-base sm:text-lg font-semibold text-cream">«${item.ru}»</h3>
+                        <p class="text-xs sm:text-sm text-stone-400 italic">${item.ex}</p>
+                    </div>
+                    <div class="pt-3 border-t border-charcoal-800 text-xs sm:text-sm text-amber-400/95">
+                        <span class="text-stone-500 mr-1">FR :</span>${item.fr}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. ORIGINAL DIALOGUE (Андрей и Сергей)
+        const dialogueLines = [
+            { speaker: 'Андрей', ru: 'Сергей, сколько лет, сколько зим! Неужели ты снова в городе?', fr: 'Sergueï, ça fait une éternité ! Tu es vraiment de retour en ville ?' },
+            { speaker: 'Сергей', ru: 'Привет, Андрей! Да, приехал на ночном поезде. Как будто вышел из долгого сна и хочу начать с чистого листа.', fr: 'Salut Andreï ! Oui, je suis arrivé par le train de nuit. Comme si je sortais d’un long sommeil et que je voulais repartir à zéro.' },
+            { speaker: 'Андрей', ru: 'Понимаю тебя. Садись, давай возьмём горячего чаю. Посидим, помолчим ни о чём, как раньше.', fr: 'Je te comprends. Assieds-toi, prenons du thé chaud. Asseyons-nous et restons en silence sans parler de rien, comme avant.' },
+            { speaker: 'Сергей', ru: 'Хорошо здесь... За окном ливень, а внутри тепло. Новая жизнь никогда не даётся даром, правда?', fr: 'On est bien ici... Dehors c’est le déluge, mais dedans il fait chaud. Une nouvelle vie ne s’offre jamais gratuitement, n’est-ce pas ?' },
+            { speaker: 'Андрей', ru: 'Это точно. Знаешь что? Пойдём вечером в баню! С мокрым берёзовым веником, чтобы смыть всю усталость.', fr: 'C’est sûr. Tu sais quoi ? Allons à la banya ce soir ! Avec un bouquet de bouleau humide pour laver toute la fatigue.' },
+            { speaker: 'Сергей', ru: 'Отличная идея! А потом — воды холодной и на свежую голову строить планы. Спасибо, родной!', fr: 'Excellente idée ! Et après, de l’eau froide et des projets à tête reposée. Merci, mon ami !' }
+        ];
+
+        let showDialogueFr = false;
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, i) => `
+                <div class="flex flex-col ${i % 2 === 0 ? 'items-start' : 'items-end'}">
+                    <div class="max-w-[88%] sm:max-w-[75%] rounded-2xl p-4 border ${i % 2 === 0 ? 'bg-charcoal-800 border-charcoal-700 rounded-tl-sm' : 'bg-amber-400/10 border-amber-400/30 rounded-tr-sm'}">
+                        <div class="text-xs font-bold mb-1 ${i % 2 === 0 ? 'text-amber-400' : 'text-amber-300'}">${line.speaker}</div>
+                        <p class="text-cream text-sm sm:text-base leading-relaxed">${line.ru}</p>
+                        ${showDialogueFr ? `<p class="fade-in mt-2 pt-2 border-t border-charcoal-700/60 text-xs sm:text-sm text-stone-400 italic">${line.fr}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogueTranslation() {
+            showDialogueFr = !showDialogueFr;
+            renderDialogue();
+        }
+
+        // 4. COMPLETE SONG LYRICS WITH LANGUAGE SWITCHER
+        const lyricsData = {
+            ru: [
+                {
+                    label: 'Куплет 1',
+                    text: 'Вышел из комы ночью,\nГород в дожде и снеге.\nКто-то кричит в проулке,\nКто-то уснул на телеге.\nПоезд ушёл на север,\nКончился старый век.\nЯ стою на перроне —\nПросто живой человек.'
+                },
+                {
+                    label: 'Припев',
+                    text: 'Новая жизнь разбежалась весенним ручьём,\nДавай посидим, помолчим ни о чём.\nНовая жизнь никогда не даётся даром,\nС мокрым веником да лёгким паром!'
+                },
+                {
+                    label: 'Куплет 2',
+                    text: 'Ливень шумит по крышам,\nВетер гоняет листья.\nВ доме тепло и тихо,\nСвежие пахнут мысли.\nПарятся люди в бане,\nПлещут воды холодной.\nСмотрит на них устало\nДобрый мой друг родной.'
+                },
+                {
+                    label: 'Припев',
+                    text: 'Новая жизнь разбежалась весенним ручьём,\nДавай посидим, помолчим ни о чём.\nНовая жизнь никогда не даётся даром,\nС мокрым веником да лёгким паром!'
+                },
+                {
+                    label: 'Куплет 3',
+                    text: 'На завалинке старой\nКот греет рыжую спину.\nВсё, что прошло, растает,\nСгинет в тумане длинном.\nГлавное — верить в утро,\nГлавное — быть живым.\nНад нашей тихой речкой\nВьётся знакомый дым.'
+                }
+            ],
+            fr: [
+                {
+                    label: 'Couplet 1',
+                    text: 'Je suis sorti du coma la nuit,\nLa ville sous la pluie et la neige.\nQuelqu’un crie dans la ruelle,\nQuelqu’un s’est endormi sur la charrette.\nLe train est parti vers le nord,\nLe vieux siècle s’est achevé.\nJe me tiens sur le quai —\nSimplement un être humain vivant.'
+                },
+                {
+                    label: 'Refrain',
+                    text: 'Une nouvelle vie s’est élancée comme un ruisseau printanier,\nAsseyons-nous, restons en silence sans parler de rien.\nUne nouvelle vie ne s’offre jamais gratuitement,\nAvec le bouquet de bouleau humide et la vapeur légère !'
+                },
+                {
+                    label: 'Couplet 2',
+                    text: 'L’averse résonne sur les toits,\nLe vent chasse les feuilles.\nDans la maison il fait chaud et calme,\nLes pensées fraîches embaument.\nLes gens prennent la vapeur à la banya,\nIls s’éclaboussent d’eau froide.\nIl les regarde avec fatigue,\nMon bon ami si cher.'
+                },
+                {
+                    label: 'Refrain',
+                    text: 'Une nouvelle vie s’est élancée comme un ruisseau printanier,\nAsseyons-nous, restons en silence sans parler de rien.\nUne nouvelle vie ne s’offre jamais gratuitement,\nAvec le bouquet de bouleau humide et la vapeur légère !'
+                },
+                {
+                    label: 'Couplet 3',
+                    text: 'Sur le vieux banc de terre,\nLe chat réchauffe son dos roux.\nTout ce qui est passé va fondre,\nDisparaître dans la longue brume.\nL’essentiel est de croire au matin,\nL’essentiel est d’être vivant.\nAu-dessus de notre rivière tranquille\nS’élève une fumée familière.'
+                }
+            ],
+            en: [
+                {
+                    label: 'Verse 1',
+                    text: 'I came out of a coma at night,\nThe city in rain and snow.\nSomeone shouts in the alley,\nSomeone fell asleep on a cart.\nThe train has left for the north,\nThe old century is over.\nI stand on the platform —\nJust a living human being.'
+                },
+                {
+                    label: 'Chorus',
+                    text: 'A new life ran out like a spring stream,\nLet’s sit and be silent about nothing.\nA new life never comes for free,\nWith a wet birch whisk and light steam!'
+                },
+                {
+                    label: 'Verse 2',
+                    text: 'The downpour roars on the roofs,\nThe wind chases the leaves.\nInside the house it is warm and quiet,\nFresh thoughts fill the air.\nPeople steam in the banya,\nSplashing cold water around.\nWatching them wearily\nIs my good, dear friend.'
+                },
+                {
+                    label: 'Chorus',
+                    text: 'A new life ran out like a spring stream,\nLet’s sit and be silent about nothing.\nA new life never comes for free,\nWith a wet birch whisk and light steam!'
+                },
+                {
+                    label: 'Verse 3',
+                    text: 'On the old earthen bench,\nA cat warms its ginger back.\nEverything past will melt away,\nVanish in the long fog.\nThe main thing is to believe in the morning,\nThe main thing is to be alive.\nAbove our quiet river\nCurls a familiar smoke.'
+                }
+            ]
+        };
+
+        function setLyricsLang(lang) {
+            const container = document.getElementById('lyrics-container');
+            const stanzas = lyricsData[lang];
+            container.innerHTML = stanzas.map(s => `
+                <div class="fade-in space-y-2 pb-5 border-b border-charcoal-800/80 last:border-b-0 last:pb-0">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400/90">${s.label}</span>
+                    <p class="font-serif text-lg sm:text-xl text-cream leading-relaxed whitespace-pre-line">${s.text}</p>
+                </div>
+            `).join('');
+
+            ['ru', 'fr', 'en'].forEach(l => {
+                const btn = document.getElementById('lyrics-btn-' + l);
+                if (l === lang) {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-400 text-charcoal-950';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-300 hover:text-cream';
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            renderExpressions();
+            renderDialogue();
+            setLyricsLang('ru');
+        });
+    </script>
+</body>
+</html>

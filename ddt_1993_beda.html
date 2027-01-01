@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДДТ — Беда | Интерактивный урок русского языка</title>
+    <!-- Optional Google Fonts for crisp typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === Design Tokens: Warm Dark-Acoustic Theme === */
+        :root {
+            --bg-deep: #121110;
+            --bg-card: #1a1816;
+            --bg-elevated: #23201d;
+            --border-subtle: #2e2a26;
+            --border-hover: #473f37;
+            --amber-primary: #d97706;
+            --amber-light: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.12);
+            --amber-border: rgba(245, 158, 11, 0.35);
+            --text-main: #f2ede6;
+            --text-muted: #b0a699;
+            --text-dim: #7c7368;
+            --success-bg: rgba(16, 185, 129, 0.14);
+            --success-border: #10b981;
+            --success-text: #a7f3d0;
+            --error-bg: rgba(239, 68, 68, 0.14);
+            --error-border: #ef4444;
+            --error-text: #fecaca;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-pill: 9999px;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* === Base Reset === */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--amber-light);
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            opacity: 0.9;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        button:disabled {
+            cursor: default;
+        }
+
+        /* === Custom Scrollbar === */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-card);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-subtle);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--amber-primary);
+        }
+
+        /* === Layout Container === */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === Sticky Header === */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(18, 17, 16, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            color: var(--amber-light);
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--amber-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--amber-light);
+            background-color: var(--bg-card);
+            text-decoration: none;
+        }
+
+        .score-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+        .score-pill .label {
+            color: var(--text-muted);
+        }
+
+        .score-pill .value {
+            color: var(--amber-light);
+            font-weight: 700;
+        }
+
+        @media (min-width: 860px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        /* === Main Content === */
+        main {
+            flex: 1;
+            padding: 40px 0 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 64px;
+        }
+
+        section {
+            scroll-margin-top: 84px;
+        }
+
+        /* === Section Headings === */
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 680px) {
+            .section-header.row {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* === 1. Hero & Video Embed === */
+        .hero {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 28px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            color: var(--amber-light);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 5.5vw, 3.75rem);
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+        }
+
+        .video-card {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            box-shadow: 0 0 48px rgba(217, 119, 6, 0.09);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 6px 2px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .video-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--amber-light);
+        }
+
+        /* === Buttons === */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-elevated);
+            border-color: var(--border-hover);
+        }
+
+        .btn-amber {
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            color: var(--amber-light);
+        }
+
+        .btn-amber:hover {
+            background: rgba(245, 158, 11, 0.22);
+        }
+
+        /* === 2. Quiz Section === */
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .score-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .score-box strong {
+            color: var(--amber-light);
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--amber-primary), var(--amber-light));
+            transition: width 0.35s ease;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 500;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg-elevated);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--amber-primary);
+            border-color: var(--amber-light);
+            color: #121110;
+            font-weight: 600;
+        }
+
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .q-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .q-num {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            color: var(--amber-light);
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .q-title {
+            font-size: 1.04rem;
+            font-weight: 500;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            padding: 13px 15px;
+            border-radius: var(--radius-md);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            transition: all 0.2s ease;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--amber-light);
+            background: #2b2723;
+        }
+
+        .opt-letter {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            background: rgba(18, 17, 16, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .opt-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+            font-weight: 500;
+        }
+
+        .opt-btn.correct .opt-letter {
+            border-color: var(--success-border);
+            color: var(--success-text);
+        }
+
+        .opt-btn.wrong {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        .opt-btn.wrong .opt-letter {
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        .opt-btn.muted {
+            opacity: 0.5;
+        }
+
+        .explanation-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border: 1px solid var(--border-subtle);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation-box.is-correct {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: var(--success-text);
+        }
+
+        .explanation-box.is-wrong {
+            background: rgba(217, 119, 6, 0.1);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: #fde68a;
+        }
+
+        .explanation-box span.exp-text {
+            color: var(--text-main);
+        }
+
+        /* === 3. 12 Expressions Grid === */
+        .expressions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .expressions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 980px) {
+            .expressions-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .expr-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .expr-card:hover {
+            border-color: var(--amber-border);
+            transform: translateY(-2px);
+        }
+
+        .expr-num {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--amber-light);
+            opacity: 0.85;
+        }
+
+        .expr-ru {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 6px;
+        }
+
+        .expr-ex {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 6px;
+        }
+
+        .expr-fr {
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.86rem;
+            color: #fbbf24;
+        }
+
+        .expr-fr .tag {
+            color: var(--text-dim);
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        /* === 4. Dialogue Section === */
+        .dialogue-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .dialogue-box {
+                padding: 32px;
+            }
+        }
+
+        .dialogue-row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dialogue-row.left {
+            align-items: flex-start;
+        }
+
+        .dialogue-row.right {
+            align-items: flex-end;
+        }
+
+        .bubble {
+            max-width: 88%;
+            padding: 15px 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        @media (min-width: 640px) {
+            .bubble {
+                max-width: 74%;
+            }
+        }
+
+        .dialogue-row.left .bubble {
+            background: var(--bg-elevated);
+            border-top-left-radius: 4px;
+        }
+
+        .dialogue-row.right .bubble {
+            background: rgba(217, 119, 6, 0.1);
+            border-color: var(--amber-border);
+            border-top-right-radius: 4px;
+        }
+
+        .speaker-name {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--amber-light);
+            margin-bottom: 4px;
+        }
+
+        .bubble-ru {
+            font-size: 0.96rem;
+            color: var(--text-main);
+        }
+
+        .bubble-fr {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            font-style: italic;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* === 5. Lyrics Section === */
+        .lang-switcher {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 4px;
+        }
+
+        .lang-btn {
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text-main);
+        }
+
+        .lang-btn.active {
+            background: var(--amber-primary);
+            color: #121110;
+            font-weight: 600;
+        }
+
+        .lyrics-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: 0 0 42px rgba(217, 119, 6, 0.07);
+        }
+
+        @media (min-width: 640px) {
+            .lyrics-card {
+                padding: 36px 42px;
+            }
+        }
+
+        .lyrics-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lyrics-note-top {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .excerpt-box {
+            background: var(--bg-deep);
+            border-left: 4px solid var(--amber-light);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 22px 24px;
+        }
+
+        .excerpt-box blockquote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+            font-style: italic;
+            line-height: 1.65;
+            color: var(--text-main);
+            white-space: pre-line;
+        }
+
+        .excerpt-attr {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: var(--amber-light);
+            font-weight: 500;
+        }
+
+        .lyrics-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* === Footer === */
+        .site-footer {
+            border-top: 1px solid var(--border-subtle);
+            background: #0d0c0b;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        .site-footer p + p {
+            margin-top: 6px;
+        }
+
+        /* === Animations === */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="back-to-menu" title="Вернуться в главное меню" style="flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--amber-light);color:#1a1205;font-size:0.75rem;font-weight:700;letter-spacing:0.02em;text-decoration:none;white-space:nowrap;">← В меню</a>
+            <div class="brand">
+                <div class="brand-mark">Д</div>
+                <div class="brand-text">
+                    <div class="brand-title">ДДТ — Беда</div>
+                    <div class="brand-sub">Концерт «Чёрный пёс Петербург» (1993 г.)</div>
+                </div>
+            </div>
+            <nav class="nav-links" aria-label="Навигация по уроку">
+                <a href="#video">Видео</a>
+                <a href="#quiz">Тест (20)</a>
+                <a href="#expressions">Выражения (12)</a>
+                <a href="#dialogue">Диалог</a>
+                <a href="#lyrics">Текст песни</a>
+            </nav>
+            <div class="score-pill">
+                <span class="label">Счёт:</span>
+                <span class="value" id="header-score">0 / 20</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. Hero & YouTube Video Embed -->
+        <section id="video">
+            <div class="hero">
+                <span class="badge">Легендарный концерт • 1993</span>
+                <h1>ДДТ — Беда</h1>
+                <p>Интерактивный урок русского языка • Концерт «Чёрный пёс Петербург» (1993 г.)</p>
+            </div>
+
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe
+                        src="https://www.youtube.com/embed/YKwqfNn9Ry8"
+                        title="ДДТ — Беда (Концерт «Чёрный пёс Петербург», 1993 г.)"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-meta">
+                    <div class="video-meta-left">
+                        <span class="dot"></span>
+                        <span>ДДТ — Беда (Концерт «Чёрный пёс Петербург», 1993 г.)</span>
+                    </div>
+                    <a href="https://youtu.be/YKwqfNn9Ry8" target="_blank" rel="noopener noreferrer">
+                        Открыть на YouTube ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive 20-Question MCQ Quiz -->
+        <section id="quiz">
+            <div class="section-header row">
+                <div>
+                    <h2 class="section-title">Интерактивный тест (20 вопросов)</h2>
+                    <p class="section-desc">Выберите один правильный ответ. Пояснения к решениям даются на французском языке.</p>
+                </div>
+                <div class="quiz-controls">
+                    <div class="score-box">
+                        Счёт: <strong id="quiz-score">0 / 20</strong>
+                        <span id="quiz-answered" style="margin-left: 8px; color: var(--text-dim);">(0 / 20 отвечено)</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="resetQuiz()">Начать заново</button>
+                </div>
+            </div>
+
+            <!-- Live Progress Bar -->
+            <div class="progress-track" aria-label="Прогресс прохождения теста">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" id="tab-comprehension" onclick="switchCategory('comprehension')" role="tab">
+                    1. Понимание (5)
+                </button>
+                <button class="tab-btn" id="tab-vocabulary" onclick="switchCategory('vocabulary')" role="tab">
+                    2. Лексика (5)
+                </button>
+                <button class="tab-btn" id="tab-grammar" onclick="switchCategory('grammar')" role="tab">
+                    3. Грамматика (5)
+                </button>
+                <button class="tab-btn" id="tab-pronunciation" onclick="switchCategory('pronunciation')" role="tab">
+                    4. Произношение (5)
+                </button>
+            </div>
+
+            <!-- Questions List -->
+            <div class="questions-list" id="questions-container"></div>
+        </section>
+
+        <!-- 3. 12 Everyday Russian Expressions -->
+        <section id="expressions">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Повседневные выражения (12)</h2>
+                    <p class="section-desc">Живые разговорные выражения о настроении, погоде, трудностях и душевном состоянии.</p>
+                </div>
+            </div>
+            <div class="expressions-grid" id="expressions-grid"></div>
+        </section>
+
+        <!-- 4. Original Dialogue -->
+        <section id="dialogue">
+            <div class="section-header row">
+                <div>
+                    <h2 class="section-title">Диалог по мотивам песни</h2>
+                    <p class="section-desc">Разговор двух друзей — Павла и Ирины — на тёплой кухне дождливым петербургским вечером.</p>
+                </div>
+                <button class="btn btn-amber" id="toggle-dialogue-btn" onclick="toggleDialogue()">
+                    Показать перевод на французский
+                </button>
+            </div>
+            <div class="dialogue-box" id="dialogue-container"></div>
+        </section>
+
+        <!-- 5. Song Lyrics Section (Excerpt + Switcher + Licensed Link) -->
+        <section id="lyrics">
+            <div class="section-header row">
+                <div>
+                    <h2 class="section-title">Текст песни и перевод</h2>
+                    <p class="section-desc">Переключайтесь между оригиналом и переводами (отрывок из концертной версии 1993 г.).</p>
+                </div>
+                <div class="lang-switcher" role="group" aria-label="Выбор языка текста">
+                    <button class="lang-btn active" id="lang-btn-ru" onclick="setLyricsLang('ru')">Русский (Оригинал)</button>
+                    <button class="lang-btn" id="lang-btn-fr" onclick="setLyricsLang('fr')">Français</button>
+                    <button class="lang-btn" id="lang-btn-en" onclick="setLyricsLang('en')">English</button>
+                </div>
+            </div>
+
+            <div class="lyrics-card">
+                <div class="lyrics-inner" id="lyrics-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>Интерактивный урок русского языка по мотивам песни «ДДТ — Беда» (Концерт «Чёрный пёс Петербург», 1993 г.).</p>
+            <p>Интерфейс выполнен на русском языке; пояснения к тесту, переводы выражений и диалога — на французском.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================
+         * 1. QUIZ DATA (20 Questions: 5 per category)
+         * Correct answer indices (0-3) are unevenly distributed.
+         * ========================================================= */
+        const quizData = {
+            comprehension: [
+                {
+                    id: 'c1',
+                    q: 'В рамках какого знаменитого концерта звучит это исполнение песни «Беда»?',
+                    options: [
+                        '«Актриса Весна» (1992 г.)',
+                        '«Чёрный пёс Петербург» (1993 г.)',
+                        '«Мир номер ноль» (1999 г.)',
+                        '«Акустический блок в Уфе» (2022 г.)'
+                    ],
+                    correct: 1,
+                    explanation: 'Cette célèbre interprétation de « Беда » provient du concert culte de DDT « Чёрный пёс Петербург » (Le Chien noir Saint-Pétersbourg), enregistré en 1993.'
+                },
+                {
+                    id: 'c2',
+                    q: 'Кто является автором оригинальной песни «Беда»?',
+                    options: [
+                        'Виктор Цой',
+                        'Борис Гребенщиков',
+                        'Владимир Высоцкий',
+                        'Александр Башлачёв'
+                    ],
+                    correct: 2,
+                    explanation: 'La chanson « Беда » a été écrite et composée par le grand auteur-compositeur-interprète Vladimir Vyssotski (Владимир Высоцкий). Youri Chevtchouk l’a reprise avec une émotion intense.'
+                },
+                {
+                    id: 'c3',
+                    q: 'Какое основное настроение передаёт эта песня?',
+                    options: [
+                        'Драматическое напряжение, тяжесть на душе и отчаяние',
+                        'Лёгкое летнее веселье и беззаботность',
+                        'Торжественное празднование Нового года',
+                        'Ироничное описание школьных каникул'
+                    ],
+                    correct: 0,
+                    explanation: 'La chanson exprime une forte tension dramatique, le poids de la détresse (« тяжело на душе ») et le sentiment d’être submergé par les épreuves.'
+                },
+                {
+                    id: 'c4',
+                    q: 'Какое состояние испытывает лирический герой перед лицом «беды»?',
+                    options: [
+                        'Он абсолютно спокоен и ничего не замечает',
+                        'Он радуется неожиданной удаче',
+                        'Он мечтает о далёком морском круизе',
+                        'Он чувствует себя на пределе, пытаясь пережить тяжесть испытаний'
+                    ],
+                    correct: 3,
+                    explanation: 'Le protagoniste est à bout de forces (« на пределе »), face à un malheur qui lui tombe dessus comme une avalanche.'
+                },
+                {
+                    id: 'c5',
+                    q: 'Что усиливает драматизм исполнения ДДТ на концерте 1993 года?',
+                    options: [
+                        'Лёгкая танцевальная аранжировка',
+                        'Надрывный голос Юрия Шевчука и мощный рок-аккомпанемент',
+                        'Полное отсутствие музыкальных инструментов',
+                        'Звуки детского хора в финале'
+                    ],
+                    correct: 1,
+                    explanation: 'La voix rauque et déchirante de Youri Chevtchouk, soutenue par l’énergie brute du rock sur scène, donne à cette reprise une intensité bouleversante.'
+                }
+            ],
+            vocabulary: [
+                {
+                    id: 'v1',
+                    q: 'Что означает русское слово «беда»?',
+                    options: [
+                        'Маленький подарок на праздник',
+                        'Счастливый случай в дороге',
+                        'Несчастье, горе, серьёзная неприятность',
+                        'Тёплый летний вечер'
+                    ],
+                    correct: 2,
+                    explanation: '« Беда » signifie « le malheur », « le désastre », « une grande peine » ou « un grave ennui ».'
+                },
+                {
+                    id: 'v2',
+                    q: 'Как переводится разговорное выражение «сходить с ума»?',
+                    options: [
+                        'Devenir fou / perdre la tête',
+                        'Aller se promener en ville',
+                        'S’endormir très vite',
+                        'Être en retard au travail'
+                    ],
+                    correct: 0,
+                    explanation: '« Сходить с ума » signifie littéralement « descendre de son esprit », c’est-à-dire « devenir fou » ou « perdre la tête ».'
+                },
+                {
+                    id: 'v3',
+                    q: 'Какой смысл у глагола «навалиться» (например, «навалилось на меня»)?',
+                    options: [
+                        'Тихо уйти домой',
+                        'Аккуратно положить на стол',
+                        'Легко взлететь вверх',
+                        'Тяжело обрушиться, свалиться грузом на кого-то'
+                    ],
+                    correct: 3,
+                    explanation: '« Навалиться » exprime l’idée d’un poids qui s’abat lourdement sur quelqu’un (problèmes, fatigue, tristesse).'
+                },
+                {
+                    id: 'v4',
+                    q: 'Что значит выражение «быть на пределе»?',
+                    options: [
+                        'Иметь много свободного времени',
+                        'Находиться на грани сил, терпения или нервного срыва',
+                        'Быть первым в очереди',
+                        'Начинать новый проект с радостью'
+                    ],
+                    correct: 1,
+                    explanation: '« Быть на пределе » signifie « être à bout », « être à la limite de ses forces ou de sa patience ».'
+                },
+                {
+                    id: 'v5',
+                    q: 'Что означает фразеологизм «тяжело на душе»?',
+                    options: [
+                        'Очень жарко в комнате',
+                        'Болит спина после спорта',
+                        'Грустно, тревожно, неспокойно в сердце',
+                        'Хочется быстро бежать вперёд'
+                    ],
+                    correct: 2,
+                    explanation: '« Тяжело на душе » signifie « avoir le cœur lourd », « se sentir triste, inquiet ou accablé intérieurement ».'
+                }
+            ],
+            grammar: [
+                {
+                    id: 'g1',
+                    q: 'Какого рода существительное «беда»?',
+                    options: [
+                        'Женский род (она моя)',
+                        'Мужской род (он мой)',
+                        'Средний род (оно моё)',
+                        'У него нет единственного числа'
+                    ],
+                    correct: 0,
+                    explanation: '« Беда » se termine par « -а » : c’est un nom féminin singulier (женский род).'
+                },
+                {
+                    id: 'g2',
+                    q: 'В каком падеже стоит местоимение в выражении «навалилось на меня»?',
+                    options: [
+                        'Именительный падеж',
+                        'Дательный падеж',
+                        'Творительный падеж',
+                        'Винительный падеж (Accusatif)'
+                    ],
+                    correct: 3,
+                    explanation: 'Après la préposition « на » indiquant la direction ou la cible d’une action, « меня » est à l’accusatif (винительный падеж).'
+                },
+                {
+                    id: 'g3',
+                    q: 'Какой падеж используется в выражении «нет сил»?',
+                    options: [
+                        'Предложный падеж',
+                        'Родительный падеж множественного числа (Génitif pluriel)',
+                        'Дательный падеж единственного числа',
+                        'Творительный падеж единственного числа'
+                    ],
+                    correct: 1,
+                    explanation: 'Le mot négatif « нет » exige toujours le génitif. « Сил » est le génitif pluriel de « сила » (force).'
+                },
+                {
+                    id: 'g4',
+                    q: 'Какого вида глагол «пережить» (например, «пережить трудный день»)?',
+                    options: [
+                        'Несовершенный вид (что делать?)',
+                        'Это глагол движения',
+                        'Совершенный вид (что сделать?)',
+                        'Это краткое прилагательное'
+                    ],
+                    correct: 2,
+                    explanation: '« Пережить » (traverser, surmonter) est un verbe perfectif (совершенный вид). Son équivalent imperfectif est « переживать ».'
+                },
+                {
+                    id: 'g5',
+                    q: 'В каком падеже стоит существительное в словосочетании «вздохнуть с облегчением»?',
+                    options: [
+                        'Творительный падеж (Instrumental)',
+                        'Родительный падеж (Génitif)',
+                        'Винительный падеж (Accusatif)',
+                        'Именительный падеж (Nominatif)'
+                    ],
+                    correct: 0,
+                    explanation: 'La préposition « с » (avec) exprimant la manière demande l’instrumental (творительный падеж) : « с облегчением ».'
+                }
+            ],
+            pronunciation: [
+                {
+                    id: 'p1',
+                    q: 'На какой слог падает ударение в слове «беда»?',
+                    options: [
+                        'бЕда',
+                        'бЁда',
+                        'бедА',
+                        'бЕдА'
+                    ],
+                    correct: 2,
+                    explanation: 'L’accent tonique tombe sur la deuxième syllabe : бедА [bʲɪˈda]. Le « е » non accentué se réduit légèrement vers [ɪ].'
+                },
+                {
+                    id: 'p2',
+                    q: 'Выберите правильное ударение в слове «пределе» (в выражении «на пределе»):',
+                    options: [
+                        'прЕделе',
+                        'предЕле',
+                        'пределЕ',
+                        'прЕделЕ'
+                    ],
+                    correct: 1,
+                    explanation: 'L’accent tonique tombe sur le deuxième « е » : предЕле [prʲɪˈdʲelʲɪ].'
+                },
+                {
+                    id: 'p3',
+                    q: 'Как правильно произносится ударение в слове «надежда»?',
+                    options: [
+                        'нАдежда',
+                        'надеждА',
+                        'на́дежда́',
+                        'надЕжда'
+                    ],
+                    correct: 3,
+                    explanation: 'Dans « надежда » (espoir), l’accent tonique est sur le « е » : надЕжда [nɐˈdʲeʐdə].'
+                },
+                {
+                    id: 'p4',
+                    q: 'Что происходит со звуком «д» в слове «вздохнуть» при произношении?',
+                    options: [
+                        'Буква «з» перед «д» звучит звонко, а «х» всегда глухая',
+                        'Буква «д» полностью исчезает',
+                        'Буква «д» превращается в [р]',
+                        'Буква «в» произносится как [м]'
+                    ],
+                    correct: 0,
+                    explanation: 'Dans « вздохнуть » [vzdɐxˈnutʲ], « з » reste sonore devant la consonne sonore « д », tandis que « х » est une consonne sourde.'
+                },
+                {
+                    id: 'p5',
+                    q: 'Где правильно падает ударение в глаголе «вздохнуть»?',
+                    options: [
+                        'вздОхнуть',
+                        'вздохнУть',
+                        'вздохнУ́т',
+                        'в́здохнуть'
+                    ],
+                    correct: 1,
+                    explanation: 'L’accent tonique tombe sur la dernière syllabe : вздохнУть [vzdɐxˈnutʲ]. Le « о » prétonique subit l’akanje et se prononce proche de [ɐ].'
+                }
+            ]
+        };
+
+        let currentCategory = 'comprehension';
+        let userAnswers = {};
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            const questions = quizData[currentCategory];
+
+            questions.forEach((item, idx) => {
+                const answered = userAnswers[item.id] !== undefined;
+                const selectedIdx = userAnswers[item.id];
+
+                const card = document.createElement('div');
+                card.className = 'q-card';
+
+                let optionsHtml = '<div class="options-grid">';
+                item.options.forEach((opt, optIdx) => {
+                    let cls = 'opt-btn';
+                    if (answered) {
+                        if (optIdx === item.correct) {
+                            cls += ' correct';
+                        } else if (optIdx === selectedIdx && optIdx !== item.correct) {
+                            cls += ' wrong';
+                        } else {
+                            cls += ' muted';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button class="${cls}" onclick="selectAnswer('${item.id}', ${optIdx})" ${answered ? 'disabled' : ''}>
+                            <span class="opt-letter">${letters[optIdx]}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let expHtml = '';
+                if (answered) {
+                    const isCorrect = selectedIdx === item.correct;
+                    expHtml = `
+                        <div class="explanation-box ${isCorrect ? 'is-correct' : 'is-wrong'}">
+                            <strong>${isCorrect ? '✓ Верно! ' : '✗ Неверно. '}</strong>
+                            <span class="exp-text">${item.explanation}</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <span class="q-num">${idx + 1}</span>
+                        <h3 class="q-title">${item.q}</h3>
+                    </div>
+                    ${optionsHtml}
+                    ${expHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-' + cat).classList.add('active');
+            renderQuiz();
+        }
+
+        function selectAnswer(questionId, optIdx) {
+            if (userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optIdx;
+            updateScoreAndProgress();
+            renderQuiz();
+        }
+
+        function updateScoreAndProgress() {
+            const allQuestions = Object.values(quizData).flat();
+            const total = allQuestions.length;
+            const answered = Object.keys(userAnswers).length;
+            let correctCount = 0;
+
+            allQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.correct) correctCount++;
+            });
+
+            document.getElementById('header-score').textContent = `${correctCount} / ${total}`;
+            document.getElementById('quiz-score').textContent = `${correctCount} / ${total}`;
+            document.getElementById('quiz-answered').textContent = `(${answered} / ${total} отвечено)`;
+            document.getElementById('progress-fill').style.width = `${(answered / total) * 100}%`;
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            updateScoreAndProgress();
+            renderQuiz();
+        }
+
+        /* =========================================================
+         * 2. 12 EVERYDAY RUSSIAN EXPRESSIONS
+         * ========================================================= */
+        const expressions = [
+            { ru: 'Сходить с ума', ex: 'От такой тишины и дождя можно сойти с ума.', fr: 'Devenir fou / perdre la tête.' },
+            { ru: 'Навалилось на меня', ex: 'Столько дел сразу навалилось на меня на этой неделе.', fr: 'Tout m’est tombé dessus en même temps.' },
+            { ru: 'Держаться на плаву', ex: 'Даже в трудные времена он старается держаться на плаву.', fr: 'Garder la tête hors de l’eau / tenir bon.' },
+            { ru: 'Жить на автопилоте', ex: 'После долгой зимы я будто живу на автопилоте.', fr: 'Vivre en pilote automatique.' },
+            { ru: 'Быть на пределе', ex: 'К вечеру пятницы я уже был совсем на пределе.', fr: 'Être à bout / à la limite de ses forces.' },
+            { ru: 'Пережить трудный день', ex: 'Главное сейчас — просто пережить этот трудный день.', fr: 'Traverser / surmonter une journée difficile.' },
+            { ru: 'Тяжело на душе', ex: 'Почему-то сегодня особенно тяжело на душе.', fr: 'Avoir le cœur lourd / se sentir accablé.' },
+            { ru: 'Нет сил', ex: 'Извини, сегодня у меня совсем нет сил куда-то идти.', fr: 'Je n’ai plus la force / je suis épuisé.' },
+            { ru: 'Всё из рук валится', ex: 'Когда я нервничаю, у меня всё из рук валится.', fr: 'Rien ne me réussit / tout me tombe des mains.' },
+            { ru: 'Время лечит', ex: 'Не отчаивайся, говорят, что время лечит любые раны.', fr: 'Le temps guérit toutes les blessures.' },
+            { ru: 'Не терять надежду', ex: 'Важно не терять надежду даже в самую тёмную ночь.', fr: 'Ne pas perdre espoir.' },
+            { ru: 'Вздохнуть с облегчением', ex: 'Когда проблема решилась, мы вздохнули с облегчением.', fr: 'Pousser un soupir de soulagement.' }
+        ];
+
+        function renderExpressions() {
+            const grid = document.getElementById('expressions-grid');
+            grid.innerHTML = expressions.map((item, i) => `
+                <article class="expr-card">
+                    <div>
+                        <div class="expr-num">#${i + 1}</div>
+                        <div class="expr-ru">«${item.ru}»</div>
+                        <div class="expr-ex">${item.ex}</div>
+                    </div>
+                    <div class="expr-fr"><span class="tag">FR :</span>${item.fr}</div>
+                </article>
+            `).join('');
+        }
+
+        /* =========================================================
+         * 3. ORIGINAL DIALOGUE (9 lines, Rainy St. Petersburg kitchen)
+         * ========================================================= */
+        const dialogueLines = [
+            { speaker: 'Ирина', ru: 'Паша, заходи скорее на кухню, на улице такой дождь — настоящий петербургский вечер!', fr: 'Pacha, entre vite dans la cuisine, il pleut tellement dehors — une vraie soirée pétersbourgeoise !' },
+            { speaker: 'Павел', ru: 'Привет, Ира. Спасибо за чай. Честно говоря, сегодня мне совсем тяжело на душе.', fr: 'Salut Ira. Merci pour le thé. Franchement, aujourd’hui j’ai vraiment le cœur lourd.' },
+            { speaker: 'Ирина', ru: 'Что случилось? Выглядишь так, будто ты на пределе.', fr: 'Qu’est-ce qui s’est passé ? Tu as l’air complètement à bout.' },
+            { speaker: 'Павел', ru: 'Да всё сразу навалилось на меня: работа, усталость, бессонница. Всё из рук валится.', fr: 'Tout m’est tombé dessus en même temps : le travail, la fatigue, l’insomnie. Rien ne me réussit.' },
+            { speaker: 'Ирина', ru: 'Понимаю. Иногда кажется, что нет сил даже на простые вещи.', fr: 'Je comprends. Parfois on a l’impression de n’avoir plus la force même pour les choses simples.' },
+            { speaker: 'Павел', ru: 'Я всю дорогу сюда слушал ДДТ — «Беду» из концерта «Чёрный пёс Петербург».', fr: 'Pendant tout le trajet jusqu’ici, j’écoutais DDT — « Beda » du concert « Le Chien noir Saint-Pétersbourg ».' },
+            { speaker: 'Ирина', ru: 'Сильная песня. Когда Юрий Шевчук поёт её, становится легче дышать — будто не ты один всё это переживаешь.', fr: 'Une chanson puissante. Quand Youri Chevtchouk la chante, on respire mieux — comme si on n’était pas seul à traverser tout ça.' },
+            { speaker: 'Павел', ru: 'Правда твоя. Посидел с тобой десять минут — и уже хочется вздохнуть с облегчением.', fr: 'Tu as raison. Dix minutes assis avec toi, et j’ai déjà envie de pousser un soupir de soulagement.' },
+            { speaker: 'Ирина', ru: 'Вот и отлично. Не теряй надежду, друг. Попьём горячего чаю — и станет светлее.', fr: 'C’est parfait alors. Ne perds pas espoir, mon ami. Buvons un thé chaud, et tout paraîtra plus lumineux.' }
+        ];
+
+        let showDialogueFr = false;
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = dialogueLines.map((line, i) => `
+                <div class="dialogue-row ${i % 2 === 0 ? 'left' : 'right'}">
+                    <div class="bubble">
+                        <div class="speaker-name">${line.speaker}</div>
+                        <div class="bubble-ru">${line.ru}</div>
+                        ${showDialogueFr ? `<div class="bubble-fr">${line.fr}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDialogue() {
+            showDialogueFr = !showDialogueFr;
+            document.getElementById('toggle-dialogue-btn').textContent = showDialogueFr
+                ? 'Скрыть перевод на французский'
+                : 'Показать перевод на французский';
+            renderDialogue();
+        }
+
+        /* =========================================================
+         * 4. LYRICS SECTION (Short excerpt + Switcher + Link)
+         * ========================================================= */
+        const lyricsContent = {
+            ru: {
+                note: 'Песня «Беда» (автор слов и музыки — Владимир Высоцкий) в мощной рок-версии группы ДДТ прозвучала на легендарном концерте «Чёрный пёс Петербург» в 1993 году. Ниже приведён короткий отрывок.',
+                excerpt: '«Я по свету немало хаживал,\nЖил в землянке, в окопах, в тайге,\nПохоронен был дважды заживо,\nЗнал разлуку, любил в тоске...»',
+                attr: '— В. Высоцкий (из репертуара концерта ДДТ «Чёрный пёс Петербург», 1993 г.)',
+                linkNote: 'Полный текст песни можно найти в открытых лицензионных источниках.',
+                linkLabel: 'Найти полный текст песни ↗',
+                url: 'https://www.google.com/search?q=ДДТ+Беда+Чёрный+пёс+Петербург+текст+песни'
+            },
+            fr: {
+                note: 'La chanson « Беда » (paroles et musique de Vladimir Vyssotski) a été interprétée par le groupe DDT dans une version rock saisissante lors du concert légendaire « Чёрный пёс Петербург » (1993). Voici un court extrait.',
+                excerpt: '« J’ai beaucoup marché par le monde,\nJ’ai vécu dans des abris, des tranchées, dans la taïga,\nJ’ai été enterré vivant deux fois,\nJ’ai connu la séparation, j’ai aimé dans l’angoisse... »',
+                attr: '— V. Vyssotski (traduction de l’extrait, concert DDT « Чёрный пёс Петербург », 1993)',
+                linkNote: 'Vous pouvez consulter les paroles complètes sous licence en ligne.',
+                linkLabel: 'Rechercher les paroles complètes ↗',
+                url: 'https://www.google.com/search?q=ДДТ+Беда+текст+песни'
+            },
+            en: {
+                note: 'The song "Beda" (lyrics and music by Vladimir Vysotsky) was performed by DDT in a powerful rock arrangement at the legendary 1993 concert "Black Dog Petersburg". Below is a short excerpt.',
+                excerpt: '“I have walked across the world quite a bit,\nLived in dugouts, in trenches, in the taiga,\nWas buried alive twice,\nKnew separation, loved in sorrow...”',
+                attr: '— V. Vysotsky (excerpt translation, DDT concert "Black Dog Petersburg", 1993)',
+                linkNote: 'You can find the full licensed lyrics online.',
+                linkLabel: 'Find full lyrics online ↗',
+                url: 'https://www.google.com/search?q=ДДТ+Беда+lyrics'
+            }
+        };
+
+        function setLyricsLang(lang) {
+            const c = lyricsContent[lang];
+            const container = document.getElementById('lyrics-container');
+            container.innerHTML = `
+                <p class="lyrics-note-top">${c.note}</p>
+                <div class="excerpt-box">
+                    <blockquote>${c.excerpt}</blockquote>
+                    <div class="excerpt-attr">${c.attr}</div>
+                </div>
+                <div class="lyrics-footer">
+                    <span>${c.linkNote}</span>
+                    <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">${c.linkLabel}</a>
+                </div>
+            `;
+
+            ['ru', 'fr', 'en'].forEach(l => {
+                const btn = document.getElementById('lang-btn-' + l);
+                if (l === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        /* === Initialize === */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            updateScoreAndProgress();
+            renderExpressions();
+            renderDialogue();
+            setLyricsLang('ru');
+        });
+    </script>
+</body>
+</html>
